@@ -47,13 +47,11 @@ class INoteRepositoryTest {
                 id = 10,
                 regDriver = 19759,
                 idTruck = 10,
-                nroTruck = 100,
             ),
             HeaderRoomModel(
                 id = 11,
                 regDriver = 18017,
                 idTruck = 100,
-                nroTruck = 200,
             )
         )
 
@@ -64,14 +62,12 @@ class INoteRepositoryTest {
                 idHeader = 10,
                 position = 1,
                 idCart = 1,
-                nroCart = 1000,
             ),
             CartRoomModel(
                 id = 2,
                 idHeader = 10,
                 position = 2,
                 idCart = 2,
-                nroCart = 2000,
             )
         )
 
@@ -82,21 +78,18 @@ class INoteRepositoryTest {
                 idHeader = 11,
                 position = 1,
                 idCart = 10,
-                nroCart = 1000,
             ),
             CartRoomModel(
                 id = 4,
                 idHeader = 11,
                 position = 2,
                 idCart = 20,
-                nroCart = 2000,
             ),
             CartRoomModel(
                 id = 5,
                 idHeader = 11,
                 position = 3,
                 idCart = 30,
-                nroCart = 5000,
             )
         )
 
@@ -161,14 +154,12 @@ class INoteRepositoryTest {
                 id = 10,
                 regDriver = 19759,
                 idTruck = 10,
-                nroTruck = 100,
                 idServ = 24
             ),
             HeaderRoomModel(
                 id = 11,
                 regDriver = 18017,
                 idTruck = 100,
-                nroTruck = 200,
                 idServ = 25
             )
         )
@@ -191,7 +182,6 @@ class INoteRepositoryTest {
                 id = 10,
                 regDriver = 19759,
                 idTruck = 10,
-                nroTruck = 100,
                 dateHour = Date(1786369416000),
                 statusSend = StatusSend.SENT
             ),
@@ -199,7 +189,6 @@ class INoteRepositoryTest {
                 id = 11,
                 regDriver = 18017,
                 idTruck = 100,
-                nroTruck = 200,
                 dateHour = Date(1787838216000),
                 statusSend = StatusSend.SENT
             )
@@ -808,13 +797,11 @@ class INoteRepositoryTest {
                     listOf(
                         CartSharedPreferencesModel(
                             position = 1,
-                            idCart = 1,
-                            nroCart = 1000
+                            idCart = 1
                         ),
                         CartSharedPreferencesModel(
                             position = 2,
-                            idCart = 2,
-                            nroCart = 2000
+                            idCart = 2
                         )
                     )
                 )
@@ -824,8 +811,7 @@ class INoteRepositoryTest {
                     CartRoomModel(
                         idHeader = 12,
                         position = 1,
-                        idCart = 1,
-                        nroCart = 1000
+                        idCart = 1
                     )
                 )
             ).thenReturn(
@@ -879,13 +865,11 @@ class INoteRepositoryTest {
                     listOf(
                         CartSharedPreferencesModel(
                             position = 1,
-                            idCart = 1,
-                            nroCart = 1000
+                            idCart = 1
                         ),
                         CartSharedPreferencesModel(
                             position = 2,
-                            idCart = 2,
-                            nroCart = 2000
+                            idCart = 2
                         )
                     )
                 )
@@ -904,16 +888,14 @@ class INoteRepositoryTest {
                 CartRoomModel(
                     idHeader = 12,
                     position = 1,
-                    idCart = 1,
-                    nroCart = 1000
+                    idCart = 1
                 )
             )
             verify(cartRoomDatasource, atLeastOnce()).save(
                 CartRoomModel(
                     idHeader = 12,
                     position = 2,
-                    idCart = 2,
-                    nroCart = 2000
+                    idCart = 2
                 )
             )
             assertEquals(
@@ -959,13 +941,11 @@ class INoteRepositoryTest {
                     listOf(
                         CartSharedPreferencesModel(
                             position = 1,
-                            idCart = 1,
-                            nroCart = 1000
+                            idCart = 1
                         ),
                         CartSharedPreferencesModel(
                             position = 2,
-                            idCart = 2,
-                            nroCart = 2000
+                            idCart = 2
                         )
                     )
                 )
@@ -984,16 +964,14 @@ class INoteRepositoryTest {
                 CartRoomModel(
                     idHeader = 12,
                     position = 1,
-                    idCart = 1,
-                    nroCart = 1000
+                    idCart = 1
                 )
             )
             verify(cartRoomDatasource, atLeastOnce()).save(
                 CartRoomModel(
                     idHeader = 12,
                     position = 2,
-                    idCart = 2,
-                    nroCart = 2000
+                    idCart = 2
                 )
             )
             verify(headerSharedPreferencesDatasource, atLeastOnce()).clean()
@@ -1040,13 +1018,11 @@ class INoteRepositoryTest {
                     listOf(
                         CartSharedPreferencesModel(
                             position = 1,
-                            idCart = 1,
-                            nroCart = 1000
+                            idCart = 1
                         ),
                         CartSharedPreferencesModel(
                             position = 2,
-                            idCart = 2,
-                            nroCart = 2000
+                            idCart = 2
                         )
                     )
                 )
@@ -1056,16 +1032,14 @@ class INoteRepositoryTest {
                 CartRoomModel(
                     idHeader = 12,
                     position = 1,
-                    idCart = 1,
-                    nroCart = 1000
+                    idCart = 1
                 )
             )
             verify(cartRoomDatasource, atLeastOnce()).save(
                 CartRoomModel(
                     idHeader = 12,
                     position = 2,
-                    idCart = 2,
-                    nroCart = 2000
+                    idCart = 2
                 )
             )
             verify(headerSharedPreferencesDatasource, atLeastOnce()).clean()
@@ -1113,13 +1087,11 @@ class INoteRepositoryTest {
                     listOf(
                         CartSharedPreferencesModel(
                             position = 1,
-                            idCart = 1,
-                            nroCart = 1000
+                            idCart = 1
                         ),
                         CartSharedPreferencesModel(
                             position = 2,
-                            idCart = 2,
-                            nroCart = 2000
+                            idCart = 2
                         )
                     )
                 )
@@ -1133,13 +1105,11 @@ class INoteRepositoryTest {
                 listOf(
                     Cart(
                         position = 1,
-                        idCart = 1,
-                        nroCart = 1000
+                        idCart = 1
                     ),
                     Cart(
                         position = 2,
-                        idCart = 2,
-                        nroCart = 2000
+                        idCart = 2
                     )
                 ),
                 result.getOrNull()!!
@@ -1153,8 +1123,7 @@ class INoteRepositoryTest {
                 cartSharedPreferencesDatasource.add(
                     CartSharedPreferencesModel(
                         position = 1,
-                        idCart = 1,
-                        nroCart = 1000
+                        idCart = 1
                     )
                 )
             ).thenReturn(
@@ -1167,8 +1136,7 @@ class INoteRepositoryTest {
             val result = repository.setCart(
                 Cart(
                     position = 1,
-                    idCart = 1,
-                    nroCart = 1000
+                    idCart = 1
                 )
             )
             assertEquals(
@@ -1191,15 +1159,13 @@ class INoteRepositoryTest {
             val result = repository.setCart(
                 Cart(
                     position = 1,
-                    idCart = 1,
-                    nroCart = 1000
+                    idCart = 1
                 )
             )
             verify(cartSharedPreferencesDatasource, atLeastOnce()).add(
                 CartSharedPreferencesModel(
                     position = 1,
-                    idCart = 1,
-                    nroCart = 1000
+                    idCart = 1
                 )
             )
             assertEquals(
@@ -1212,7 +1178,7 @@ class INoteRepositoryTest {
     fun `setIdTruck - Check return failure if have error in HeaderSharedPreferencesDatasource setIdTruck`() =
         runTest {
             whenever(
-                headerSharedPreferencesDatasource.setTruck(200, 300)
+                headerSharedPreferencesDatasource.setIdTruck(200)
             ).thenReturn(
                 resultFailure(
                     "IHeaderSharedPreferencesDatasource.setIdTruck",
@@ -1220,7 +1186,7 @@ class INoteRepositoryTest {
                     Exception()
                 )
             )
-            val result = repository.setTruck(200, 300)
+            val result = repository.setIdTruck(200)
             assertEquals(
                 true,
                 result.isFailure
@@ -1238,8 +1204,8 @@ class INoteRepositoryTest {
     @Test
     fun `setIdTruck - Check return correct if function execute successfully`() =
         runTest {
-            val result = repository.setTruck(200, 300)
-            verify(headerSharedPreferencesDatasource, atLeastOnce()).setTruck(200, 300)
+            val result = repository.setIdTruck(200)
+            verify(headerSharedPreferencesDatasource, atLeastOnce()).setIdTruck(200)
             assertEquals(
                 true,
                 result.isSuccess

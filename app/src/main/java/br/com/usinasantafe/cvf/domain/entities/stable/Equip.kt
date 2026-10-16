@@ -18,5 +18,6 @@ data class Equip (
     val dateHourExitMill: Date? = null,
     val dateHourArrivalField: Date? = null,
     val flagPreCEC: Boolean? = null,
-    val flagMilling: Boolean? = null,
+    val nroCEC: Int? = null,
+    val dateHourCEC: Date? = null,
 )

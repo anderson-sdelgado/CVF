@@ -20,12 +20,12 @@ fun msg(levelUpdate: LevelUpdate?, failure: String, tableUpdate: String): String
 }
 
 @Composable
-fun errors(errors: Errors, failure: String, value: String = ""): String {
+fun errors(errors: Errors, failure: String, vararg values: String): String {
     return when (errors) {
         Errors.FIELD_EMPTY -> {
-            if(value.isNotEmpty()) return stringResource(
+            if(values.isNotEmpty()) return stringResource(
                 id = R.string.text_field_empty,
-                value
+                *values
             )
             stringResource(id = R.string.text_field_empty_config)
         }
@@ -40,13 +40,13 @@ fun errors(errors: Errors, failure: String, value: String = ""): String {
         Errors.INVALID -> {
             stringResource(
                 id = R.string.text_input_data_invalid,
-                value
+                *values
             )
         }
         Errors.NOT_SELECTION -> {
             stringResource(
                 id = R.string.text_not_selection,
-                value
+                *values
             )
         }
         Errors.PASSWORD_INVALID -> {
@@ -62,7 +62,7 @@ fun errors(errors: Errors, failure: String, value: String = ""): String {
         Errors.CART_REPEATED -> {
             stringResource(
                 id = R.string.text_msg_cart_repeated,
-                value
+                *values
             )
         }
         Errors.INVERTED_CART -> {
@@ -78,13 +78,13 @@ fun errors(errors: Errors, failure: String, value: String = ""): String {
         Errors.PRE_CEC_EXISTENT -> {
             stringResource(
                 id = R.string.text_msg_pre_cec_existent,
-                value
+                *values
             )
         }
         Errors.PENDING_WEIGHING -> {
             stringResource(
                 id = R.string.text_msg_milling_weighing,
-                value
+                *values
             )
         }
         else -> stringResource(

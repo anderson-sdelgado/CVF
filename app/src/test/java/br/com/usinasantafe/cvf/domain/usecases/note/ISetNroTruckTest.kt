@@ -74,7 +74,7 @@ class ISetNroTruckTest {
                 Result.success(20)
             )
             whenever(
-                noteRepository.setTruck(20, 100)
+                noteRepository.setIdTruck(20)
             ).thenReturn(
                 resultFailure(
                     "INoteRepository.setIdTruck",
@@ -106,7 +106,7 @@ class ISetNroTruckTest {
                 Result.success(20)
             )
             val result = usecase("100")
-            verify(noteRepository, atLeastOnce()).setTruck(20, 100)
+            verify(noteRepository, atLeastOnce()).setIdTruck(20)
             assertEquals(
                 true,
                 result.isSuccess

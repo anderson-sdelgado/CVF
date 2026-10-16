@@ -96,9 +96,9 @@ class INoteRepository @Inject constructor(
             cartSharedPreferencesDatasource.add(entity.entityToSharedPreferencesModel()).getOrThrow()
         }
 
-    override suspend fun setTruck(id: Int, nro: Int): EmptyResult =
+    override suspend fun setIdTruck(id: Int): EmptyResult =
         call(getClassAndMethod()) {
-            headerSharedPreferencesDatasource.setTruck(id, nro).getOrThrow()
+            headerSharedPreferencesDatasource.setIdTruck(id).getOrThrow()
         }
 
     override suspend fun clean(): EmptyResult =

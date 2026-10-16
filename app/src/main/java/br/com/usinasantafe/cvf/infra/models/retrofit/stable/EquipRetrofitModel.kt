@@ -37,7 +37,8 @@ data class EquipRetrofitModel(
     val dateHourExitMill: String? = null,
     val dateHourArrivalField: String? = null,
     val flagPreCEC: Int? = null,
-    val flagMilling: Int? = null,
+    val nroCEC: Int? = null,
+    val dateHourCEC: String? = null,
 )
 
 fun EquipRetrofitModel.retrofitModelToEntity(): Equip {
@@ -57,7 +58,8 @@ fun EquipRetrofitModel.retrofitModelToEntity(): Equip {
             dateHourExitMill = dateHourExitMill?.stringToDate(),
             dateHourArrivalField = dateHourArrivalField?.stringToDate(),
             flagPreCEC = flagPreCEC == 1,
-            flagMilling = flagMilling == 1,
+            nroCEC = nroCEC,
+            dateHourCEC = dateHourCEC?.stringToDate()
         )
     }
 }

@@ -36,7 +36,7 @@ class IEquipRepository @Inject constructor(
             modelList.map { it.retrofitModelToEntity() }
         }
 
-    override suspend fun checkNroCart(token: String, nro: Int, pos: Int): Result<Equip> =
+    override suspend fun checkNroCart(token: String, nro: Int): Result<Equip> =
         call(getClassAndMethod()) {
             val modelRetrofit = equipRetrofitDatasource.checkByNroCart(token, nro).getOrThrow()
             if(modelRetrofit.nro == 0) {

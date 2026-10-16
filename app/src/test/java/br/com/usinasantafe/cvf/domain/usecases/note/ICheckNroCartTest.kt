@@ -34,7 +34,7 @@ class ICheckNroCartTest {
                 result.isFailure
             )
             assertEquals(
-                "IHasNroCart -> stringToInt",
+                "ICheckNroCart -> stringToInt",
                 result.exceptionOrNull()!!.message,
             )
             assertEquals(
@@ -66,7 +66,7 @@ class ICheckNroCartTest {
                 result.isFailure
             )
             assertEquals(
-                "IHasNroCart -> IEquipRepository.check",
+                "ICheckNroCart -> IEquipRepository.check",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -94,7 +94,7 @@ class ICheckNroCartTest {
                 result.isSuccess
             )
             assertEquals(
-                CheckCart.INVALID,
+                Pair(CheckCart.INVALID, null),
                 result.getOrNull()!!
             )
         }
@@ -122,7 +122,7 @@ class ICheckNroCartTest {
                 result.isFailure
             )
             assertEquals(
-                "IHasNroCart -> IToken",
+                "ICheckNroCart -> IToken",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -145,7 +145,7 @@ class ICheckNroCartTest {
                 Result.success("token")
             )
             whenever(
-                equipRepository.checkNroCart("token", 100, 2)
+                equipRepository.checkNroCart("token", 100)
             ).thenReturn(
                 Result.success(
                     Equip(
@@ -162,7 +162,7 @@ class ICheckNroCartTest {
                 result.isSuccess
             )
             assertEquals(
-                CheckCart.OK,
+                Pair(CheckCart.OK, null),
                 result.getOrNull()!!
             )
         }
@@ -181,7 +181,7 @@ class ICheckNroCartTest {
                 Result.success("token")
             )
             whenever(
-                equipRepository.checkNroCart("token", 100, 2)
+                equipRepository.checkNroCart("token", 100)
             ).thenReturn(
                 resultFailure(
                     "IEquipRepository.check(Retrofit)",
@@ -195,7 +195,7 @@ class ICheckNroCartTest {
                 result.isFailure
             )
             assertEquals(
-                "IHasNroCart -> IEquipRepository.check(Retrofit)",
+                "ICheckNroCart -> IEquipRepository.check(Retrofit)",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -218,7 +218,7 @@ class ICheckNroCartTest {
                 Result.success("token")
             )
             whenever(
-                equipRepository.checkNroCart("token", 100, 2)
+                equipRepository.checkNroCart("token", 100)
             ).thenReturn(
                 resultFailure(
                     "IEquipRepository.check(Retrofit)",
@@ -241,7 +241,7 @@ class ICheckNroCartTest {
                 result.isFailure
             )
             assertEquals(
-                "IHasNroCart -> IEquipRepository.check(Room)",
+                "ICheckNroCart -> IEquipRepository.check(Room)",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -264,7 +264,7 @@ class ICheckNroCartTest {
                 Result.success("token")
             )
             whenever(
-                equipRepository.checkNroCart("token", 100, 2)
+                equipRepository.checkNroCart("token", 100)
             ).thenReturn(
                 resultFailure(
                     "IEquipRepository.check(Retrofit)",
@@ -283,7 +283,8 @@ class ICheckNroCartTest {
                 result.isSuccess
             )
             assertEquals(
-                CheckCart.INVALID,
+
+                Pair(CheckCart.INVALID, null),
                 result.getOrNull()!!
             )
         }

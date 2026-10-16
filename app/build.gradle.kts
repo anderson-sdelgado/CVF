@@ -53,13 +53,13 @@ android {
         }
         create("qa") {
             dimension = "version"
-            applicationIdSuffix = ".qa"
+//            applicationIdSuffix = ".qa"
             manifestPlaceholders["appName"] = "CVF-QA"
             resValue("string", "base_url", "https://app.usinasantafe.com.br/cvfqa/view/")
         }
         create("prod") {
             dimension = "version"
-            applicationIdSuffix = ".prod"
+//            applicationIdSuffix = ".prod"
             manifestPlaceholders["appName"] = "CVF"
             resValue("string", "base_url", "https://app.usinasantafe.com.br/cfvprod/versao_1_00/view/")
         }

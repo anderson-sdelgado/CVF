@@ -14,6 +14,8 @@ import br.com.usinasantafe.cvf.infra.models.room.stable.ReleaseRoomModel
 import br.com.usinasantafe.cvf.infra.models.sharedpreferences.CartSharedPreferencesModel
 import br.com.usinasantafe.cvf.infra.models.sharedpreferences.ManagerSharedPreferencesModel
 import br.com.usinasantafe.cvf.lib.TypeEquip
+import br.com.usinasantafe.cvf.presenter.model.CartScreenModel
+import br.com.usinasantafe.cvf.presenter.model.ReviewScreenModel
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.test.runTest
@@ -21,6 +23,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import javax.inject.Inject
+import kotlin.String
 import kotlin.test.assertEquals
 
 @HiltAndroidTest
@@ -162,13 +165,17 @@ class IGetDescReviewTest {
                 result.isSuccess
             )
             assertEquals(
-                "FRENTE: Front2\n" +
-                        "LIBERAÇÃO: 1\n" +
-                        "O.S.: 1\n" +
-                        "PROPRIEDADE: Release1\n" +
-                        "\n" +
-                        "MOTORISTA: 19759 - Colab1\n" +
-                        "CAMINHÃO: 200 - OperClass1\n",
+                ReviewScreenModel(
+                    cdFront = "1",
+                    idRelease = "1",
+                    nroOSRelease = "1",
+                    descPropAgrRelease = "Release1",
+                    regDriver = "19759",
+                    nameDriver = "Colab1",
+                    nroTruck = "200",
+                    dateHourExitField = "10/01/2023 10:00:00",
+                    cartList = emptyList()
+                ),
                 result.getOrNull()!!
             )
         }
@@ -202,15 +209,26 @@ class IGetDescReviewTest {
                 result.isSuccess
             )
             assertEquals(
-                "FRENTE: Front2\n" +
-                        "LIBERAÇÃO: 1\n" +
-                        "O.S.: 1\n" +
-                        "PROPRIEDADE: Release1\n" +
-                        "\n" +
-                        "MOTORISTA: 19759 - Colab1\n" +
-                        "CAMINHÃO: 200 - OperClass1\n" +
-                        "CARRETA 1: 300 - Cart1\n" +
-                        "CARRETA 1: 400 - Cart2",
+                ReviewScreenModel(
+                    cdFront = "1",
+                    idRelease = "1",
+                    nroOSRelease = "1",
+                    descPropAgrRelease = "Release1",
+                    regDriver = "19759",
+                    nameDriver = "Colab1",
+                    nroTruck = "200",
+                    dateHourExitField = "10/01/2023 10:00:00",
+                    cartList = listOf(
+                        CartScreenModel(
+                            position = "1",
+                            nro = "10"
+                        ),
+                        CartScreenModel(
+                            position = "1",
+                            nro = "20"
+                        )
+                    )
+                ),
                 result.getOrNull()!!
             )
         }
@@ -285,7 +303,7 @@ class IGetDescReviewTest {
 
         if(level == 3) return
 
-        headerSharedPreferencesDatasource.setTruck(100)
+        headerSharedPreferencesDatasource.setIdTruck(100)
 
         if(level == 4) return
 
@@ -295,7 +313,6 @@ class IGetDescReviewTest {
                     id = 100,
                     nro = 200,
                     idOperClass = 25,
-                    descOperClass = "OperClass1",
                     type = TypeEquip.TRUCK
                 ),
             )
@@ -325,14 +342,12 @@ class IGetDescReviewTest {
                     id = 10,
                     nro = 300,
                     idOperClass = 35,
-                    descOperClass = "Cart1",
                     type = TypeEquip.CART
                 ),
                 EquipRoomModel(
                     id = 20,
                     nro = 400,
                     idOperClass = 45,
-                    descOperClass = "Cart2",
                     type = TypeEquip.CART
                 )
             )

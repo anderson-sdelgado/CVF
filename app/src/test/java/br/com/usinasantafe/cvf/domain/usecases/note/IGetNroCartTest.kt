@@ -58,8 +58,7 @@ class IGetNroCartTest {
                     listOf(
                         Cart(
                             position = 1,
-                            idCart = 1,
-                            nroCart = 100
+                            idCart = 1
                         )
                     )
                 )
@@ -85,8 +84,7 @@ class IGetNroCartTest {
                     listOf(
                         Cart(
                             position = 2,
-                            idCart = 10,
-                            nroCart = 250
+                            idCart = 10
                         )
                     )
                 )
@@ -125,8 +123,7 @@ class IGetNroCartTest {
                     listOf(
                         Cart(
                             position = 2,
-                            idCart = 10,
-                            nroCart = 250
+                            idCart = 10
                         )
                     )
                 )

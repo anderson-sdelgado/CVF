@@ -111,13 +111,11 @@ class ICheckRepeatedCartTest {
                     listOf(
                         Cart(
                             position = 1,
-                            idCart = 12,
-                            nroCart = 200
+                            idCart = 12
                         ),
                         Cart(
                             position = 2,
-                            idCart = 26,
-                            nroCart = 300
+                            idCart = 26
                         )
                     )
                 )
@@ -148,13 +146,11 @@ class ICheckRepeatedCartTest {
                     listOf(
                         Cart(
                             position = 1,
-                            idCart = 12,
-                            nroCart = 200
+                            idCart = 12
                         ),
                         Cart(
                             position = 2,
-                            idCart = 26,
-                            nroCart = 300
+                            idCart = 26
                         )
                     )
                 )

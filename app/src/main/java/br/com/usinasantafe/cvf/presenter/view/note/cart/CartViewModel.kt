@@ -44,6 +44,8 @@ data class CartState(
     val optionMenu: OptionMenu = OptionMenu.DELETE,
     val descRelease: String = "",
     val text: String = "",
+    val nroCEC: String = "",
+    val dateHourCEC: String = "",
     val flagReturn: Boolean = false,
     val flagFinish: Boolean = false,
     override val status: UiStatusStateUpdate = UiStatusStateUpdate()
@@ -186,7 +188,12 @@ class CartViewModel @Inject constructor(
             }
             if(state.text.isEmpty()) return@runCatching true
             updateState { copy(status = status.copy(flagProgress = true)) }
-            val check = checkNroCart(state.text, state.pos).getOrThrow()
+            val ret = checkNroCart(state.text, state.pos).getOrThrow()
+            val check = ret.first
+            val cec = ret.second
+            cec?.let {
+                updateState { copy(nroCEC = it.nroCEC, dateHourCEC = it.dateHourCEC) }
+            }
             when (check) {
                 CheckCart.OK -> Unit
                 CheckCart.INVALID -> {

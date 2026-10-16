@@ -78,7 +78,6 @@ class ISetNroCartTest {
                     id = 12,
                     nro = 200,
                     idOperClass = 25,
-                    descOperClass = "OperClass1",
                     type = TypeEquip.CART
                 )
             )

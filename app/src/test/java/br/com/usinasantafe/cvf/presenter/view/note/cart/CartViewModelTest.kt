@@ -19,6 +19,7 @@ import br.com.usinasantafe.cvf.lib.OptionMenu
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.lib.TypeButton
 import br.com.usinasantafe.cvf.lib.TypeTruck
+import br.com.usinasantafe.cvf.presenter.model.CECModel
 import br.com.usinasantafe.cvf.presenter.navigation.Args
 import br.com.usinasantafe.cvf.utils.resultFailure
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -502,6 +503,14 @@ class CartViewModelTest {
                 true,
                 viewModel.uiState.value.status.flagFailure
             )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
+            )
         }
 
     @Test
@@ -527,7 +536,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 1)
             ).thenReturn(
-                Result.success(CheckCart.INVALID)
+                Result.success(Pair(CheckCart.INVALID, null))
             )
             viewModel.set()
             assertEquals(
@@ -545,6 +554,14 @@ class CartViewModelTest {
             assertEquals(
                 true,
                 viewModel.uiState.value.status.flagFailure
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
             )
         }
 
@@ -571,7 +588,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 1)
             ).thenReturn(
-                Result.success(CheckCart.PRE_CEC_EXISTENT)
+                Result.success(Pair(CheckCart.PRE_CEC_EXISTENT, null))
             )
             viewModel.set()
             assertEquals(
@@ -589,6 +606,14 @@ class CartViewModelTest {
             assertEquals(
                 true,
                 viewModel.uiState.value.status.flagFailure
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
             )
         }
 
@@ -615,7 +640,15 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 1)
             ).thenReturn(
-                Result.success(CheckCart.PENDING_WEIGHING)
+                Result.success(
+                    Pair(
+                        CheckCart.PENDING_WEIGHING,
+                        CECModel(
+                            nroCEC = "100",
+                            dateHourCEC = "16/10/2026 15:50"
+                        )
+                    )
+                )
             )
             viewModel.set()
             assertEquals(
@@ -633,6 +666,14 @@ class CartViewModelTest {
             assertEquals(
                 true,
                 viewModel.uiState.value.status.flagFailure
+            )
+            assertEquals(
+                "100",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "16/10/2026 15:50",
+                viewModel.uiState.value.dateHourCEC
             )
         }
 
@@ -654,7 +695,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 2)
             ).thenReturn(
-                Result.success(CheckCart.OK)
+                Result.success(Pair(CheckCart.OK, null))
             )
             whenever(
                 checkRepeatedCart("100", 2)
@@ -682,6 +723,14 @@ class CartViewModelTest {
                 true,
                 viewModel.uiState.value.status.flagFailure
             )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
+            )
         }
 
     @Test
@@ -702,7 +751,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 2)
             ).thenReturn(
-                Result.success(CheckCart.OK)
+                Result.success(Pair(CheckCart.OK, null))
             )
             whenever(
                 checkRepeatedCart("100", 2)
@@ -726,6 +775,14 @@ class CartViewModelTest {
                 true,
                 viewModel.uiState.value.status.flagFailure
             )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
+            )
         }
 
     @Test
@@ -746,7 +803,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 1)
             ).thenReturn(
-                Result.success(CheckCart.OK)
+                Result.success(Pair(CheckCart.OK, null))
             )
             whenever(
                 checkRepeatedCart("100", 1)
@@ -779,6 +836,14 @@ class CartViewModelTest {
                 true,
                 viewModel.uiState.value.status.flagFailure
             )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
+            )
         }
 
     @Test
@@ -799,7 +864,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 1)
             ).thenReturn(
-                Result.success(CheckCart.OK)
+                Result.success(Pair(CheckCart.OK, null))
             )
             whenever(
                 checkRepeatedCart("100", 1)
@@ -828,6 +893,14 @@ class CartViewModelTest {
                 true,
                 viewModel.uiState.value.status.flagFailure
             )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
+            )
         }
 
     @Test
@@ -848,7 +921,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 2)
             ).thenReturn(
-                Result.success(CheckCart.OK)
+                Result.success(Pair(CheckCart.OK, null))
             )
             whenever(
                 checkRepeatedCart("100", 2)
@@ -886,8 +959,16 @@ class CartViewModelTest {
                 true,
                 viewModel.uiState.value.status.flagFailure
             )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
+            )
         }
-    
+
     @Test
     fun `set - Check return failure if have error in LimitQtdCart`() =
         runTest {
@@ -906,7 +987,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 2)
             ).thenReturn(
-                Result.success(CheckCart.OK)
+                Result.success(Pair(CheckCart.OK, null))
             )
             whenever(
                 checkRepeatedCart("100", 2)
@@ -945,6 +1026,14 @@ class CartViewModelTest {
                 true,
                 viewModel.uiState.value.status.flagFailure
             )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
+            )
         }
 
     @Test
@@ -965,7 +1054,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 3)
             ).thenReturn(
-                Result.success(CheckCart.OK)
+                Result.success(Pair(CheckCart.OK, null))
             )
             whenever(
                 checkRepeatedCart("100", 3)
@@ -991,6 +1080,14 @@ class CartViewModelTest {
                 true,
                 viewModel.uiState.value.status.flagAccess
             )
+            assertEquals(
+                "",
+                viewModel.uiState.value.nroCEC
+            )
+            assertEquals(
+                "",
+                viewModel.uiState.value.dateHourCEC
+            )
         }
 
     @Test
@@ -1011,7 +1108,7 @@ class CartViewModelTest {
             whenever(
                 checkNroCart("100", 2)
             ).thenReturn(
-                Result.success(CheckCart.OK)
+                Result.success(Pair(CheckCart.OK, null))
             )
             whenever(
                 checkRepeatedCart("100", 2)
@@ -1040,8 +1137,5 @@ class CartViewModelTest {
                 viewModel.uiState.value.status.flagAccess
             )
         }
-
-    //////////////////////////////////////////////////////////////////////////////////
-
 
 }

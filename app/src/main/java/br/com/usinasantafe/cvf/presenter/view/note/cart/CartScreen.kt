@@ -58,6 +58,8 @@ fun CartScreen(
             onOptionMenu = viewModel::onOptionMenu,
             descRelease = uiState.descRelease,
             text = uiState.text,
+            nroCEC = uiState.nroCEC,
+            dateHourCEC = uiState.dateHourCEC,
             flagReturn = uiState.flagReturn,
             onTextField = viewModel::onTextField,
             onCloseDialog = viewModel::onCloseDialog,
@@ -82,6 +84,8 @@ fun CartContent(
     onOptionMenu: (OptionMenu) -> Unit,
     descRelease: String,
     text: String,
+    nroCEC: String,
+    dateHourCEC: String,
     flagReturn: Boolean,
     onTextField: (String, TypeButton) -> Unit,
     onCloseDialog: () -> Unit,
@@ -130,14 +134,7 @@ fun CartContent(
                 MsgUpdate(
                     status = status,
                     onClickOk = onCloseDialog,
-                    value =
-                        if (status.errors != Errors.CART_REPEATED) {
-                            stringResource(
-                                id = R.string.text_cart, posCart
-                            )
-                        } else {
-                            text
-                        }
+                    stringResource(id = R.string.text_cart, posCart), text, nroCEC, dateHourCEC
                 )
             }
 
@@ -199,6 +196,8 @@ fun CartPagePreview() {
                 onOptionMenu = {},
                 descRelease = "LIBERAÇÃO: 3\nO.S.: 3\nPROPRIEDADE: Test3",
                 text = "",
+                nroCEC = "",
+                dateHourCEC = "",
                 flagReturn = false,
                 onTextField = { _, _ -> },
                 onCloseDialog = {},

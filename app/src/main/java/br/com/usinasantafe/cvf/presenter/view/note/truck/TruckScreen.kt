@@ -117,7 +117,7 @@ fun TruckContent(
             BackHandler {}
 
             if (status.flagDialog) {
-                MsgUpdate(status = status, onClickOk = onCloseDialog, value = stringResource(id = R.string.text_truck))
+                MsgUpdate(status = status, onClickOk = onCloseDialog, stringResource(id = R.string.text_truck))
             }
 
             if (status.flagProgress) {

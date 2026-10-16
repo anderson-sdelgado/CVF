@@ -61,7 +61,7 @@
     <string name="text_msg_finish_note">A VIAGEM FOI FINALIZADA COM SUCESSO!!!</string>
     <string name="text_header_note">MOTORISTA: %1$s - %2$s\nCAMINHÃO: %3$s</string>
     <string name="text_cart_note">CARRETA %1$s: %2$s</string>
-    <string name="text_msg_cart_repeated">CARRETA %1$s JÁ FOI INSERIDA ANTERIORMENTE. POR FAVOR VERIFIQUE A NUMERAÇÃO E A ORDEM DA CARRETA.</string>
+    <string name="text_msg_cart_repeated">CARRETA %2$s JÁ FOI INSERIDA ANTERIORMENTE. POR FAVOR VERIFIQUE A NUMERAÇÃO E A ORDEM DA CARRETA.</string>
     <string name="text_msg_cart_inverted">O EQUIPAMENTO DIGITADO NÃO CORRESPONDE A POSIÇÃO DO CONJUNTO. VERIFIQUE SE A NUMERAÇÃO ESTÁ CORRETA E TENTE NOVAMENTE!</string>
     <string name="text_exit_field">DATA/HORA SAÍDA CAMPO: %1$s</string>
     <string name="text_invalid_front_release">Os dados da Frente e Liberação vindo da LogTrac não confere com os dados do Aplicativo. Por favor, verificar com o COA.</string>
@@ -73,5 +73,5 @@
     <string name="text_review_item_cart">CARRETA</string>
     <string name="text_review_item_exit_field">DATA/HORA SAÍDA CAMPO:</string>
     <string name="text_msg_pre_cec_existent">O equipamento já possui um pré-certificado em aberto. Por favor, confira o número digitado ou entre em contato com a balança.</string>
-    <string name="text_msg_milling_weighing">A carreta digitada consta no estoque, por favor confira o número digitado ou entre em contato com o COA.</string>
+    <string name="text_msg_milling_weighing">A carreta digitada consta no estoque através do CEC %3$s de %4$s. Por favor, confira o número ou entre em contato com o COA.</string>
 </resources>

@@ -343,7 +343,6 @@ class TruckScreenTest {
                         id = 1,
                         nro = 100,
                         idOperClass = 1,
-                        descOperClass = "TRUCK_EXISTENT",
                         type = TypeEquip.TRUCK
                     )
                 )
@@ -366,7 +365,6 @@ class TruckScreenTest {
 
             val listAfter = equipDao.all()
             assertEquals(2, listAfter.size)
-            assertEquals("TRUCK_TEST", listAfter.find { it.nro == 200 }?.descOperClass)
 
             server.shutdown()
         }
@@ -402,7 +400,6 @@ class TruckScreenTest {
                         id = 1,
                         nro = 100,
                         idOperClass = 1,
-                        descOperClass = "TRUCK_EXISTENT",
                         type = TypeEquip.TRUCK
                     )
                 )
@@ -441,7 +438,6 @@ class TruckScreenTest {
                         id = 1,
                         nro = 100,
                         idOperClass = 1,
-                        descOperClass = "TRUCK_EXISTENT",
                         type = TypeEquip.TRUCK
                     )
                 )

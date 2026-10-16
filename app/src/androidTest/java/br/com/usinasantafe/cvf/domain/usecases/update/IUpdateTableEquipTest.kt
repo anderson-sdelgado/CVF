@@ -360,7 +360,6 @@ class IUpdateTableEquipTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    descOperClass = "Equip1",
                     type = TypeEquip.TRUCK
                 ),
                 model1
@@ -371,7 +370,6 @@ class IUpdateTableEquipTest {
                     id = 2,
                     nro = 2,
                     idOperClass = 2,
-                    descOperClass = "Equip2",
                     type = TypeEquip.TRUCK
                 ),
                 model2

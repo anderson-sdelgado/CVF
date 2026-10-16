@@ -2,8 +2,6 @@ package br.com.usinasantafe.cvf.domain.usecases.note
 
 import br.com.usinasantafe.cvf.domain.entities.stable.Equip
 import br.com.usinasantafe.cvf.domain.repositories.stable.EquipRepository
-import br.com.usinasantafe.cvf.domain.repositories.stable.FrontRepository
-import br.com.usinasantafe.cvf.domain.repositories.stable.ReleaseRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.ManagerRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.NoteRepository
 import br.com.usinasantafe.cvf.domain.usecases.common.Token
@@ -14,6 +12,8 @@ import br.com.usinasantafe.cvf.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
+import org.mockito.kotlin.atLeastOnce
+import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import java.net.SocketTimeoutException
 import java.util.Date
@@ -1029,8 +1029,57 @@ class ICheckNroTruckTest {
                 result.exceptionOrNull()!!.cause.toString()
             )
         }
-
-
-
+    
+    @Test
+    fun `Check return CheckTruck OK if function execute successfully`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                managerRepository.getIdFront()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkNroTruck("token", 100, 1)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 200,
+                        idOperClass = 1,
+                        type = TypeEquip.TRUCK,
+                        flagPreCEC = false,
+                        idRelease = 1,
+                        idFront = 1,
+                        dateHourExitMill = Date(1792093294000),
+                        dateHourArrivalField = Date(1792093294000)
+                    )
+                )
+            )
+            whenever(
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            val result = usecase("100")
+            verify(noteRepository, atLeastOnce()).setDate(Date(1792093294000), Date(1792093294000))
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                CheckTruck.OK,
+                result.getOrNull()!!
+            )
+        }
 
 }

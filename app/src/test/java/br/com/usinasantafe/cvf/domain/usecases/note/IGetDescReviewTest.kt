@@ -401,13 +401,11 @@ class IGetDescReviewTest {
                     listOf(
                         Cart(
                             idCart = 20,
-                            position = 1,
-                            nroCart = 200
+                            position = 1
                         ),
                         Cart(
                             idCart = 30,
-                            position = 2,
-                            nroCart = 300
+                            position = 2
                         )
                     )
                 )
@@ -478,13 +476,11 @@ class IGetDescReviewTest {
                     listOf(
                         Cart(
                             idCart = 20,
-                            position = 1,
-                            nroCart = 200
+                            position = 1
                         ),
                         Cart(
                             idCart = 30,
-                            position = 2,
-                            nroCart = 300
+                            position = 2
                         )
                     )
                 )

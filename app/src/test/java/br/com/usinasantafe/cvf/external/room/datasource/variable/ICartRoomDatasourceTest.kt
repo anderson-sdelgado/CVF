@@ -62,24 +62,21 @@ class ICartRoomDatasourceTest {
                 CartRoomModel(
                     idHeader = 1,
                     position = 1,
-                    idCart = 25,
-                    nroCart = 100
+                    idCart = 25
                 )
             )
             cartDao.insert(
                 CartRoomModel(
                     idHeader = 1,
                     position = 2,
-                    idCart = 10,
-                    nroCart = 200
+                    idCart = 10
                 )
             )
             cartDao.insert(
                 CartRoomModel(
                     idHeader = 2,
                     position = 1,
-                    idCart = 145,
-                    nroCart = 450
+                    idCart = 145
                 )
             )
             val result = datasource.listByIdHeader(1)
@@ -98,8 +95,7 @@ class ICartRoomDatasourceTest {
                     id = 1,
                     idHeader = 1,
                     position = 1,
-                    idCart = 25,
-                    nroCart = 100
+                    idCart = 25
                 ),
                 model1
             )
@@ -109,8 +105,7 @@ class ICartRoomDatasourceTest {
                     id = 2,
                     idHeader = 1,
                     position = 2,
-                    idCart = 10,
-                    nroCart = 200
+                    idCart = 10
                 ),
                 model2
             )
@@ -124,8 +119,7 @@ class ICartRoomDatasourceTest {
                     id = 1,
                     idHeader = 1,
                     position = 1,
-                    idCart = 25,
-                    nroCart = 100
+                    idCart = 25
                 )
             )
             val result = datasource.save(
@@ -133,8 +127,7 @@ class ICartRoomDatasourceTest {
                     id = 1,
                     idHeader = 1,
                     position = 1,
-                    idCart = 25,
-                    nroCart = 100
+                    idCart = 25
                 )
             )
             assertEquals(
@@ -158,16 +151,14 @@ class ICartRoomDatasourceTest {
                 CartRoomModel(
                     idHeader = 1,
                     position = 1,
-                    idCart = 25,
-                    nroCart = 100
+                    idCart = 25
                 )
             )
             val result = datasource.save(
                 CartRoomModel(
                     idHeader = 1,
                     position = 2,
-                    idCart = 63,
-                    nroCart = 200
+                    idCart = 63
                 )
             )
             assertEquals(
@@ -185,8 +176,7 @@ class ICartRoomDatasourceTest {
                     id = 1,
                     idHeader = 1,
                     position = 1,
-                    idCart = 25,
-                    nroCart = 100
+                    idCart = 25
                 ),
                 model1
             )
@@ -196,8 +186,7 @@ class ICartRoomDatasourceTest {
                     id = 2,
                     idHeader = 1,
                     position = 2,
-                    idCart = 63,
-                    nroCart = 240
+                    idCart = 63
                 ),
                 model2
             )
@@ -210,24 +199,21 @@ class ICartRoomDatasourceTest {
                 CartRoomModel(
                     idHeader = 1,
                     position = 1,
-                    idCart = 25,
-                    nroCart = 100
+                    idCart = 25
                 )
             )
             cartDao.insert(
                 CartRoomModel(
                     idHeader = 1,
                     position = 2,
-                    idCart = 63,
-                    nroCart = 200
+                    idCart = 63
                 )
             )
             cartDao.insert(
                 CartRoomModel(
                     idHeader = 2,
                     position = 1,
-                    idCart = 145,
-                    nroCart = 400
+                    idCart = 145
                 )
             )
             val listBefore = cartDao.all()
@@ -241,8 +227,7 @@ class ICartRoomDatasourceTest {
                     id = 1,
                     idHeader = 1,
                     position = 1,
-                    idCart = 25,
-                    nroCart = 100
+                    idCart = 25
                 ),
                 modelBefore1
             )
@@ -252,8 +237,7 @@ class ICartRoomDatasourceTest {
                     id = 2,
                     idHeader = 1,
                     position = 2,
-                    idCart = 63,
-                    nroCart = 200
+                    idCart = 63
                 ),
                 modelBefore2
             )
@@ -263,8 +247,7 @@ class ICartRoomDatasourceTest {
                     id = 3,
                     idHeader = 2,
                     position = 1,
-                    idCart = 145,
-                    nroCart = 100
+                    idCart = 145
                 ),
                 modelBefore3
             )
@@ -284,8 +267,7 @@ class ICartRoomDatasourceTest {
                     id = 3,
                     idHeader = 2,
                     position = 1,
-                    idCart = 145,
-                    nroCart = 100
+                    idCart = 145
                 ),
                 modelAfter
             )

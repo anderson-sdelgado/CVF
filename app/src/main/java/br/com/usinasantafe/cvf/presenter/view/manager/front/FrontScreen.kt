@@ -140,7 +140,7 @@ fun FrontContent(
         BackHandler {}
 
         if (status.flagDialog) {
-            MsgUpdate(status = status, onClickOk = onCloseDialog, value = stringResource(id = R.string.text_front))
+            MsgUpdate(status = status, onClickOk = onCloseDialog, stringResource(id = R.string.text_front))
         }
 
         if (status.flagProgress) {

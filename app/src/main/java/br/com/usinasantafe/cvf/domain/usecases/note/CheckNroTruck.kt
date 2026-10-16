@@ -35,35 +35,41 @@ class ICheckNroTruck @Inject constructor(
     override suspend fun invoke(text: String): Result<CheckTruck> =
         call(getClassAndMethod()) {
             val nro = tryCatch(ERROR_STRING_TO_INT) { text.toInt() }
-            if(checkNetwork.isConnected()) {
-                val token = token().getOrThrow()
-                val idFront = managerRepository.getIdFront().getOrThrow().required("idFront")
-                return@call equipRepository.checkNroTruck(token, nro, idFront).fold(
-                    onSuccess = { entity ->
-                        if(entity.id == 0) return@call CheckTruck.INVALID
-                        val flagPreCEC = entity::flagPreCEC.required()
-                        if(flagPreCEC) return@call CheckTruck.PRE_CEC_EXISTENT
-                        if((entity.idFront == null) || (entity.idRelease == null)) return@call CheckTruck.RELEASE_AND_FRONT_INVALID
-                        val idRelease = managerRepository.getIdRelease().getOrThrow().required("idRelease")
-                        if((idFront != entity.idFront) || (idRelease != entity.idRelease)) return@call CheckTruck.RELEASE_AND_FRONT_INVALID
-                        val dateHourExitMill = entity::dateHourExitMill.required()
-                        val dateHourArrivalField = entity::dateHourArrivalField.required()
-                        noteRepository.setDate(dateHourExitMill, dateHourArrivalField).getOrThrow()
-                        CheckTruck.OK
-                    },
-                    onFailure = {
-                        if(it.cause is SocketTimeoutException) {
-                            handleFailure(it, getClassAndMethod())
-                            val check = equipRepository.checkNroTruck(nro).getOrThrow()
-                            return@fold if(check) CheckTruck.OK else CheckTruck.INVALID
-                        }
-                        throw it
-                    }
-                )
+
+            if (!checkNetwork.isConnected()) {
+                handleFailure(NO_CONNECTION, getClassAndMethod())
+                val check = equipRepository.checkNroTruck(nro).getOrThrow()
+                if(check) CheckTruck.OK else CheckTruck.INVALID
             }
-            handleFailure(NO_CONNECTION, getClassAndMethod())
-            val check = equipRepository.checkNroTruck(nro).getOrThrow()
-            if(check) CheckTruck.OK else CheckTruck.INVALID
+
+            val token = token().getOrThrow()
+            val idFront = managerRepository.getIdFront().getOrThrow().required("idFront")
+            val idRelease = managerRepository.getIdRelease().getOrThrow().required("idRelease")
+            return@call equipRepository.checkNroTruck(token, nro, idFront).fold(
+                onSuccess = { entity ->
+                    when {
+                        entity.id == 0 -> CheckTruck.INVALID
+                        entity::flagPreCEC.required() -> CheckTruck.PRE_CEC_EXISTENT
+                        ((entity.idFront == null) || (entity.idRelease == null)) -> CheckTruck.RELEASE_AND_FRONT_INVALID
+                        ((idFront != entity.idFront) || (idRelease != entity.idRelease)) -> CheckTruck.RELEASE_AND_FRONT_INVALID
+                        else -> {
+                            val dateHourExitMill = entity::dateHourExitMill.required()
+                            val dateHourArrivalField = entity::dateHourArrivalField.required()
+                            noteRepository.setDate(dateHourExitMill, dateHourArrivalField)
+                                .getOrThrow()
+                            CheckTruck.OK
+                        }
+                    }
+                },
+                onFailure = { throwable ->
+                    if(throwable.cause is SocketTimeoutException) {
+                        handleFailure(throwable, getClassAndMethod())
+                        val check = equipRepository.checkNroTruck(nro).getOrThrow()
+                        return@fold if(check) CheckTruck.OK else CheckTruck.INVALID
+                    }
+                    throw throwable
+                }
+            )
         }
 
 }

@@ -289,10 +289,10 @@ fun AlertDialogProgressDesign(
 }
 
 @Composable
-fun MsgUpdate(status : UiStatusStateUpdate, onClickOk: () -> Unit, value: String = ""){
+fun MsgUpdate(status : UiStatusStateUpdate, onClickOk: () -> Unit, vararg values: String){
     val text =
         if (status.flagFailure) {
-            errors(status.errors, status.failure, value)
+            errors(status.errors, status.failure, *values)
         } else {
             msg(status.levelUpdate, status.failure, status.tableUpdate)
         }

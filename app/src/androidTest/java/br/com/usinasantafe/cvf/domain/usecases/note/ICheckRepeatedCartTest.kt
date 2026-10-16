@@ -61,7 +61,6 @@ class ICheckRepeatedCartTest {
                         id = 10,
                         nro = 123,
                         idOperClass = 13,
-                        descOperClass = "Test",
                         type = TypeEquip.TRUCK
                     )
                 )
@@ -90,7 +89,6 @@ class ICheckRepeatedCartTest {
                         id = 10,
                         nro = 123,
                         idOperClass = 13,
-                        descOperClass = "Test",
                         type = TypeEquip.TRUCK
                     )
                 )
@@ -121,7 +119,6 @@ class ICheckRepeatedCartTest {
                         id = 10,
                         nro = 123,
                         idOperClass = 13,
-                        descOperClass = "Test",
                         type = TypeEquip.TRUCK
                     )
                 )

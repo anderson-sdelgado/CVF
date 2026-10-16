@@ -216,7 +216,7 @@ class IEquipRepositoryTest {
                     Exception()
                 )
             )
-            val result = repository.checkNroCart("token", 123456, 0)
+            val result = repository.checkNroCart("token", 123456)
             assertEquals(
                 true,
                 result.isFailure
@@ -255,7 +255,7 @@ class IEquipRepositoryTest {
                     Exception()
                 )
             )
-            val result = repository.checkNroCart("token", 123456, 0)
+            val result = repository.checkNroCart("token", 123456)
             assertEquals(
                 true,
                 result.isFailure
@@ -285,7 +285,7 @@ class IEquipRepositoryTest {
                     )
                 )
             )
-            val result = repository.checkNroCart("token", 123456, 0)
+            val result = repository.checkNroCart("token", 123456)
             verify(equipRoomDatasource, atLeastOnce()).deleteByNro(123456)
             assertEquals(
                 true,
@@ -333,7 +333,7 @@ class IEquipRepositoryTest {
                     Exception()
                 )
             )
-            val result = repository.checkNroCart("token", 123, 0)
+            val result = repository.checkNroCart("token", 123)
             assertEquals(
                 true,
                 result.isFailure
@@ -363,7 +363,7 @@ class IEquipRepositoryTest {
                     )
                 )
             )
-            val result = repository.checkNroCart("token", 123, 1)
+            val result = repository.checkNroCart("token", 123)
             verify(
                 equipRoomDatasource,
                 atLeastOnce()
@@ -405,7 +405,7 @@ class IEquipRepositoryTest {
                     )
                 )
             )
-            val result = repository.checkNroCart("token", 123, 0)
+            val result = repository.checkNroCart("token", 123)
             verify(
                 equipRoomDatasource,
                 atLeastOnce()
@@ -447,7 +447,7 @@ class IEquipRepositoryTest {
                     )
                 )
             )
-            val result = repository.checkNroCart("token", 123, 0)
+            val result = repository.checkNroCart("token", 123)
             verify(
                 equipRoomDatasource,
                 atLeastOnce()
@@ -489,7 +489,7 @@ class IEquipRepositoryTest {
                     )
                 )
             )
-            val result = repository.checkNroCart("token", 123, 2)
+            val result = repository.checkNroCart("token", 123)
             verify(
                 equipRoomDatasource,
                 atLeastOnce()
