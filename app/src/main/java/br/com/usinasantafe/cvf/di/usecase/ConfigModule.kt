@@ -39,4 +39,8 @@ interface ConfigModule {
     @Singleton
     fun bindGetStatusSend(usecase: IGetStatusSend): GetStatusSend
 
+    @Binds
+    @Singleton
+    fun bindSendResponse(usecase: ISendResponse): SendResponse
+
 }

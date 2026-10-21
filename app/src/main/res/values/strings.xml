@@ -74,4 +74,5 @@
     <string name="text_review_item_exit_field">DATA/HORA SAÍDA CAMPO:</string>
     <string name="text_msg_pre_cec_existent">O equipamento já possui um pré-certificado em aberto. Por favor, confira o número digitado ou entre em contato com a balança.</string>
     <string name="text_msg_milling_weighing">A carreta digitada consta no estoque através do CEC %3$s de %4$s. Por favor, confira o número ou entre em contato com o COA.</string>
+    <string name="text_device_deactivated">Esse número de aparelho desativado! Por favor, entre em contato com o COA.</string>
 </resources>

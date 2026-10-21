@@ -16,4 +16,5 @@ interface ConfigRepository {
     suspend fun getFlagUpdate(): Result<Boolean>
     suspend fun setTokenFCM(token: String): Result<Boolean>
     fun observe(): Flow<Config>
+    suspend fun sendResponse(token: String): EmptyResult
 }

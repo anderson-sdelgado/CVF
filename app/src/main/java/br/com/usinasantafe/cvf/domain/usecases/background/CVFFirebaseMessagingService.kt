@@ -1,11 +1,14 @@
 package br.com.usinasantafe.cvf.domain.usecases.background
 
+import android.util.Log
 import br.com.usinasantafe.cvf.domain.usecases.config.SetTokenFCM
 import br.com.usinasantafe.cvf.domain.usecases.manager.UpdateManager
 import br.com.usinasantafe.cvf.utils.getClassAndMethod
 import br.com.usinasantafe.cvf.utils.handleFailure
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -22,6 +25,9 @@ class CVFFirebaseMessagingService : FirebaseMessagingService() {
     @Inject
     lateinit var updateManager: UpdateManager
 
+    @Inject
+    lateinit var startWorkManager: StartWorkManager
+
     private val job = SupervisorJob()
     private val scope = CoroutineScope(Dispatchers.IO + job)
 
@@ -35,15 +41,30 @@ class CVFFirebaseMessagingService : FirebaseMessagingService() {
         super.onMessageReceived(remoteMessage)
 
         if (remoteMessage.data.isNotEmpty()) {
-            val managerJson = remoteMessage.data["manager"]!!
-            val frontJson = remoteMessage.data["front"]!!
-            val releaseJson = remoteMessage.data["release"]!!
+            if (remoteMessage.data["type"]?.equals("manager", ignoreCase = true) == true) {
+                val dataJson = remoteMessage.data["data"] ?: return
+                val gson = Gson()
+                val typeToken = object : TypeToken<Map<String, Any>>() {}.type
+                val dataMap: Map<String, Any> = gson.fromJson(dataJson, typeToken)
 
-            scope.launch {
-                try {
-                    updateManager(managerJson, frontJson, releaseJson).getOrThrow()
-                } catch (e: Exception) {
-                    handleFailure(e, getClassAndMethod())
+                val managerMap = dataMap["manager"] as? Map<*, *> ?: return
+                val frontMap = dataMap["front"] as? Map<*, *> ?: return
+                val releaseMap = dataMap["release"] as? Map<*, *> ?: return
+
+                val managerJson = gson.toJson(managerMap)
+                val frontJson = gson.toJson(frontMap)
+                val releaseJson = gson.toJson(releaseMap)
+
+                scope.launch {
+                    try {
+                        updateManager(managerJson, frontJson, releaseJson).getOrThrow()
+                    } catch (e: Exception) {
+                        handleFailure(e, getClassAndMethod())
+                    }
+                }
+            } else {
+                scope.launch {
+                    startWorkManager()
                 }
             }
         }

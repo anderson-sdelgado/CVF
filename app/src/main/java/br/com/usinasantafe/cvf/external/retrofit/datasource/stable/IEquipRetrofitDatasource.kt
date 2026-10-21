@@ -31,10 +31,10 @@ class IEquipRetrofitDatasource @Inject constructor(
             result.data!!
         }
 
-    override suspend fun checkByNroTruck(token: String, nro: Int, idFront: Int): Result<EquipRetrofitModel> =
+    override suspend fun checkByNroTruckAndIdFront(token: String, nro: Int, idFront: Int): Result<EquipRetrofitModel> =
         result(getClassAndMethod()) {
             val model = EquipRetrofitOutput(nro, idFront)
-            val result = equipApiShortTime.checkByNroTruck(token, model).body()!!
+            val result = equipApiShortTime.checkByNroTruckAndIdFront(token, model).body()!!
             if (result.status != SUCCESS) throw Exception(result.failure ?: UNKNOWN_ERROR)
             result.data!!
         }

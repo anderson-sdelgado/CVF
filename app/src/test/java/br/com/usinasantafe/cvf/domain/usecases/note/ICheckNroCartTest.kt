@@ -5,6 +5,7 @@ import br.com.usinasantafe.cvf.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.cvf.domain.usecases.common.Token
 import br.com.usinasantafe.cvf.lib.CheckCart
 import br.com.usinasantafe.cvf.lib.TypeEquip
+import br.com.usinasantafe.cvf.presenter.model.CECModel
 import br.com.usinasantafe.cvf.utils.CheckNetwork
 import br.com.usinasantafe.cvf.utils.resultFailure
 import kotlinx.coroutines.test.runTest
@@ -12,6 +13,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 import java.net.SocketTimeoutException
+import java.util.Date
 import kotlin.test.assertEquals
 
 class ICheckNroCartTest {
@@ -28,7 +30,7 @@ class ICheckNroCartTest {
     @Test
     fun `Check return failure if value of field is incorrect`() =
         runTest {
-            val result = usecase("de25", 1)
+            val result = usecase("de25")
             assertEquals(
                 true,
                 result.isFailure
@@ -52,21 +54,21 @@ class ICheckNroCartTest {
                 false
             )
             whenever(
-                equipRepository.checkNroCart(100,2)
+                equipRepository.checkByNroCart(100)
             ).thenReturn(
                 resultFailure(
-                    "IEquipRepository.check",
+                    "IEquipRepository.checkNroCart",
                     "-",
                     Exception()
                 )
             )
-            val result = usecase("100", 2)
+            val result = usecase("100")
             assertEquals(
                 true,
                 result.isFailure
             )
             assertEquals(
-                "ICheckNroCart -> IEquipRepository.check",
+                "ICheckNroCart -> IEquipRepository.checkNroCart",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -84,11 +86,11 @@ class ICheckNroCartTest {
                 false
             )
             whenever(
-                equipRepository.checkNroCart(100, 2)
+                equipRepository.checkByNroCart(100)
             ).thenReturn(
                 Result.success(false)
             )
-            val result = usecase("100", 2)
+            val result = usecase("100")
             assertEquals(
                 true,
                 result.isSuccess
@@ -116,7 +118,7 @@ class ICheckNroCartTest {
                     Exception()
                 )
             )
-            val result = usecase("100", 2)
+            val result = usecase("100")
             assertEquals(
                 true,
                 result.isFailure
@@ -128,42 +130,6 @@ class ICheckNroCartTest {
             assertEquals(
                 "java.lang.Exception",
                 result.exceptionOrNull()!!.cause.toString()
-            )
-        }
-
-    @Test
-    fun `Check return correct if connection and EquipRepository check(Retrofit) execute successfully`() =
-        runTest {
-            whenever(
-                checkNetwork.isConnected()
-            ).thenReturn(
-                true
-            )
-            whenever(
-                token()
-            ).thenReturn(
-                Result.success("token")
-            )
-            whenever(
-                equipRepository.checkNroCart("token", 100)
-            ).thenReturn(
-                Result.success(
-                    Equip(
-                        id = 1,
-                        nro = 100,
-                        idOperClass = 1,
-                        type = TypeEquip.CART
-                    )
-                )
-            )
-            val result = usecase("100", 2)
-            assertEquals(
-                true,
-                result.isSuccess
-            )
-            assertEquals(
-                Pair(CheckCart.OK, null),
-                result.getOrNull()!!
             )
         }
 
@@ -181,7 +147,7 @@ class ICheckNroCartTest {
                 Result.success("token")
             )
             whenever(
-                equipRepository.checkNroCart("token", 100)
+                equipRepository.checkByNroCart("token", 100)
             ).thenReturn(
                 resultFailure(
                     "IEquipRepository.check(Retrofit)",
@@ -189,7 +155,7 @@ class ICheckNroCartTest {
                     Exception()
                 )
             )
-            val result = usecase("100", 2)
+            val result = usecase("100")
             assertEquals(
                 true,
                 result.isFailure
@@ -218,7 +184,7 @@ class ICheckNroCartTest {
                 Result.success("token")
             )
             whenever(
-                equipRepository.checkNroCart("token", 100)
+                equipRepository.checkByNroCart("token", 100)
             ).thenReturn(
                 resultFailure(
                     "IEquipRepository.check(Retrofit)",
@@ -227,7 +193,7 @@ class ICheckNroCartTest {
                 )
             )
             whenever(
-                equipRepository.checkNroCart(100, 2)
+                equipRepository.checkByNroCart(100)
             ).thenReturn(
                 resultFailure(
                     "IEquipRepository.check(Room)",
@@ -235,7 +201,7 @@ class ICheckNroCartTest {
                     Exception()
                 )
             )
-            val result = usecase("100", 2)
+            val result = usecase("100")
             assertEquals(
                 true,
                 result.isFailure
@@ -264,7 +230,7 @@ class ICheckNroCartTest {
                 Result.success("token")
             )
             whenever(
-                equipRepository.checkNroCart("token", 100)
+                equipRepository.checkByNroCart("token", 100)
             ).thenReturn(
                 resultFailure(
                     "IEquipRepository.check(Retrofit)",
@@ -273,11 +239,11 @@ class ICheckNroCartTest {
                 )
             )
             whenever(
-                equipRepository.checkNroCart(100, 2)
+                equipRepository.checkByNroCart(100)
             ).thenReturn(
                 Result.success(false)
             )
-            val result = usecase("100", 2)
+            val result = usecase("100")
             assertEquals(
                 true,
                 result.isSuccess
@@ -285,6 +251,245 @@ class ICheckNroCartTest {
             assertEquals(
 
                 Pair(CheckCart.INVALID, null),
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `Check return CheckCart INVALID if entity return id is 0`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                equipRepository.checkByNroCart("token", 100)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 0,
+                        nro = 0,
+                        idOperClass = 0,
+                        type = TypeEquip.CART
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                Pair(CheckCart.INVALID, null),
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `Check return failure if flagPreCEC is null`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                equipRepository.checkByNroCart("token", 100)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 100,
+                        idOperClass = 1,
+                        type = TypeEquip.CART
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "ICheckNroCart -> flagPreCEC is required",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.NullPointerException: flagPreCEC is required",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `Check return CheckCart PRE_CEC_EXISTENT if flagPreCEC is true`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                equipRepository.checkByNroCart("token", 100)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 100,
+                        idOperClass = 1,
+                        type = TypeEquip.CART,
+                        flagPreCEC = true
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                Pair(CheckCart.PRE_CEC_EXISTENT, null),
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `Check return failure if have error in Repository `() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                equipRepository.checkByNroCart("token", 100)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 100,
+                        idOperClass = 1,
+                        type = TypeEquip.CART,
+                        flagPreCEC = false,
+                        nroCEC = 123456
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "ICheckNroCart -> dateHourCEC is required",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.NullPointerException: dateHourCEC is required",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `Check return CheckCart PENDING_WEIGHING if nroCEC is not null and dateHourCEC is not null`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                equipRepository.checkByNroCart("token", 100)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 100,
+                        idOperClass = 1,
+                        type = TypeEquip.CART,
+                        flagPreCEC = false,
+                        nroCEC = 123456,
+                        dateHourCEC = Date(1792410797000)
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                Pair(
+                    CheckCart.PENDING_WEIGHING,
+                    CECModel(
+                        "123456",
+                        "19/10/2026 08:53"
+                    )
+                ),
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `Check return CheckCart OK if nroCEC is null, dateHourCEC is null and flagPreCEC is false`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                equipRepository.checkByNroCart("token", 100)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 100,
+                        idOperClass = 1,
+                        type = TypeEquip.CART,
+                        flagPreCEC = false,
+                        nroCEC = null,
+                        dateHourCEC = null
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                Pair(CheckCart.OK, null),
                 result.getOrNull()!!
             )
         }

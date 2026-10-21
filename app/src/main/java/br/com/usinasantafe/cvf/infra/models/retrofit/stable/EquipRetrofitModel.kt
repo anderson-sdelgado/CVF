@@ -57,7 +57,7 @@ fun EquipRetrofitModel.retrofitModelToEntity(): Equip {
             descPropAgrRelease = descPropAgrRelease,
             dateHourExitMill = dateHourExitMill?.stringToDate(),
             dateHourArrivalField = dateHourArrivalField?.stringToDate(),
-            flagPreCEC = flagPreCEC == 1,
+            flagPreCEC = flagPreCEC?.let { it == 1 },
             nroCEC = nroCEC,
             dateHourCEC = dateHourCEC?.stringToDate()
         )

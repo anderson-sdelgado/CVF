@@ -478,7 +478,7 @@ class CartViewModelTest {
                 Result.success(false)
             )
             whenever(
-                checkNroCart("100", 2)
+                checkNroCart("100")
             ).thenReturn(
                 resultFailure(
                     context = "CheckNroCart",
@@ -534,7 +534,7 @@ class CartViewModelTest {
                 Result.success(false)
             )
             whenever(
-                checkNroCart("100", 1)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.INVALID, null))
             )
@@ -586,7 +586,7 @@ class CartViewModelTest {
                 Result.success(false)
             )
             whenever(
-                checkNroCart("100", 1)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.PRE_CEC_EXISTENT, null))
             )
@@ -638,7 +638,7 @@ class CartViewModelTest {
                 Result.success(false)
             )
             whenever(
-                checkNroCart("100", 1)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(
                     Pair(
@@ -693,7 +693,7 @@ class CartViewModelTest {
                 Result.success(TypeTruck.HAULAGE_TRUCK)
             )
             whenever(
-                checkNroCart("100", 2)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.OK, null))
             )
@@ -749,7 +749,7 @@ class CartViewModelTest {
                 Result.success(TypeTruck.HAULAGE_TRUCK)
             )
             whenever(
-                checkNroCart("100", 2)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.OK, null))
             )
@@ -801,7 +801,7 @@ class CartViewModelTest {
                 Result.success(TypeTruck.HAULAGE_TRUCK)
             )
             whenever(
-                checkNroCart("100", 1)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.OK, null))
             )
@@ -862,7 +862,7 @@ class CartViewModelTest {
                 Result.success(TypeTruck.HAULAGE_TRUCK)
             )
             whenever(
-                checkNroCart("100", 1)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.OK, null))
             )
@@ -919,7 +919,7 @@ class CartViewModelTest {
                 Result.success(TypeTruck.HAULAGE_TRUCK)
             )
             whenever(
-                checkNroCart("100", 2)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.OK, null))
             )
@@ -985,7 +985,7 @@ class CartViewModelTest {
                 Result.success(TypeTruck.HAULAGE_TRUCK)
             )
             whenever(
-                checkNroCart("100", 2)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.OK, null))
             )
@@ -1052,7 +1052,7 @@ class CartViewModelTest {
                 Result.success(TypeTruck.HAULAGE_TRUCK)
             )
             whenever(
-                checkNroCart("100", 3)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.OK, null))
             )
@@ -1106,7 +1106,7 @@ class CartViewModelTest {
                 Result.success(TypeTruck.HAULAGE_TRUCK)
             )
             whenever(
-                checkNroCart("100", 2)
+                checkNroCart("100")
             ).thenReturn(
                 Result.success(Pair(CheckCart.OK, null))
             )

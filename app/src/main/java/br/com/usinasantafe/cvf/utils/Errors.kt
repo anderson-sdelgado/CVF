@@ -7,6 +7,7 @@ const val ERROR_STRING_TO_LONG = "stringToLong"
 const val UNKNOWN_ERROR = "Unknown Error"
 const val NO_CONNECTION = "No Connection"
 const val ERROR_STRING_TO_INT = "stringToInt"
+const val DEVICE_DEACTIVATED = "Device Deactivated"
 
 fun resultFailure(
     context: String,

@@ -6,6 +6,10 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequest
 import androidx.work.WorkManager
+import br.com.usinasantafe.cvf.domain.usecases.config.SetStatusSend
+import br.com.usinasantafe.cvf.lib.StatusSend
+import br.com.usinasantafe.cvf.utils.getClassAndMethod
+import br.com.usinasantafe.cvf.utils.handleFailure
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import kotlin.jvm.java
@@ -15,10 +19,12 @@ interface StartWorkManager {
 }
 
 class IStartWorkManager @Inject constructor(
-    private val workManager: WorkManager
+    private val workManager: WorkManager,
+    private val setStatusSend: SetStatusSend
 ): StartWorkManager {
 
     override suspend fun invoke() {
+        setStatusSend(StatusSend.SEND).onFailure { handleFailure(it, getClassAndMethod()) }
         val constraints = Constraints
             .Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)

@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import br.com.usinasantafe.cvf.domain.usecases.config.GetConfig
+import br.com.usinasantafe.cvf.domain.usecases.config.SendResponse
 import br.com.usinasantafe.cvf.domain.usecases.config.SetStatusSend
 import br.com.usinasantafe.cvf.domain.usecases.manager.HasSendManager
 import br.com.usinasantafe.cvf.domain.usecases.manager.SendManager
@@ -26,6 +27,7 @@ class ProcessWorkManager @AssistedInject constructor(
     private val sendManager: SendManager,
     private val hasSendNote: HasSendNote,
     private val sendNote: SendNote,
+    private val sendResponse: SendResponse
 ): CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
@@ -35,10 +37,13 @@ class ProcessWorkManager @AssistedInject constructor(
             return Result.success()
         } ?: return Result.success()
 
-        setStatusSend(StatusSend.SEND).onFailure { handleFailure(it, getClassAndMethod()) }
-
         sendStep(hasSendManager::invoke, sendManager::invoke)?.let { return it }
         sendStep(hasSendNote::invoke, sendNote::invoke)?.let { return it }
+        sendResponse().onFailure { error ->
+            handleFailure(error, getClassAndMethod())
+            setStatusSend(StatusSend.SEND).onFailure { handleFailure(it, getClassAndMethod()) }
+            return Result.retry()
+        }
 
         setStatusSend(StatusSend.SENT).onFailure { handleFailure(it, getClassAndMethod()) }
 

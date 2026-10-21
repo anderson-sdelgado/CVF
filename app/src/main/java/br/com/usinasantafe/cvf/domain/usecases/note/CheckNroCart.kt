@@ -3,7 +3,6 @@ package br.com.usinasantafe.cvf.domain.usecases.note
 import br.com.usinasantafe.cvf.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.cvf.domain.usecases.common.Token
 import br.com.usinasantafe.cvf.lib.CheckCart
-import br.com.usinasantafe.cvf.lib.CheckTruck
 import br.com.usinasantafe.cvf.presenter.model.CECModel
 import br.com.usinasantafe.cvf.utils.CheckNetwork
 import br.com.usinasantafe.cvf.utils.ERROR_STRING_TO_INT
@@ -18,7 +17,7 @@ import java.net.SocketTimeoutException
 import javax.inject.Inject
 
 interface CheckNroCart {
-    suspend operator fun invoke(text: String, pos: Int): Result<Pair<CheckCart, CECModel?>>
+    suspend operator fun invoke(text: String): Result<Pair<CheckCart, CECModel?>>
 }
 
 class ICheckNroCart @Inject constructor(
@@ -27,7 +26,7 @@ class ICheckNroCart @Inject constructor(
     private val equipRepository: EquipRepository
 ): CheckNroCart {
 
-    override suspend fun invoke(text: String, pos: Int): Result<Pair<CheckCart, CECModel?>> =
+    override suspend fun invoke(text: String): Result<Pair<CheckCart, CECModel?>> =
         call(getClassAndMethod()) {
             val nro = tryCatch(ERROR_STRING_TO_INT) { text.toInt() }
 
@@ -36,12 +35,12 @@ class ICheckNroCart @Inject constructor(
 
             if (!checkNetwork.isConnected()) {
                 handleFailure(NO_CONNECTION, getClassAndMethod())
-                val check = equipRepository.checkNroCart(nro, pos).getOrThrow()
+                val check = equipRepository.checkByNroCart(nro).getOrThrow()
                 return@call resolveCartCheck(check)
             }
 
             val authToken = token().getOrThrow()
-            equipRepository.checkNroCart(authToken, nro).fold(
+            equipRepository.checkByNroCart(authToken, nro).fold(
                 onSuccess = { entity ->
                     when {
                         entity.id == 0 -> Pair(CheckCart.INVALID, null)
@@ -59,7 +58,7 @@ class ICheckNroCart @Inject constructor(
                 onFailure = { throwable ->
                     if (throwable.cause is SocketTimeoutException) {
                         handleFailure(throwable, getClassAndMethod())
-                        val check = equipRepository.checkNroCart(nro, pos).getOrThrow()
+                        val check = equipRepository.checkByNroCart(nro).getOrThrow()
                         resolveCartCheck(check)
                     } else {
                         throw throwable

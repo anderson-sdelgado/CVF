@@ -6,6 +6,7 @@ import br.com.usinasantafe.cvf.infra.datasource.retrofit.variable.ConfigRetrofit
 import br.com.usinasantafe.cvf.infra.models.retrofit.variable.ConfigRetrofitModelInput
 import br.com.usinasantafe.cvf.infra.models.retrofit.variable.ConfigRetrofitModelOutput
 import br.com.usinasantafe.cvf.lib.SUCCESS
+import br.com.usinasantafe.cvf.utils.EmptyResult
 import br.com.usinasantafe.cvf.utils.UNKNOWN_ERROR
 import br.com.usinasantafe.cvf.utils.getClassAndMethod
 import br.com.usinasantafe.cvf.utils.result
@@ -19,5 +20,10 @@ class IConfigRetrofitDatasource @Inject constructor(
             val result = configApi.send(retrofitModelOutput).body()!!
             if (result.status != SUCCESS) throw Exception(result.failure ?: UNKNOWN_ERROR)
             result
+        }
+
+    override suspend fun sendResponse(token: String): EmptyResult=
+        result(getClassAndMethod()) {
+            configApi.check(token)
         }
 }

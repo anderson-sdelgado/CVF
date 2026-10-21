@@ -3,6 +3,7 @@ package br.com.usinasantafe.cvf.lib
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import br.com.usinasantafe.cvf.R
+import br.com.usinasantafe.cvf.utils.DEVICE_DEACTIVATED
 
 @Composable
 fun msg(levelUpdate: LevelUpdate?, failure: String, tableUpdate: String): String {
@@ -33,10 +34,12 @@ fun errors(errors: Errors, failure: String, vararg values: String): String {
             id = R.string.text_update_failure,
             failure
         )
-        Errors.TOKEN -> stringResource(
-            id = R.string.text_token_failure,
-            failure
-        )
+        Errors.TOKEN -> {
+            if (failure.contains(DEVICE_DEACTIVATED, ignoreCase = true))
+                stringResource(id = R.string.text_device_deactivated)
+            else
+                stringResource(id = R.string.text_token_failure, failure)
+        }
         Errors.INVALID -> {
             stringResource(
                 id = R.string.text_input_data_invalid,

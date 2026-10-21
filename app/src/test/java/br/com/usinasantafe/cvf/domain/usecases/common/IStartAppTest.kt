@@ -3,6 +3,7 @@ package br.com.usinasantafe.cvf.domain.usecases.common
 import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.ManagerRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.NoteRepository
+import br.com.usinasantafe.cvf.domain.usecases.background.StartWorkManager
 import br.com.usinasantafe.cvf.lib.FlowApp
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.utils.resultFailure
@@ -19,10 +20,12 @@ class IStartAppTest {
     private val configRepository = mock<ConfigRepository>()
     private val managerRepository = mock<ManagerRepository>()
     private val noteRepository = mock<NoteRepository>()
+    private val startWorkManager = mock<StartWorkManager>()
     private val usecase = IStartApp(
         configRepository = configRepository,
         managerRepository = managerRepository,
-        noteRepository = noteRepository
+        noteRepository = noteRepository,
+        startWorkManager = startWorkManager
     )
 
     @Test

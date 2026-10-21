@@ -126,6 +126,10 @@ class IEquipRepositoryTest {
         runTest {
             val result = repository.deleteAll()
             verify(equipRoomDatasource, atLeastOnce()).deleteAll()
+            assertEquals(
+                true,
+                result.isSuccess
+            )
         }
 
     @Test
@@ -205,24 +209,24 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Retrofit) - Check return failure if have error in EquipRetrofitDatasource check`() =
+    fun `checkByNroCart(Retrofit) - Check return failure if have error in EquipRetrofitDatasource checkByNroCart`() =
         runTest {
             whenever(
                 equipRetrofitDatasource.checkByNroCart("token", 123456)
             ).thenReturn(
                 resultFailure(
-                    "IEquipRetrofitDatasource.check",
+                    "IEquipRetrofitDatasource.checkByNroCart",
                     "-",
                     Exception()
                 )
             )
-            val result = repository.checkNroCart("token", 123456)
+            val result = repository.checkByNroCart("token", 123456)
             assertEquals(
                 true,
                 result.isFailure
             )
             assertEquals(
-                "IEquipRepository.check -> IEquipRetrofitDatasource.check",
+                "IEquipRepository.checkByNroCart -> IEquipRetrofitDatasource.checkByNroCart",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -232,7 +236,7 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Retrofit) - Check return failure if have error in ColabRoomDatasource deleteByReg`() =
+    fun `checkByNroCart(Retrofit) - Check return failure if have error in EquipRoomDatasource deleteByReg`() =
         runTest {
             whenever(
                 equipRetrofitDatasource.checkByNroCart("token", 123456)
@@ -255,13 +259,13 @@ class IEquipRepositoryTest {
                     Exception()
                 )
             )
-            val result = repository.checkNroCart("token", 123456)
+            val result = repository.checkByNroCart("token", 123456)
             assertEquals(
                 true,
                 result.isFailure
             )
             assertEquals(
-                "IEquipRepository.check -> IEquipRoomDatasource.deleteByNro",
+                "IEquipRepository.checkByNroCart -> IEquipRoomDatasource.deleteByNro",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -271,7 +275,7 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Retrofit) - Check return false if function execute successfully and non-existent nro in web service`() =
+    fun `checkByNroCart(Retrofit) - Check return id is 0 if function execute successfully and non-existent nro in web service`() =
         runTest {
             whenever(
                 equipRetrofitDatasource.checkByNroCart("token", 123456)
@@ -281,11 +285,11 @@ class IEquipRepositoryTest {
                         id = 0,
                         nro = 0,
                         idOperClass = 0,
-                        type = 0
+                        type = 1
                     )
                 )
             )
-            val result = repository.checkNroCart("token", 123456)
+            val result = repository.checkByNroCart("token", 123456)
             verify(equipRoomDatasource, atLeastOnce()).deleteByNro(123456)
             assertEquals(
                 true,
@@ -303,7 +307,7 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Retrofit) - Check return failure if have error in ColabRoomDatasource add`() =
+    fun `checkByNroCart(Retrofit) - Check return failure if have error in ColabRoomDatasource add`() =
         runTest {
             whenever(
                 equipRetrofitDatasource.checkByNroCart("token", 123)
@@ -333,13 +337,13 @@ class IEquipRepositoryTest {
                     Exception()
                 )
             )
-            val result = repository.checkNroCart("token", 123)
+            val result = repository.checkByNroCart("token", 123)
             assertEquals(
                 true,
                 result.isFailure
             )
             assertEquals(
-                "IEquipRepository.check -> IEquipRoomDatasource.add",
+                "IEquipRepository.checkByNroCart -> IEquipRoomDatasource.add",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -349,7 +353,7 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Retrofit) - Check return false if function execute successfully and type is TypeEquip TRUCK and pos greater than 0`() =
+    fun `checkByNroCart(Retrofit) - Check return entity if process execute successfully`() =
         runTest {
             whenever(
                 equipRetrofitDatasource.checkByNroCart("token", 123)
@@ -363,7 +367,7 @@ class IEquipRepositoryTest {
                     )
                 )
             )
-            val result = repository.checkNroCart("token", 123)
+            val result = repository.checkByNroCart("token", 123)
             verify(
                 equipRoomDatasource,
                 atLeastOnce()
@@ -381,160 +385,34 @@ class IEquipRepositoryTest {
             )
             assertEquals(
                 Equip(
-                    id = 0,
-                    nro = 0,
-                    idOperClass = 0,
-                    type = TypeEquip.TRUCK
-                ),
-                result.getOrNull()!!
-            )
-        }
-
-    @Test
-    fun `check(Retrofit) - Check return false if function execute successfully and type is TypeEquip CART and pos is 0`() =
-        runTest {
-            whenever(
-                equipRetrofitDatasource.checkByNroCart("token", 123)
-            ).thenReturn(
-                Result.success(
-                    EquipRetrofitModel(
-                        id = 12,
-                        nro = 123,
-                        idOperClass = 10,
-                        type = 2
-                    )
-                )
-            )
-            val result = repository.checkNroCart("token", 123)
-            verify(
-                equipRoomDatasource,
-                atLeastOnce()
-            ).add(
-                EquipRoomModel(
-                    id = 12,
-                    nro = 123,
-                    idOperClass = 10,
-                    type = TypeEquip.CART
-                )
-            )
-            assertEquals(
-                true,
-                result.isSuccess
-            )
-            assertEquals(
-                Equip(
-                    id = 0,
-                    nro = 0,
-                    idOperClass = 0,
-                    type = TypeEquip.TRUCK
-                ),
-                result.getOrNull()!!
-            )
-        }
-
-    @Test
-    fun `check(Retrofit) - Check return true if function execute successfully and type is TypeEquip TRUCK and pos is 0`() =
-        runTest {
-            whenever(
-                equipRetrofitDatasource.checkByNroCart("token", 123)
-            ).thenReturn(
-                Result.success(
-                    EquipRetrofitModel(
-                        id = 12,
-                        nro = 123,
-                        idOperClass = 10,
-                        type = 1
-                    )
-                )
-            )
-            val result = repository.checkNroCart("token", 123)
-            verify(
-                equipRoomDatasource,
-                atLeastOnce()
-            ).add(
-                EquipRoomModel(
                     id = 12,
                     nro = 123,
                     idOperClass = 10,
                     type = TypeEquip.TRUCK
-                )
-            )
-            assertEquals(
-                true,
-                result.isSuccess
-            )
-            assertEquals(
-                Equip(
-                    id = 0,
-                    nro = 0,
-                    idOperClass = 0,
-                    type = TypeEquip.TRUCK
                 ),
                 result.getOrNull()!!
             )
         }
 
     @Test
-    fun `check(Retrofit) - Check return true if function execute successfully and type is TypeEquip CART and pos greater than 0`() =
+    fun `checkByNroTruckAndIdFront(Retrofit) - Check return failure if have error in EquipRetrofitDatasource checkByNroTruckAndIdFront`() =
         runTest {
             whenever(
-                equipRetrofitDatasource.checkByNroCart("token", 123)
-            ).thenReturn(
-                Result.success(
-                    EquipRetrofitModel(
-                        id = 12,
-                        nro = 123,
-                        idOperClass = 10,
-                        type = 2
-                    )
-                )
-            )
-            val result = repository.checkNroCart("token", 123)
-            verify(
-                equipRoomDatasource,
-                atLeastOnce()
-            ).add(
-                EquipRoomModel(
-                    id = 12,
-                    nro = 123,
-                    idOperClass = 10,
-                    type = TypeEquip.CART
-                )
-            )
-            assertEquals(
-                true,
-                result.isSuccess
-            )
-            assertEquals(
-                Equip(
-                    id = 0,
-                    nro = 0,
-                    idOperClass = 0,
-                    type = TypeEquip.TRUCK
-                ),
-                result.getOrNull()!!
-            )
-        }
-
-    @Test
-    fun `check(Room) - Check return failure if have error in EquipRoomDatasource checkByNro`() =
-        runTest {
-            whenever(
-                equipRoomDatasource.hasByNro(100)
+                equipRetrofitDatasource.checkByNroTruckAndIdFront("token", 123, 1)
             ).thenReturn(
                 resultFailure(
-                    "IEquipRoomDatasource.checkByNro",
+                    "IEquipRetrofitDatasource.checkByNroTruckAndIdFront",
                     "-",
                     Exception()
                 )
             )
-            val result = repository.checkNroCart(100, 0)
+            val result = repository.checkByNroTruckAndIdFront("token", 123, 1)
             assertEquals(
                 true,
                 result.isFailure
             )
             assertEquals(
-                "IEquipRepository.check -> IEquipRoomDatasource.checkByNro",
+                "IEquipRepository.checkByNroTruckAndIdFront -> IEquipRetrofitDatasource.checkByNroTruckAndIdFront",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -544,14 +422,197 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Room) - Check return false if function execute successfully and EquipRoomDatasource checkByNro return false`() =
+    fun `checkByNroTruckAndIdFront(Retrofit) - Check return failure if have error in EquipRoomDatasource deleteByNro`() =
         runTest {
             whenever(
-                equipRoomDatasource.hasByNro(100)
+                equipRetrofitDatasource.checkByNroTruckAndIdFront("token", 123, 1)
+            ).thenReturn(
+                Result.success(
+                    EquipRetrofitModel(
+                        id = 0,
+                        nro = 0,
+                        idOperClass = 0,
+                        type = 1
+                    )
+                )
+            )
+            whenever(
+                equipRoomDatasource.deleteByNro(123)
+            ).thenReturn(
+                resultFailure(
+                    "IEquipRoomDatasource.deleteByNro",
+                    "-",
+                    Exception()
+                )
+            )
+            val result = repository.checkByNroTruckAndIdFront("token", 123, 1)
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "IEquipRepository.checkByNroTruckAndIdFront -> IEquipRoomDatasource.deleteByNro",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `checkByNroTruckAndIdFront(Retrofit) - Check return id is 0 if function execute successfully and non-existent nro in web service`() =
+        runTest {
+            whenever(
+                equipRetrofitDatasource.checkByNroTruckAndIdFront("token", 123, 1)
+            ).thenReturn(
+                Result.success(
+                    EquipRetrofitModel(
+                        id = 0,
+                        nro = 0,
+                        idOperClass = 0,
+                        type = 1
+                    )
+                )
+            )
+            val result = repository.checkByNroTruckAndIdFront("token", 123, 1)
+            verify(equipRoomDatasource, atLeastOnce()).deleteByNro(123)
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                Equip(
+                    id = 0,
+                    nro = 0,
+                    idOperClass = 0,
+                    type = TypeEquip.TRUCK
+                ),
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `checkByNroTruckAndIdFront(Retrofit) - Check return failure if have error in EquipRoomDatasource add`() =
+        runTest {
+            whenever(
+                equipRetrofitDatasource.checkByNroTruckAndIdFront("token", 123, 1)
+            ).thenReturn(
+                Result.success(
+                    EquipRetrofitModel(
+                        id = 1,
+                        nro = 200,
+                        idOperClass = 10,
+                        type = 1
+                    )
+                )
+            )
+            whenever(
+                equipRoomDatasource.add(
+                    EquipRoomModel(
+                        id = 1,
+                        nro = 200,
+                        idOperClass = 10,
+                        type = TypeEquip.TRUCK
+                    )
+                )
+            ).thenReturn(
+                resultFailure(
+                    "IEquipRoomDatasource.add",
+                    "-",
+                    Exception()
+                )
+            )
+            val result = repository.checkByNroTruckAndIdFront("token", 123, 1)
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "IEquipRepository.checkByNroTruckAndIdFront -> IEquipRoomDatasource.add",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `checkByNroTruckAndIdFront(Retrofit) - Check return correct if function execute successfully`() =
+        runTest {
+            whenever(
+                equipRetrofitDatasource.checkByNroTruckAndIdFront("token", 123, 1)
+            ).thenReturn(
+                Result.success(
+                    EquipRetrofitModel(
+                        id = 1,
+                        nro = 200,
+                        idOperClass = 10,
+                        type = 1
+                    )
+                )
+            )
+            val result = repository.checkByNroTruckAndIdFront("token", 123, 1)
+            verify(equipRoomDatasource, atLeastOnce()).add(
+                EquipRoomModel(
+                    id = 1,
+                    nro = 200,
+                    idOperClass = 10,
+                    type = TypeEquip.TRUCK
+                )
+            )
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                Equip(
+                    id = 1,
+                    nro = 200,
+                    idOperClass = 10,
+                    type = TypeEquip.TRUCK
+                ),
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `checkByNroCart(Room) - Check return failure if have error in EquipRoomDatasource hasByNro`() =
+        runTest {
+            whenever(
+                equipRoomDatasource.hasByNro(2500)
+            ).thenReturn(
+                resultFailure(
+                    "IEquipRoomDatasource.hasByNro",
+                    "-",
+                    Exception()
+                )
+            )
+            val result = repository.checkByNroCart(2500)
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "IEquipRepository.checkByNroCart -> IEquipRoomDatasource.hasByNro",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `checkByNroCart(Room) - Check return false if EquipRoomDatasource hasByNro return false`() =
+        runTest {
+            whenever(
+                equipRoomDatasource.hasByNro(2250)
             ).thenReturn(
                 Result.success(false)
             )
-            val result = repository.checkNroCart(100, 1)
+            val result = repository.checkByNroCart(2250)
             assertEquals(
                 true,
                 result.isSuccess
@@ -563,15 +624,15 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Room) - Check return failure if have error in EquipRoomDatasource getTypeByNro`() =
+    fun `checkByNroCart(Room) - Check return failure if have error in EquipRoomDatasource getTypeByNro`() =
         runTest {
             whenever(
-                equipRoomDatasource.hasByNro(100)
+                equipRoomDatasource.hasByNro(2250)
             ).thenReturn(
                 Result.success(true)
             )
             whenever(
-                equipRoomDatasource.getTypeByNro(100)
+                equipRoomDatasource.getTypeByNro(2250)
             ).thenReturn(
                 resultFailure(
                     "IEquipRoomDatasource.getTypeByNro",
@@ -579,13 +640,13 @@ class IEquipRepositoryTest {
                     Exception()
                 )
             )
-            val result = repository.checkNroCart(100, 1)
+            val result = repository.checkByNroCart(2250)
             assertEquals(
                 true,
                 result.isFailure
             )
             assertEquals(
-                "IEquipRepository.check -> IEquipRoomDatasource.getTypeByNro",
+                "IEquipRepository.checkByNroCart -> IEquipRoomDatasource.getTypeByNro",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -595,19 +656,19 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Room) - Check return false if function execute successfully and type is TypeEquip TRUCK and pos greater than 0`() =
+    fun `checkByNroCart(Room) - Check return false if function execute successfully and type is truck`() =
         runTest {
             whenever(
-                equipRoomDatasource.hasByNro(100)
+                equipRoomDatasource.hasByNro(2550)
             ).thenReturn(
                 Result.success(true)
             )
             whenever(
-                equipRoomDatasource.getTypeByNro(100)
+                equipRoomDatasource.getTypeByNro(2550)
             ).thenReturn(
                 Result.success(TypeEquip.TRUCK)
             )
-            val result = repository.checkNroCart(100, 1)
+            val result = repository.checkByNroCart(2550)
             assertEquals(
                 true,
                 result.isSuccess
@@ -619,19 +680,65 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Room) - Check return false if function execute successfully and type is TypeEquip CART and pos is 0`() =
+    fun `checkByNroCart(Room) - Check return true if function execute successfully and type is cart`() =
         runTest {
             whenever(
-                equipRoomDatasource.hasByNro(100)
+                equipRoomDatasource.hasByNro(2550)
             ).thenReturn(
                 Result.success(true)
             )
             whenever(
-                equipRoomDatasource.getTypeByNro(100)
+                equipRoomDatasource.getTypeByNro(2550)
             ).thenReturn(
                 Result.success(TypeEquip.CART)
             )
-            val result = repository.checkNroCart(100, 0)
+            val result = repository.checkByNroCart(2550)
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                true,
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `checkByNroTruck(Room) - Check return failure if have error in EquipRoomDatasource hasByNro`() =
+        runTest {
+            whenever(
+                equipRoomDatasource.hasByNro(2500)
+            ).thenReturn(
+                resultFailure(
+                    "IEquipRoomDatasource.hasByNro",
+                    "-",
+                    Exception()
+                )
+            )
+            val result = repository.checkByNroTruck(2500)
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "IEquipRepository.checkByNroTruck -> IEquipRoomDatasource.hasByNro",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `checkByNroTruck(Room) - Check return false if EquipRoomDatasource hasByNro return false`() =
+        runTest {
+            whenever(
+                equipRoomDatasource.hasByNro(2250)
+            ).thenReturn(
+                Result.success(false)
+            )
+            val result = repository.checkByNroTruck(2250)
             assertEquals(
                 true,
                 result.isSuccess
@@ -643,50 +750,34 @@ class IEquipRepositoryTest {
         }
 
     @Test
-    fun `check(Room) - Check return true if function execute successfully and type is TypeEquip TRUCK and pos is 0`() =
+    fun `checkByNroTruck(Room) - Check return failure if have error in EquipRoomDatasource getTypeByNro`() =
         runTest {
             whenever(
-                equipRoomDatasource.hasByNro(100)
+                equipRoomDatasource.hasByNro(2500)
             ).thenReturn(
                 Result.success(true)
             )
             whenever(
-                equipRoomDatasource.getTypeByNro(100)
+                equipRoomDatasource.getTypeByNro(2500)
             ).thenReturn(
-                Result.success(TypeEquip.TRUCK)
+                resultFailure(
+                    "IEquipRoomDatasource.getTypeByNro",
+                    "-",
+                    Exception()
+                )
             )
-            val result = repository.checkNroCart(100, 0)
+            val result = repository.checkByNroTruck(2500)
             assertEquals(
                 true,
-                result.isSuccess
+                result.isFailure
             )
             assertEquals(
-                true,
-                result.getOrNull()!!
-            )
-        }
-
-    @Test
-    fun `check(Room) - Check return true if function execute successfully and type is TypeEquip CART and pos greater than 0`() =
-        runTest {
-            whenever(
-                equipRoomDatasource.hasByNro(100)
-            ).thenReturn(
-                Result.success(true)
-            )
-            whenever(
-                equipRoomDatasource.getTypeByNro(100)
-            ).thenReturn(
-                Result.success(TypeEquip.CART)
-            )
-            val result = repository.checkNroCart(100, 3)
-            assertEquals(
-                true,
-                result.isSuccess
+                "IEquipRepository.checkByNroTruck -> IEquipRoomDatasource.getTypeByNro",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                true,
-                result.getOrNull()!!
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -714,6 +805,54 @@ class IEquipRepositoryTest {
             assertEquals(
                 "java.lang.Exception",
                 result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `checkByNroTruck(Room) - Check return true if function execute successfully and type is truck`() =
+        runTest {
+            whenever(
+                equipRoomDatasource.hasByNro(2550)
+            ).thenReturn(
+                Result.success(true)
+            )
+            whenever(
+                equipRoomDatasource.getTypeByNro(2550)
+            ).thenReturn(
+                Result.success(TypeEquip.TRUCK)
+            )
+            val result = repository.checkByNroTruck(2550)
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                true,
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `checkByNroTruck(Room) - Check return false if function execute successfully and type is cart`() =
+        runTest {
+            whenever(
+                equipRoomDatasource.hasByNro(2550)
+            ).thenReturn(
+                Result.success(true)
+            )
+            whenever(
+                equipRoomDatasource.getTypeByNro(2550)
+            ).thenReturn(
+                Result.success(TypeEquip.CART)
+            )
+            val result = repository.checkByNroTruck(2550)
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                false,
+                result.getOrNull()!!
             )
         }
 

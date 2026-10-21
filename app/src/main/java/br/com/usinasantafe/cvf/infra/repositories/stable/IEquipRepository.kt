@@ -36,7 +36,7 @@ class IEquipRepository @Inject constructor(
             modelList.map { it.retrofitModelToEntity() }
         }
 
-    override suspend fun checkNroCart(token: String, nro: Int): Result<Equip> =
+    override suspend fun checkByNroCart(token: String, nro: Int): Result<Equip> =
         call(getClassAndMethod()) {
             val modelRetrofit = equipRetrofitDatasource.checkByNroCart(token, nro).getOrThrow()
             if(modelRetrofit.nro == 0) {
@@ -47,9 +47,9 @@ class IEquipRepository @Inject constructor(
             modelRetrofit.retrofitModelToEntity()
         }
 
-    override suspend fun checkNroTruck(token: String, nro: Int, idFront: Int): Result<Equip> =
+    override suspend fun checkByNroTruckAndIdFront(token: String, nro: Int, idFront: Int): Result<Equip> =
         call(getClassAndMethod()) {
-            val modelRetrofit = equipRetrofitDatasource.checkByNroTruck(token, nro, idFront).getOrThrow()
+            val modelRetrofit = equipRetrofitDatasource.checkByNroTruckAndIdFront(token, nro, idFront).getOrThrow()
             if(modelRetrofit.nro == 0) {
                 equipRoomDatasource.deleteByNro(nro).getOrThrow()
                 return@call modelRetrofit.retrofitModelToEntity()
@@ -58,14 +58,14 @@ class IEquipRepository @Inject constructor(
             modelRetrofit.retrofitModelToEntity()
         }
 
-    override suspend fun checkNroCart(nro: Int, pos: Int): Result<Boolean> =
+    override suspend fun checkByNroCart(nro: Int): Result<Boolean> =
         call(getClassAndMethod()) {
             if(!equipRoomDatasource.hasByNro(nro).getOrThrow()) return@call false
             val type = equipRoomDatasource.getTypeByNro(nro).getOrThrow()
             type == TypeEquip.CART
         }
 
-    override suspend fun checkNroTruck(nro: Int): Result<Boolean> =
+    override suspend fun checkByNroTruck(nro: Int): Result<Boolean> =
         call(getClassAndMethod()) {
             if(!equipRoomDatasource.hasByNro(nro).getOrThrow()) return@call false
             val type = equipRoomDatasource.getTypeByNro(nro).getOrThrow()

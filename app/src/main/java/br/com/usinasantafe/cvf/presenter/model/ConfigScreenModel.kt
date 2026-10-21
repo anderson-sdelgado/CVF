@@ -11,8 +11,8 @@ data class ConfigScreenModel(
 fun Config.toConfigModel(): ConfigScreenModel {
     return with(this){
         ConfigScreenModel(
-            number = this::number.required().toString(),
-            password = this::password.required(),
+            number = this.number?.toString() ?: "",
+            password = this.password ?: "",
         )
     }
 }

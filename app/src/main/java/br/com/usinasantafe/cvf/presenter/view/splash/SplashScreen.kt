@@ -96,7 +96,7 @@ fun SplashContent(
         modifier = modifier
     ) {
         Image(
-            painter = painterResource(id = R.drawable.logo),
+            painter = painterResource(id = R.drawable.logo_normal),
             contentDescription = stringResource(id = R.string.app_name),
             contentScale = ContentScale.Fit,
             modifier = Modifier

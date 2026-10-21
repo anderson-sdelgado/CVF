@@ -28,6 +28,7 @@ const val WEB_CHECK_REG_COLAB = "check-reg-colab.php"
 const val WEB_CHECK_NRO_CART = "check-nro-cart.php"
 const val WEB_CHECK_NRO_TRUCK = "check-nro-truck.php"
 const val WEB_SAVE_NOTE = "save-note.php"
+const val WEB_CHECK_CONNECTION = "check-connection.php"
 
 const val SUCCESS = "success"
 const val QTD_LIMIT_CART = 3

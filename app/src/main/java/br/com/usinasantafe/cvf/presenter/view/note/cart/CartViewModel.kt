@@ -188,7 +188,7 @@ class CartViewModel @Inject constructor(
             }
             if(state.text.isEmpty()) return@runCatching true
             updateState { copy(status = status.copy(flagProgress = true)) }
-            val ret = checkNroCart(state.text, state.pos).getOrThrow()
+            val ret = checkNroCart(state.text).getOrThrow()
             val check = ret.first
             val cec = ret.second
             cec?.let {

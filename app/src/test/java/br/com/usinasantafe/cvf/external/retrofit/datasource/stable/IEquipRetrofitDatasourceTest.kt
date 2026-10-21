@@ -112,7 +112,7 @@ class IEquipRetrofitDatasourceTest {
         }
 
     @Test
-    fun `check - Check return failure if token is invalid`() =
+    fun `checkByNroCart - Check return failure if token is invalid`() =
         runTest {
             val server = MockWebServer()
             server.start()
@@ -130,7 +130,7 @@ class IEquipRetrofitDatasourceTest {
                 result.isFailure
             )
             assertEquals(
-                "IEquipRetrofitDatasource.checkByNro",
+                "IEquipRetrofitDatasource.checkByNroCart",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -141,7 +141,7 @@ class IEquipRetrofitDatasourceTest {
         }
 
     @Test
-    fun `check - Check return failure if have Error 404`() =
+    fun `checkByNroCart - Check return failure if have Error 404`() =
         runTest {
             val server = MockWebServer()
             server.start()
@@ -159,7 +159,7 @@ class IEquipRetrofitDatasourceTest {
                 result.isFailure
             )
             assertEquals(
-                "IEquipRetrofitDatasource.checkByNro",
+                "IEquipRetrofitDatasource.checkByNroCart",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -170,12 +170,12 @@ class IEquipRetrofitDatasourceTest {
         }
 
     @Test
-    fun `check - Check return correct`() =
+    fun `checkByNroCart - Check return correct`() =
         runTest {
             val server = MockWebServer()
             server.start()
             server.enqueue(
-                MockResponse().setBody(resultSuccess)
+                MockResponse().setBody(resultSuccessCart)
             )
             val retrofit = provideRetrofitTest(
                 server.url("/").toString()
@@ -192,7 +192,117 @@ class IEquipRetrofitDatasourceTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = 1
+                    type = 1,
+                    idFront = 1,
+                    cdFront = 1,
+                    descriptionFront = "Front 1",
+                    idRelease = 2,
+                    nroOSRelease = 123456,
+                    idPropAgrRelease = 10,
+                    descPropAgrRelease = "Test",
+                    dateHourExitMill = "19/10/2026 00:00",
+                    dateHourArrivalField = "19/10/2026 01:00",
+                    flagPreCEC = 1,
+                    nroCEC = 123456,
+                    dateHourCEC = "19/10/2026 02:00"
+                ),
+                result.getOrNull()!!
+            )
+            server.shutdown()
+        }
+
+    @Test
+    fun `checkByNroTruckAndIdFront - Check return failure if token is invalid`() =
+        runTest {
+            val server = MockWebServer()
+            server.start()
+            server.enqueue(
+                MockResponse().setBody(resultFailureAuthorization)
+            )
+            val retrofit = provideRetrofitTest(
+                server.url("/").toString()
+            )
+            val service = retrofit.create(EquipApi::class.java)
+            val datasource = IEquipRetrofitDatasource(service, service)
+            val result = datasource.checkByNroTruckAndIdFront("TOKEN", 1, 1)
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "IEquipRetrofitDatasource.checkByNroTruckAndIdFront",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception: Authorization header is missing",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+            server.shutdown()
+        }
+
+    @Test
+    fun `checkByNroTruckAndIdFront - Check return failure if have Error 404`() =
+        runTest {
+            val server = MockWebServer()
+            server.start()
+            server.enqueue(
+                MockResponse().setResponseCode(404)
+            )
+            val retrofit = provideRetrofitTest(
+                server.url("/").toString()
+            )
+            val service = retrofit.create(EquipApi::class.java)
+            val datasource = IEquipRetrofitDatasource(service, service)
+            val result = datasource.checkByNroTruckAndIdFront("TOKEN", 1, 1)
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "IEquipRetrofitDatasource.checkByNroTruckAndIdFront",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+            server.shutdown()
+        }
+
+    @Test
+    fun `checkByNroTruckAndIdFront - Check return correct`() =
+        runTest {
+            val server = MockWebServer()
+            server.start()
+            server.enqueue(
+                MockResponse().setBody(resultSuccessTruck)
+            )
+            val retrofit = provideRetrofitTest(
+                server.url("/").toString()
+            )
+            val service = retrofit.create(EquipApi::class.java)
+            val datasource = IEquipRetrofitDatasource(service, service)
+            val result = datasource.checkByNroCart("TOKEN", 1)
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                EquipRetrofitModel(
+                    id = 1,
+                    nro = 1,
+                    idOperClass = 1,
+                    type = 1,
+                    idFront = 1,
+                    cdFront = 1,
+                    descriptionFront = "Front 1",
+                    idRelease = 2,
+                    nroOSRelease = 123456,
+                    idPropAgrRelease = 10,
+                    descPropAgrRelease = "Test",
+                    dateHourExitMill = "19/10/2026 00:00",
+                    dateHourArrivalField = "19/10/2026 01:00",
+                    flagPreCEC = 1,
                 ),
                 result.getOrNull()!!
             )
@@ -211,16 +321,23 @@ class IEquipRetrofitDatasourceTest {
             "status": "success",
             "data": 
                 [
-                  {"id":1,"nro":1,"cdOperClass":1,"descOperClass":"Equip1","type":1},
-                  {"id":2,"nro":2,"cdOperClass":2,"descOperClass":"Equip2","type":1}
+                  {"id":1,"nro":1,"idOperClass":1,"type":1},
+                  {"id":2,"nro":2,"idOperClass":2,"type":1}
                 ]
         }
     """.trimIndent()
 
-    private val resultSuccess = """
+    private val resultSuccessCart = """
         {
             "status": "success",
-            "data": {"id":1,"nro":1,"cdOperClass":1,"descOperClass":"Equip1","type":1}
+            "data": {"id":1,"nro":1,"idOperClass":1,"type":1,"idFront":1,"cdFront":1,"descriptionFront":"Front 1","idRelease":2,"nroOSRelease":123456,"idPropAgrRelease":10,"descPropAgrRelease":"Test","dateHourExitMill":"19/10/2026 00:00","dateHourArrivalField":"19/10/2026 01:00","flagPreCEC":1,"nroCEC":123456,"dateHourCEC":"19/10/2026 02:00"}
+        }
+    """.trimIndent()
+
+    private val resultSuccessTruck = """
+        {
+            "status": "success",
+            "data": {"id":1,"nro":1,"idOperClass":1,"type":1,"idFront":1,"cdFront":1,"descriptionFront":"Front 1","idRelease":2,"nroOSRelease":123456,"idPropAgrRelease":10,"descPropAgrRelease":"Test","dateHourExitMill":"19/10/2026 00:00","dateHourArrivalField":"19/10/2026 01:00","flagPreCEC":1}
         }
     """.trimIndent()
 

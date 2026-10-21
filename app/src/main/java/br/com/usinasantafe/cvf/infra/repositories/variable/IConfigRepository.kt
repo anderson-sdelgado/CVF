@@ -76,4 +76,9 @@ class IConfigRepository @Inject constructor(
     override fun observe(): Flow<Config> =
         configSharedPreferencesDatasource.observe().map { it.sharedPreferencesModelToEntity() }
 
+    override suspend fun sendResponse(token: String): EmptyResult =
+        call(getClassAndMethod()) {
+            configRetrofitDatasource.sendResponse(token).getOrThrow()
+        }
+
 }

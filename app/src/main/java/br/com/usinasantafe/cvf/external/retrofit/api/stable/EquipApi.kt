@@ -24,7 +24,7 @@ interface EquipApi {
     ): Response<EquipRetrofitCheck>
 
     @POST(WEB_CHECK_NRO_TRUCK)
-    suspend fun checkByNroTruck(
+    suspend fun checkByNroTruckAndIdFront(
         @Header("Authorization") auth: String,
         @Body data: EquipRetrofitOutput
     ): Response<EquipRetrofitCheck>

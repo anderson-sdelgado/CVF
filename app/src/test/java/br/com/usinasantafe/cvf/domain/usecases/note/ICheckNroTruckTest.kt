@@ -53,7 +53,7 @@ class ICheckNroTruckTest {
         }
 
     @Test
-    fun `Check return failure if have error in EquipRepository check`() =
+    fun `Check return failure if have error in EquipRepository checkNroTruck`() =
         runTest {
             whenever(
                 checkNetwork.isConnected()
@@ -61,10 +61,10 @@ class ICheckNroTruckTest {
                 false
             )
             whenever(
-                equipRepository.checkNroTruck(100)
+                equipRepository.checkByNroTruck(100)
             ).thenReturn(
                 resultFailure(
-                    "IEquipRepository.check",
+                    "IEquipRepository.checkNroTruck",
                     "-",
                     Exception()
                 )
@@ -75,7 +75,7 @@ class ICheckNroTruckTest {
                 result.isFailure
             )
             assertEquals(
-                "ICheckNroTruck -> IEquipRepository.check",
+                "ICheckNroTruck -> IEquipRepository.checkNroTruck",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -93,7 +93,7 @@ class ICheckNroTruckTest {
                 false
             )
             whenever(
-                equipRepository.checkNroTruck(100)
+                equipRepository.checkByNroTruck(100)
             ).thenReturn(
                 Result.success(false)
             )
@@ -210,397 +210,6 @@ class ICheckNroTruckTest {
             )
         }
 
-    @Test
-    fun `Check return failure if connection and have error in EquipRepository check(Retrofit)`() =
-        runTest {
-            whenever(
-                checkNetwork.isConnected()
-            ).thenReturn(
-                true
-            )
-            whenever(
-                token()
-            ).thenReturn(
-                Result.success("token")
-            )
-            whenever(
-                managerRepository.getIdFront()
-            ).thenReturn(
-                Result.success(1)
-            )
-            whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                resultFailure(
-                    "IEquipRepository.check(Retrofit)",
-                    "-",
-                    Exception()
-                )
-            )
-            val result = usecase("100")
-            assertEquals(
-                true,
-                result.isFailure
-            )
-            assertEquals(
-                "ICheckNroTruck -> IEquipRepository.check(Retrofit)",
-                result.exceptionOrNull()!!.message
-            )
-            assertEquals(
-                "java.lang.Exception",
-                result.exceptionOrNull()!!.cause.toString()
-            )
-        }
-
-    @Test
-    fun `Check return failure if connection and have connection error in EquipRepository check(Retrofit) and have error in EquipRepository check(Room)`() =
-        runTest {
-            whenever(
-                checkNetwork.isConnected()
-            ).thenReturn(
-                true
-            )
-            whenever(
-                token()
-            ).thenReturn(
-                Result.success("token")
-            )
-            whenever(
-                managerRepository.getIdFront()
-            ).thenReturn(
-                Result.success(1)
-            )
-            whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                resultFailure(
-                    "IEquipRepository.check(Retrofit)",
-                    "-",
-                    SocketTimeoutException()
-                )
-            )
-            whenever(
-                equipRepository.checkNroTruck(100)
-            ).thenReturn(
-                resultFailure(
-                    "IEquipRepository.check(Room)",
-                    "-",
-                    Exception()
-                )
-            )
-            val result = usecase("100")
-            assertEquals(
-                true,
-                result.isFailure
-            )
-            assertEquals(
-                "ICheckNroTruck -> IEquipRepository.check(Room)",
-                result.exceptionOrNull()!!.message
-            )
-            assertEquals(
-                "java.lang.Exception",
-                result.exceptionOrNull()!!.cause.toString()
-            )
-        }
-
-    @Test
-    fun `Check return CheckTruck INVALID if connection and have connection error in ColabRepository check(Retrofit) and ColabRepository check(Room) execute successfully`() =
-        runTest {
-            whenever(
-                checkNetwork.isConnected()
-            ).thenReturn(
-                true
-            )
-            whenever(
-                token()
-            ).thenReturn(
-                Result.success("token")
-            )
-            whenever(
-                managerRepository.getIdFront()
-            ).thenReturn(
-                Result.success(1)
-            )
-            whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                resultFailure(
-                    "IEquipRepository.check(Retrofit)",
-                    "-",
-                    SocketTimeoutException()
-                )
-            )
-            whenever(
-                equipRepository.checkNroTruck(100)
-            ).thenReturn(
-                Result.success(false)
-            )
-            val result = usecase("100")
-            assertEquals(
-                true,
-                result.isSuccess
-            )
-            assertEquals(
-                CheckTruck.INVALID,
-                result.getOrNull()!!
-            )
-        }
-
-    @Test
-    fun `Check return CheckTruck INVALID if id is 0`() =
-        runTest {
-            whenever(
-                checkNetwork.isConnected()
-            ).thenReturn(
-                true
-            )
-            whenever(
-                token()
-            ).thenReturn(
-                Result.success("token")
-            )
-            whenever(
-                managerRepository.getIdFront()
-            ).thenReturn(
-                Result.success(1)
-            )
-            whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                Result.success(
-                    Equip(
-                        id = 0,
-                        nro = 0,
-                        idOperClass = 1,
-                        type = TypeEquip.TRUCK
-                    )
-                )
-            )
-            val result = usecase("100")
-            assertEquals(
-                true,
-                result.isSuccess
-            )
-            assertEquals(
-                CheckTruck.INVALID,
-                result.getOrNull()!!
-            )
-        }
-
-    @Test
-    fun `Check return failure if flagPreCEC is null`() =
-        runTest {
-            whenever(
-                checkNetwork.isConnected()
-            ).thenReturn(
-                true
-            )
-            whenever(
-                token()
-            ).thenReturn(
-                Result.success("token")
-            )
-            whenever(
-                managerRepository.getIdFront()
-            ).thenReturn(
-                Result.success(1)
-            )
-            whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                Result.success(
-                    Equip(
-                        id = 1,
-                        nro = 200,
-                        idOperClass = 1,
-                        type = TypeEquip.TRUCK
-                    )
-                )
-            )
-            val result = usecase("100")
-            assertEquals(
-                true,
-                result.isFailure
-            )
-            assertEquals(
-                "ICheckNroTruck -> flagPreCEC is required",
-                result.exceptionOrNull()!!.message
-            )
-            assertEquals(
-                "java.lang.NullPointerException: flagPreCEC is required",
-                result.exceptionOrNull()!!.cause.toString()
-            )
-        }
-
-    @Test
-    fun `Check return CheckTruck PRE_CEC_EXISTENT if flagPreCEC is true`() =
-        runTest {
-            whenever(
-                checkNetwork.isConnected()
-            ).thenReturn(
-                true
-            )
-            whenever(
-                token()
-            ).thenReturn(
-                Result.success("token")
-            )
-            whenever(
-                managerRepository.getIdFront()
-            ).thenReturn(
-                Result.success(1)
-            )
-            whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                Result.success(
-                    Equip(
-                        id = 1,
-                        nro = 200,
-                        idOperClass = 1,
-                        type = TypeEquip.TRUCK,
-                        flagPreCEC = true
-                    )
-                )
-            )
-            val result = usecase("100")
-            assertEquals(
-                true,
-                result.isSuccess
-            )
-            assertEquals(
-                CheckTruck.PRE_CEC_EXISTENT,
-                result.getOrNull()!!
-            )
-        }
-
-        @Test
-        fun `Check return CheckTruck RELEASE_AND_FRONT_INVALID if entity idFront is null and idRelease is null`() =
-            runTest {
-                whenever(
-                    checkNetwork.isConnected()
-                ).thenReturn(
-                    true
-                )
-                whenever(
-                    token()
-                ).thenReturn(
-                    Result.success("token")
-                )
-                whenever(
-                    managerRepository.getIdFront()
-                ).thenReturn(
-                    Result.success(1)
-                )
-                whenever(
-                    equipRepository.checkNroTruck("token", 100, 1)
-                ).thenReturn(
-                    Result.success(
-                        Equip(
-                            id = 1,
-                            nro = 200,
-                            idOperClass = 1,
-                            type = TypeEquip.TRUCK,
-                            flagPreCEC = false
-                        )
-                    )
-                )
-                val result = usecase("100")
-                assertEquals(
-                    true,
-                    result.isSuccess
-                )
-                assertEquals(
-                    CheckTruck.RELEASE_AND_FRONT_INVALID,
-                    result.getOrNull()!!
-                )
-            }
-
-    @Test
-    fun `Check return CheckTruck RELEASE_AND_FRONT_INVALID if entity idFront is not null and idRelease is null`() =
-        runTest {
-            whenever(
-                checkNetwork.isConnected()
-            ).thenReturn(
-                true
-            )
-            whenever(
-                token()
-            ).thenReturn(
-                Result.success("token")
-            )
-            whenever(
-                managerRepository.getIdFront()
-            ).thenReturn(
-                Result.success(1)
-            )
-            whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                Result.success(
-                    Equip(
-                        id = 1,
-                        nro = 200,
-                        idOperClass = 1,
-                        type = TypeEquip.TRUCK,
-                        flagPreCEC = false,
-                        idFront = 1
-                    )
-                )
-            )
-            val result = usecase("100")
-            assertEquals(
-                true,
-                result.isSuccess
-            )
-            assertEquals(
-                CheckTruck.RELEASE_AND_FRONT_INVALID,
-                result.getOrNull()!!
-            )
-        }
-
-    @Test
-    fun `Check return CheckTruck RELEASE_AND_FRONT_INVALID if entity idFront is null and idRelease is not null`() =
-        runTest {
-            whenever(
-                checkNetwork.isConnected()
-            ).thenReturn(
-                true
-            )
-            whenever(
-                token()
-            ).thenReturn(
-                Result.success("token")
-            )
-            whenever(
-                managerRepository.getIdFront()
-            ).thenReturn(
-                Result.success(1)
-            )
-            whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                Result.success(
-                    Equip(
-                        id = 1,
-                        nro = 200,
-                        idOperClass = 1,
-                        type = TypeEquip.TRUCK,
-                        flagPreCEC = false,
-                        idRelease = 1
-                    )
-                )
-            )
-            val result = usecase("100")
-            assertEquals(
-                true,
-                result.isSuccess
-            )
-            assertEquals(
-                CheckTruck.RELEASE_AND_FRONT_INVALID,
-                result.getOrNull()!!
-            )
-        }
 
     @Test
     fun `Check return failure if have error in ManagerRepository getIdRelease`() =
@@ -619,21 +228,6 @@ class ICheckNroTruckTest {
                 managerRepository.getIdFront()
             ).thenReturn(
                 Result.success(1)
-            )
-            whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                Result.success(
-                    Equip(
-                        id = 1,
-                        nro = 200,
-                        idOperClass = 1,
-                        type = TypeEquip.TRUCK,
-                        flagPreCEC = false,
-                        idRelease = 1,
-                        idFront = 1
-                    )
-                )
             )
             whenever(
                 managerRepository.getIdRelease()
@@ -678,21 +272,6 @@ class ICheckNroTruckTest {
                 Result.success(1)
             )
             whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
-            ).thenReturn(
-                Result.success(
-                    Equip(
-                        id = 1,
-                        nro = 200,
-                        idOperClass = 1,
-                        type = TypeEquip.TRUCK,
-                        flagPreCEC = false,
-                        idRelease = 1,
-                        idFront = 1
-                    )
-                )
-            )
-            whenever(
                 managerRepository.getIdRelease()
             ).thenReturn(
                 Result.success(null)
@@ -709,6 +288,444 @@ class ICheckNroTruckTest {
             assertEquals(
                 "java.lang.NullPointerException: idRelease is required",
                 result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+
+    @Test
+    fun `Check return failure if connection and have error in EquipRepository check(Retrofit)`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                managerRepository.getIdFront()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
+            ).thenReturn(
+                resultFailure(
+                    "IEquipRepository.check(Retrofit)",
+                    "-",
+                    Exception()
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "ICheckNroTruck -> IEquipRepository.check(Retrofit)",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `Check return failure if connection and have connection error in EquipRepository check(Retrofit) and have error in EquipRepository check(Room)`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                managerRepository.getIdFront()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
+            ).thenReturn(
+                resultFailure(
+                    "IEquipRepository.check(Retrofit)",
+                    "-",
+                    SocketTimeoutException()
+                )
+            )
+            whenever(
+                equipRepository.checkByNroTruck(100)
+            ).thenReturn(
+                resultFailure(
+                    "IEquipRepository.check(Room)",
+                    "-",
+                    Exception()
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "ICheckNroTruck -> IEquipRepository.check(Room)",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `Check return CheckTruck INVALID if connection and have connection error in ColabRepository check(Retrofit) and ColabRepository check(Room) execute successfully`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                managerRepository.getIdFront()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
+            ).thenReturn(
+                resultFailure(
+                    "IEquipRepository.check(Retrofit)",
+                    "-",
+                    SocketTimeoutException()
+                )
+            )
+            whenever(
+                equipRepository.checkByNroTruck(100)
+            ).thenReturn(
+                Result.success(false)
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                CheckTruck.INVALID,
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `Check return CheckTruck INVALID if id is 0`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                managerRepository.getIdFront()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 0,
+                        nro = 0,
+                        idOperClass = 1,
+                        type = TypeEquip.TRUCK
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                CheckTruck.INVALID,
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `Check return failure if flagPreCEC is null`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                managerRepository.getIdFront()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 200,
+                        idOperClass = 1,
+                        type = TypeEquip.TRUCK
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isFailure
+            )
+            assertEquals(
+                "ICheckNroTruck -> flagPreCEC is required",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.NullPointerException: flagPreCEC is required",
+                result.exceptionOrNull()!!.cause.toString()
+            )
+        }
+
+    @Test
+    fun `Check return CheckTruck PRE_CEC_EXISTENT if flagPreCEC is true`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                managerRepository.getIdFront()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 200,
+                        idOperClass = 1,
+                        type = TypeEquip.TRUCK,
+                        flagPreCEC = true
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                CheckTruck.PRE_CEC_EXISTENT,
+                result.getOrNull()!!
+            )
+        }
+
+        @Test
+        fun `Check return CheckTruck RELEASE_AND_FRONT_INVALID if entity idFront is null and idRelease is null`() =
+            runTest {
+                whenever(
+                    checkNetwork.isConnected()
+                ).thenReturn(
+                    true
+                )
+                whenever(
+                    token()
+                ).thenReturn(
+                    Result.success("token")
+                )
+                whenever(
+                    managerRepository.getIdFront()
+                ).thenReturn(
+                    Result.success(1)
+                )
+                whenever(
+                    managerRepository.getIdRelease()
+                ).thenReturn(
+                    Result.success(1)
+                )
+                whenever(
+                    equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
+                ).thenReturn(
+                    Result.success(
+                        Equip(
+                            id = 1,
+                            nro = 200,
+                            idOperClass = 1,
+                            type = TypeEquip.TRUCK,
+                            flagPreCEC = false
+                        )
+                    )
+                )
+                val result = usecase("100")
+                assertEquals(
+                    true,
+                    result.isSuccess
+                )
+                assertEquals(
+                    CheckTruck.RELEASE_AND_FRONT_INVALID,
+                    result.getOrNull()!!
+                )
+            }
+
+    @Test
+    fun `Check return CheckTruck RELEASE_AND_FRONT_INVALID if entity idFront is not null and idRelease is null`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                managerRepository.getIdFront()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 200,
+                        idOperClass = 1,
+                        type = TypeEquip.TRUCK,
+                        flagPreCEC = false,
+                        idFront = 1
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                CheckTruck.RELEASE_AND_FRONT_INVALID,
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `Check return CheckTruck RELEASE_AND_FRONT_INVALID if entity idFront is null and idRelease is not null`() =
+        runTest {
+            whenever(
+                checkNetwork.isConnected()
+            ).thenReturn(
+                true
+            )
+            whenever(
+                token()
+            ).thenReturn(
+                Result.success("token")
+            )
+            whenever(
+                managerRepository.getIdFront()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
+            ).thenReturn(
+                Result.success(
+                    Equip(
+                        id = 1,
+                        nro = 200,
+                        idOperClass = 1,
+                        type = TypeEquip.TRUCK,
+                        flagPreCEC = false,
+                        idRelease = 1
+                    )
+                )
+            )
+            val result = usecase("100")
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                CheckTruck.RELEASE_AND_FRONT_INVALID,
+                result.getOrNull()!!
             )
         }
 
@@ -731,7 +748,12 @@ class ICheckNroTruckTest {
                 Result.success(1)
             )
             whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
             ).thenReturn(
                 Result.success(
                     Equip(
@@ -744,11 +766,6 @@ class ICheckNroTruckTest {
                         idFront = 2
                     )
                 )
-            )
-            whenever(
-                managerRepository.getIdRelease()
-            ).thenReturn(
-                Result.success(1)
             )
             val result = usecase("100")
             assertEquals(
@@ -780,7 +797,12 @@ class ICheckNroTruckTest {
                 Result.success(1)
             )
             whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
             ).thenReturn(
                 Result.success(
                     Equip(
@@ -793,11 +815,6 @@ class ICheckNroTruckTest {
                         idFront = 1
                     )
                 )
-            )
-            whenever(
-                managerRepository.getIdRelease()
-            ).thenReturn(
-                Result.success(1)
             )
             val result = usecase("100")
             assertEquals(
@@ -829,7 +846,12 @@ class ICheckNroTruckTest {
                 Result.success(1)
             )
             whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
             ).thenReturn(
                 Result.success(
                     Equip(
@@ -842,11 +864,6 @@ class ICheckNroTruckTest {
                         idFront = 2
                     )
                 )
-            )
-            whenever(
-                managerRepository.getIdRelease()
-            ).thenReturn(
-                Result.success(1)
             )
             val result = usecase("100")
             assertEquals(
@@ -878,7 +895,12 @@ class ICheckNroTruckTest {
                 Result.success(1)
             )
             whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
             ).thenReturn(
                 Result.success(
                     Equip(
@@ -891,11 +913,6 @@ class ICheckNroTruckTest {
                         idFront = 1
                     )
                 )
-            )
-            whenever(
-                managerRepository.getIdRelease()
-            ).thenReturn(
-                Result.success(1)
             )
             val result = usecase("100")
             assertEquals(
@@ -931,7 +948,12 @@ class ICheckNroTruckTest {
                 Result.success(1)
             )
             whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
             ).thenReturn(
                 Result.success(
                     Equip(
@@ -945,11 +967,6 @@ class ICheckNroTruckTest {
                         dateHourExitMill = Date(1792093294000)
                     )
                 )
-            )
-            whenever(
-                managerRepository.getIdRelease()
-            ).thenReturn(
-                Result.success(1)
             )
             val result = usecase("100")
             assertEquals(
@@ -985,7 +1002,12 @@ class ICheckNroTruckTest {
                 Result.success(1)
             )
             whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
             ).thenReturn(
                 Result.success(
                     Equip(
@@ -1000,11 +1022,6 @@ class ICheckNroTruckTest {
                         dateHourArrivalField = Date(1792093294000)
                     )
                 )
-            )
-            whenever(
-                managerRepository.getIdRelease()
-            ).thenReturn(
-                Result.success(1)
             )
             whenever(
                 noteRepository.setDate(Date(1792093294000), Date(1792093294000))
@@ -1049,7 +1066,12 @@ class ICheckNroTruckTest {
                 Result.success(1)
             )
             whenever(
-                equipRepository.checkNroTruck("token", 100, 1)
+                managerRepository.getIdRelease()
+            ).thenReturn(
+                Result.success(1)
+            )
+            whenever(
+                equipRepository.checkByNroTruckAndIdFront("token", 100, 1)
             ).thenReturn(
                 Result.success(
                     Equip(
@@ -1064,11 +1086,6 @@ class ICheckNroTruckTest {
                         dateHourArrivalField = Date(1792093294000)
                     )
                 )
-            )
-            whenever(
-                managerRepository.getIdRelease()
-            ).thenReturn(
-                Result.success(1)
             )
             val result = usecase("100")
             verify(noteRepository, atLeastOnce()).setDate(Date(1792093294000), Date(1792093294000))
