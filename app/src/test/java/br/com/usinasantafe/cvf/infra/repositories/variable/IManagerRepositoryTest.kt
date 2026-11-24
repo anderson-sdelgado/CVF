@@ -10,8 +10,6 @@ import br.com.usinasantafe.cvf.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
-import org.mockito.kotlin.any
-import org.mockito.kotlin.argThat
 import org.mockito.kotlin.atLeastOnce
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
@@ -622,7 +620,7 @@ class IManagerRepositoryTest {
     fun `update - Check return failure if have error in ManagerSharedPreferencesDatasource update`() =
         runTest {
             whenever(
-                managerSharedPreferencesDatasource.update(1, 2, 3)
+                managerSharedPreferencesDatasource.save(ManagerSharedPreferencesModel(1, 2, 3))
             ).thenReturn(
                 resultFailure(
                     "IManagerSharedPreferencesDatasource.update",
@@ -630,7 +628,7 @@ class IManagerRepositoryTest {
                     Exception()
                 )
             )
-            val result = repository.update(1, 2, 3)
+            val result = repository.save(Manager(1, 2, 3))
             assertEquals(
                 true,
                 result.isFailure

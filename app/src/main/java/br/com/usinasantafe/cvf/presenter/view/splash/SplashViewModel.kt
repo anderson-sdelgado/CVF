@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class SplashState(
-    val flowApp: FlowApp = FlowApp.CONFIG,
+    val flowApp: FlowApp = FlowApp.CONFIG_START,
     override val status: UiStatusState = UiStatusState()
 ) : UiStateWithStatus<SplashState> {
 

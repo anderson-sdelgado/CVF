@@ -9,6 +9,7 @@ import br.com.usinasantafe.cvf.external.room.dao.stable.ReleaseDao
 import br.com.usinasantafe.cvf.external.sharedPreferences.IManagerSharedPreferencesDatasource
 import br.com.usinasantafe.cvf.infra.models.room.stable.FrontRoomModel
 import br.com.usinasantafe.cvf.infra.models.room.stable.ReleaseRoomModel
+import br.com.usinasantafe.cvf.infra.models.sharedpreferences.ManagerSharedPreferencesModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -66,7 +67,7 @@ class IGetTitleMenuTest {
             releaseDao.insert(ReleaseRoomModel(20, 200, 1, "Prop2", 2))
 
             // Set initial state
-            managerSharedPreferencesDatasource.update(1, 10, 3)
+            managerSharedPreferencesDatasource.save(ManagerSharedPreferencesModel(10, 1, 3))
             
             val emissions = mutableListOf<String>()
             val job = launch {
@@ -76,7 +77,7 @@ class IGetTitleMenuTest {
             }
             
             // Trigger update
-            managerSharedPreferencesDatasource.update(2, 20, 3)
+            managerSharedPreferencesDatasource.save(ManagerSharedPreferencesModel(20, 2, 3))
             
             job.join()
             

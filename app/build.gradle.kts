@@ -48,20 +48,20 @@ android {
         create("dev") {
             dimension = "version"
 //            applicationIdSuffix = ".dev"
-            manifestPlaceholders["appName"] = "CVF-DEV"
+            manifestPlaceholders["appName"] = "ViaCana-DEV"
             resValue("string", "base_url", "https://app.usinasantafe.com.br/cvfdev/view/")
         }
         create("qa") {
             dimension = "version"
 //            applicationIdSuffix = ".qa"
-            manifestPlaceholders["appName"] = "CVF-QA"
+            manifestPlaceholders["appName"] = "ViaCana-QA"
             resValue("string", "base_url", "https://app.usinasantafe.com.br/cvfqa/view/")
         }
         create("prod") {
             dimension = "version"
 //            applicationIdSuffix = ".prod"
-            manifestPlaceholders["appName"] = "CVF"
-            resValue("string", "base_url", "https://app.usinasantafe.com.br/cfvprod/versao_1_00/view/")
+            manifestPlaceholders["appName"] = "ViaCana"
+            resValue("string", "base_url", "https://app.usinasantafe.com.br/cvfprod/versao_1_00/view/")
         }
     }
 

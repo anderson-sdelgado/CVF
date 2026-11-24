@@ -1,6 +1,5 @@
 package br.com.usinasantafe.cvf.presenter.view.configuration.config
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.cvf.domain.usecases.config.GetConfig
@@ -13,8 +12,6 @@ import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableFront
 import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableRelease
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
-import br.com.usinasantafe.cvf.lib.Option
-import br.com.usinasantafe.cvf.presenter.navigation.Args.OPTION_ARG
 import br.com.usinasantafe.cvf.utils.UiStateWithStatusUpdate
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
 import br.com.usinasantafe.cvf.utils.collectUpdateStep
@@ -57,7 +54,6 @@ class ConfigViewModel @Inject constructor(
     private val checkStatusManager: CheckStatusManager
 ) : ViewModel() {
 
-
     private val _uiState = MutableStateFlow(ConfigState())
     val uiState = _uiState.asStateFlow()
 
@@ -78,7 +74,7 @@ class ConfigViewModel @Inject constructor(
 
     private fun ConfigState.isValid() = number.isNotBlank() && password.isNotBlank()
 
-    fun recoverData() = viewModelScope.launch {
+    fun recover() = viewModelScope.launch {
 
         data class RecoverConfig(
             val number: String,
@@ -107,7 +103,7 @@ class ConfigViewModel @Inject constructor(
             return@launch
         }
 
-        val ok = updateConfig(state.number, state.password, state.version, sizeAll = 3f, count = 1f)
+        val ok = updateConfig(state.number, state.password, state.version)
             .collectUpdateStep(getClassAndMethod(), state.status, true) { status ->
                 updateState { copyWithStatus(status) }
             }

@@ -52,7 +52,7 @@ fun DriverScreen(
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
         LaunchedEffect(Unit) {
-            viewModel.recoverData()
+            viewModel.recover()
         }
 
         DriverContent(
@@ -60,7 +60,7 @@ fun DriverScreen(
             flagCheckDialog = uiState.flagCheckDialog,
             onCheckDialog = viewModel::onCheckDialog,
             delete = viewModel::delete,
-            recoverData = viewModel::recoverData,
+            recover = viewModel::recover,
             flagMenu = uiState.flagMenu,
             optionMenu = uiState.optionMenu,
             onOptionMenu = viewModel::onOptionMenu,
@@ -75,14 +75,13 @@ fun DriverScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DriverContent(
     statusSend: StatusSend,
     flagCheckDialog: Boolean,
     onCheckDialog: (Boolean) -> Unit,
     delete: () -> Unit,
-    recoverData: () -> Unit,
+    recover: () -> Unit,
     flagMenu: Boolean,
     optionMenu: OptionMenu,
     onOptionMenu: (OptionMenu) -> Unit,
@@ -157,7 +156,7 @@ fun DriverContent(
     LaunchedEffect(flagMenu) {
         if(flagMenu) {
             when(optionMenu){
-                OptionMenu.DELETE -> recoverData()
+                OptionMenu.DELETE -> recover()
                 else -> onNavPassword(optionMenu)
             }
         }
@@ -198,7 +197,7 @@ fun DriverPagePreview() {
                 flagCheckDialog = false,
                 onCheckDialog = {},
                 delete = {},
-                recoverData = {},
+                recover = {},
                 flagMenu = false,
                 optionMenu = OptionMenu.DELETE,
                 onOptionMenu = {},
@@ -225,7 +224,7 @@ fun DriverPagePreviewProgress() {
                 flagCheckDialog = false,
                 onCheckDialog = {},
                 delete = {},
-                recoverData = {},
+                recover = {},
                 flagMenu = false,
                 optionMenu = OptionMenu.DELETE,
                 onOptionMenu = {},
@@ -254,7 +253,7 @@ fun DriverPagePreviewFailure() {
                 flagCheckDialog = false,
                 onCheckDialog = {},
                 delete = {},
-                recoverData = {},
+                recover = {},
                 flagMenu = false,
                 optionMenu = OptionMenu.DELETE,
                 onOptionMenu = {},
@@ -286,7 +285,7 @@ fun DriverPagePreviewCheck() {
                 flagCheckDialog = true,
                 onCheckDialog = {},
                 delete = {},
-                recoverData = {},
+                recover = {},
                 flagMenu = false,
                 optionMenu = OptionMenu.DELETE,
                 onOptionMenu = {},

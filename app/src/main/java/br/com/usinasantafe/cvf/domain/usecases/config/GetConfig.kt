@@ -1,6 +1,7 @@
 package br.com.usinasantafe.cvf.domain.usecases.config
 
 import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.presenter.model.ConfigScreenModel
 import br.com.usinasantafe.cvf.presenter.model.toConfigModel
 import br.com.usinasantafe.cvf.utils.call
@@ -19,6 +20,8 @@ class IGetConfig @Inject constructor(
         call(getClassAndMethod()) {
             val has = configRepository.has().getOrThrow()
             if (!has) return@call null
+            val entity = configRepository.get().getOrThrow()
+            if(entity.statusSend == StatusSend.STARTED) return@call null
             val config = configRepository.get().getOrThrow()
             config.toConfigModel()
         }

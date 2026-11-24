@@ -2,9 +2,9 @@ package br.com.usinasantafe.cvf.domain.usecases.background
 
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
-import androidx.work.ExistingWorkPolicy
+import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
-import androidx.work.OneTimeWorkRequest
+import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import br.com.usinasantafe.cvf.domain.usecases.config.SetStatusSend
 import br.com.usinasantafe.cvf.lib.StatusSend
@@ -12,7 +12,6 @@ import br.com.usinasantafe.cvf.utils.getClassAndMethod
 import br.com.usinasantafe.cvf.utils.handleFailure
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
-import kotlin.jvm.java
 
 interface StartWorkManager {
     suspend operator fun invoke()
@@ -29,15 +28,16 @@ class IStartWorkManager @Inject constructor(
             .Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
-        val workRequest = OneTimeWorkRequest
-            .Builder(ProcessWorkManager::class.java)
+        val workRequest =
+            PeriodicWorkRequestBuilder<ProcessWorkManager>(15, TimeUnit.MINUTES)
             .setConstraints(constraints)
-            .setBackoffCriteria(
-                BackoffPolicy.LINEAR,
-                2, TimeUnit.MINUTES
-            )
+            .setBackoffCriteria(BackoffPolicy.LINEAR, 2, TimeUnit.MINUTES)
             .build()
-        workManager.enqueueUniqueWork("WORK-MANAGER-CVF", ExistingWorkPolicy.REPLACE, workRequest)
+        workManager.enqueueUniquePeriodicWork(
+            "WORK-MANAGER-CVF",
+            ExistingPeriodicWorkPolicy.REPLACE,
+            workRequest
+        )
     }
 
 }

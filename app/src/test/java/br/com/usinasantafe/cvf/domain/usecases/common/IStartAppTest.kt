@@ -69,7 +69,7 @@ class IStartAppTest {
                 result.isSuccess
             )
             assertEquals(
-                FlowApp.CONFIG,
+                FlowApp.CONFIG_START,
                 result.getOrNull()!!
             )
         }

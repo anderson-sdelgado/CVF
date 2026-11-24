@@ -71,7 +71,7 @@ class DriverViewModelTest {
                 )
             )
             val viewModel = createdViewModel()
-            viewModel.recoverData()
+            viewModel.recover()
             assertEquals(
                 true,
                 viewModel.uiState.value.status.flagDialog
@@ -142,7 +142,7 @@ class DriverViewModelTest {
                 )
             )
             val viewModel = createdViewModel()
-            viewModel.recoverData()
+            viewModel.recover()
             assertEquals(
                 true,
                 viewModel.uiState.value.status.flagDialog
@@ -170,7 +170,7 @@ class DriverViewModelTest {
                 Result.success("Test2")
             )
             val viewModel = createdViewModel()
-            viewModel.recoverData()
+            viewModel.recover()
             assertEquals(
                 "Test",
                 viewModel.uiState.value.descRelease

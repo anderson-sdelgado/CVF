@@ -157,7 +157,8 @@ class IConfigRepositoryTest {
                     ConfigRetrofitModelOutput(
                         number = 16997417840,
                         version = "1.00",
-                        tokenFCM = "token"
+                        tokenFCM = "token",
+                        dateHourPush = "01/01/2023 00:00:00"
                     )
                 )
             ).thenReturn(
@@ -195,7 +196,8 @@ class IConfigRepositoryTest {
                     ConfigRetrofitModelOutput(
                         number = 16997417840,
                         version = "1.00",
-                        tokenFCM = "token"
+                        tokenFCM = "token",
+                        dateHourPush = "01/01/2023 00:00:00"
                     )
                 )
             ).thenReturn(
@@ -554,16 +556,12 @@ class IConfigRepositoryTest {
             whenever(
                 configSharedPreferencesDatasource.setTokenFCM("token")
             ).thenReturn(
-                Result.success(false)
+                Result.success(Unit)
             )
             val result = repository.setTokenFCM("token")
             assertEquals(
                 true,
                 result.isSuccess
-            )
-            assertEquals(
-                false,
-                result.getOrNull()!!
             )
         }
 

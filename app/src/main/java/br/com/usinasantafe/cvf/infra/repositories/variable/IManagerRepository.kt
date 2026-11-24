@@ -4,8 +4,9 @@ import br.com.usinasantafe.cvf.domain.entities.variable.Manager
 import br.com.usinasantafe.cvf.domain.repositories.variable.ManagerRepository
 import br.com.usinasantafe.cvf.infra.datasource.retrofit.variable.ManagerRetrofitDatasource
 import br.com.usinasantafe.cvf.infra.datasource.sharedpreferences.ManagerSharedPreferencesDatasource
+import br.com.usinasantafe.cvf.infra.models.retrofit.variable.entityToRetrofitModel
+import br.com.usinasantafe.cvf.infra.models.retrofit.variable.entityToSharedPreferencesModel
 import br.com.usinasantafe.cvf.infra.models.retrofit.variable.sharedPreferencesModelToRetrofitModel
-import br.com.usinasantafe.cvf.infra.models.sharedpreferences.ManagerSharedPreferencesModel
 import br.com.usinasantafe.cvf.infra.models.sharedpreferences.sharedPreferencesModelToEntity
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.utils.EmptyResult
@@ -14,7 +15,6 @@ import br.com.usinasantafe.cvf.utils.getClassAndMethod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
-import kotlin.collections.get
 
 class IManagerRepository @Inject constructor(
     private val managerSharedPreferencesDatasource: ManagerSharedPreferencesDatasource,
@@ -77,14 +77,9 @@ class IManagerRepository @Inject constructor(
             managerSharedPreferencesDatasource.getQtdLimitCart().getOrThrow()
         }
 
-    override suspend fun update(idFront: Int, idRelease: Int, qtdLimitCart: Int): EmptyResult =
+    override suspend fun save(entity: Manager): EmptyResult =
         call(getClassAndMethod()) {
-            managerSharedPreferencesDatasource.update(idFront, idRelease, qtdLimitCart).getOrThrow()
-        }
-
-    override suspend fun update(idFront: Int, idRelease: Int): EmptyResult =
-        call(getClassAndMethod()) {
-            managerSharedPreferencesDatasource.update(idFront, idRelease).getOrThrow()
+            managerSharedPreferencesDatasource.save(entity.entityToSharedPreferencesModel()).getOrThrow()
         }
 
     override fun observe(): Flow<Manager> =

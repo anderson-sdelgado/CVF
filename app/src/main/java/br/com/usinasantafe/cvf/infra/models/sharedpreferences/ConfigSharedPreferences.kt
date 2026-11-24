@@ -3,6 +3,7 @@ package br.com.usinasantafe.cvf.infra.models.sharedpreferences
 import br.com.usinasantafe.cvf.domain.entities.variable.Config
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.utils.required
+import java.util.Date
 
 data class ConfigSharedPreferencesModel(
     var number: Long? = null,
@@ -12,6 +13,7 @@ data class ConfigSharedPreferencesModel(
     var statusSend: StatusSend = StatusSend.STARTED,
     var flagUpdate: Boolean = false,
     var tokenFCM: String? = null,
+    var dateHourPush: Date = Date()
 )
 
 fun ConfigSharedPreferencesModel.sharedPreferencesModelToEntity(): Config {
@@ -23,7 +25,8 @@ fun ConfigSharedPreferencesModel.sharedPreferencesModelToEntity(): Config {
             version = version,
             statusSend = statusSend,
             flagUpdate = flagUpdate,
-            tokenFCM = tokenFCM
+            tokenFCM = tokenFCM,
+            dateHourPush = dateHourPush
         )
     }
 }
@@ -37,7 +40,8 @@ fun Config.entityToSharedPreferencesModel(): ConfigSharedPreferencesModel {
             version = ::version.required(),
             statusSend = statusSend,
             flagUpdate = flagUpdate,
-            tokenFCM = tokenFCM
+            tokenFCM = tokenFCM,
+            dateHourPush = dateHourPush
         )
     }
 }

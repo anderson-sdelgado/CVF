@@ -8,6 +8,7 @@ import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableRelease
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
 import br.com.usinasantafe.cvf.lib.Option
+import br.com.usinasantafe.cvf.lib.OptionMenu
 import br.com.usinasantafe.cvf.presenter.model.ItemCheckBoxScreenModel
 import br.com.usinasantafe.cvf.presenter.navigation.Args
 import br.com.usinasantafe.cvf.utils.CheckNetwork
@@ -41,7 +42,8 @@ class ReleaseViewModelTest {
     ) = ReleaseViewModel(
         savedStateHandle = SavedStateHandle(
             mapOf(
-                Args.OPTION_ARG to option.ordinal
+                Args.OPTION_ARG to option.ordinal,
+                Args.OPTION_MENU_ARG to OptionMenu.CONFIG.ordinal
             )
         ),
         updateTableRelease = updateTableRelease,
@@ -182,7 +184,7 @@ class ReleaseViewModelTest {
                         errors = Errors.UPDATE,
                         flagDialog = true,
                         flagFailure = true,
-                        failure = "ReleaseViewModel.updateAllDatabase -> UiStatusStateUpdateKt.executeUpdateSteps -> CleanRelease -> java.lang.NullPointerException",
+                        failure = "ReleaseViewModel.updateAllDatabase -> CleanRelease -> java.lang.NullPointerException",
                         currentProgress = 1f,
                     )
                 ),

@@ -319,10 +319,6 @@ class IConfigSharedPreferencesDatasourceTest {
                 true,
                 result.isSuccess
             )
-            assertEquals(
-                false,
-                result.getOrNull()!!
-            )
             val model = datasource.get().getOrThrow()
             assertEquals(
                 ConfigSharedPreferencesModel(
@@ -349,10 +345,6 @@ class IConfigSharedPreferencesDatasourceTest {
             assertEquals(
                 true,
                 result.isSuccess
-            )
-            assertEquals(
-                false,
-                result.getOrNull()!!
             )
             val model = datasource.get().getOrThrow()
             assertEquals(
@@ -381,10 +373,6 @@ class IConfigSharedPreferencesDatasourceTest {
                 true,
                 result.isSuccess
             )
-            assertEquals(
-                false,
-                result.getOrNull()!!
-            )
             val model = datasource.get().getOrThrow()
             assertEquals(
                 ConfigSharedPreferencesModel(
@@ -412,10 +400,6 @@ class IConfigSharedPreferencesDatasourceTest {
                 true,
                 result.isSuccess
             )
-            assertEquals(
-                true,
-                result.getOrNull()!!
-            )
             val model = datasource.get().getOrThrow()
             assertEquals(
                 ConfigSharedPreferencesModel(
@@ -424,7 +408,7 @@ class IConfigSharedPreferencesDatasourceTest {
                     idServ = 1,
                     version = "1.00",
                     tokenFCM = "token2",
-                    statusSend = StatusSend.SEND
+                    statusSend = StatusSend.SENT
                 ),
                 model
             )

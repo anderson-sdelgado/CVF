@@ -3,7 +3,6 @@ package br.com.usinasantafe.cvf.presenter.view.note.review
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,7 +43,7 @@ import kotlin.time.Duration.Companion.seconds
 @Composable
 fun ReviewScreen(
     viewModel: ReviewViewModel = hiltViewModel(),
-    onNavDriver: () -> Unit
+    onNavSplash: () -> Unit
 ) {
     CVFTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -63,7 +62,7 @@ fun ReviewScreen(
                 onCloseDialog = viewModel::onCloseDialog,
                 onFlagAccess = viewModel::onFlagAccess,
                 finish = viewModel::finish,
-                onNavDriver = onNavDriver,
+                onNavSplash = onNavSplash,
                 modifier = Modifier.padding(innerPadding)
             )
         }
@@ -80,7 +79,7 @@ fun ReviewContent(
     onCloseDialog: () -> Unit,
     onFlagAccess: () -> Unit,
     finish: () -> Unit,
-    onNavDriver: () -> Unit,
+    onNavSplash: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -232,7 +231,7 @@ fun ReviewContent(
 
     LaunchedEffect(status.flagAccess) {
         if (status.flagAccess) {
-            onNavDriver()
+            onNavSplash()
         }
     }
 
@@ -278,7 +277,7 @@ fun ReviewPagePreview() {
                 onCloseDialog = {},
                 onFlagAccess = {},
                 finish = {},
-                onNavDriver = {},
+                onNavSplash = {},
                 modifier = Modifier.padding(innerPadding)
             )
         }

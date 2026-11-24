@@ -90,7 +90,7 @@ class DriverViewModel @Inject constructor(
         }
     }
 
-    fun recoverData() = viewModelScope.launch {
+    fun recover() = viewModelScope.launch {
 
         runCatching {
             getRegDriver().getOrThrow() ?: ""

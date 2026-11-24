@@ -2,7 +2,7 @@ package br.com.usinasantafe.cvf.lib
 
 const val BASE_SHARED_PREFERENCES = "cfv"
 const val BASE_DB = "cfv.db"
-const val VERSION_DB = 999
+const val VERSION_DB = 2
 
 const val BASE_SHARED_PREFERENCES_TABLE_CONFIG = "config"
 const val BASE_SHARED_PREFERENCES_TABLE_MANAGER = "manager"
@@ -22,6 +22,7 @@ const val WEB_ALL_EQUIP = "equip.php"
 const val WEB_ALL_FRONT = "front.php"
 const val WEB_ALL_RELEASE = "release.php"
 
+const val WEB_SAVE_INITIAL = "find-initial.php"
 const val WEB_SAVE_TOKEN = "find-token.php"
 const val WEB_SAVE_MANAGER = "save-manager.php"
 const val WEB_CHECK_REG_COLAB = "check-reg-colab.php"

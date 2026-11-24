@@ -50,8 +50,19 @@ class ISetTokenFCMTest {
     @Test
     fun `Check return correct if function execute successfully`() =
         runTest {
+            whenever(
+                configRepository.setTokenFCM("token")
+            ).thenReturn(
+                Result.success(Unit)
+            )
+            whenever(
+                startWorkManager()
+            ).thenReturn(
+                Unit
+            )
             val result = usecase("token")
             verify(configRepository, atLeastOnce()).setTokenFCM("token")
+            verify(startWorkManager, atLeastOnce()).invoke()
             assertEquals(
                 true,
                 result.isSuccess

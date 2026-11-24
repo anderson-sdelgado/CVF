@@ -185,6 +185,7 @@ fun TextFieldPasswordDesign(
     tag: String = ""
 ) {
     return OutlinedTextField(
+        readOnly = true,
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Password
         ),
@@ -232,6 +233,7 @@ fun TextFieldConfigDesign(
     tag: String = ""
 ) {
     return OutlinedTextField(
+        readOnly = true,
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.None,
             autoCorrectEnabled = true,

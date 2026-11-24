@@ -24,7 +24,6 @@ import br.com.usinasantafe.cvf.BuildConfig
 import br.com.usinasantafe.cvf.R
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
-import br.com.usinasantafe.cvf.lib.Option
 import br.com.usinasantafe.cvf.lib.msg
 import br.com.usinasantafe.cvf.presenter.theme.ButtonMaxWidth
 import br.com.usinasantafe.cvf.presenter.theme.CVFTheme
@@ -48,7 +47,7 @@ fun ConfigScreen(
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
             LaunchedEffect(Unit) {
-                viewModel.recoverData()
+                viewModel.recover()
                 viewModel.onVersionChanged(BuildConfig.VERSION_NAME)
             }
 
@@ -113,7 +112,7 @@ fun ConfigContent(
             tag = TAG_PASSWORD_TEXT_FIELD_CONFIG_SCREEN
         )
         Spacer(modifier = Modifier.padding(vertical = 8.dp))
-        ButtonMaxWidth(id = R.string.text_pattern_save, onClick = onSaveAndUpdate)
+        ButtonMaxWidth(id = R.string.text_pattern_update, onClick = onSaveAndUpdate)
         Spacer(modifier = Modifier.padding(vertical = 8.dp))
 
         if(flagReturn) ButtonMaxWidth(id = R.string.text_pattern_return, onClick = onNavNote)

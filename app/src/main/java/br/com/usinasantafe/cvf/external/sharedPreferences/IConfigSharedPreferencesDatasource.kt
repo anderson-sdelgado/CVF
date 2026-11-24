@@ -14,6 +14,7 @@ import com.google.gson.Gson
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import java.util.Date
 import javax.inject.Inject
 
 class IConfigSharedPreferencesDatasource @Inject constructor(
@@ -80,15 +81,11 @@ class IConfigSharedPreferencesDatasource @Inject constructor(
             model.flagUpdate
         }
 
-    override suspend fun setTokenFCM(token: String): Result<Boolean> =
+    override suspend fun setTokenFCM(token: String): EmptyResult =
         result(getClassAndMethod()) {
-            val has = has().getOrThrow()
             val model = get().getOrThrow()
-            val check = (has && (model.tokenFCM != token) && (model.statusSend == StatusSend.SENT))
             model.tokenFCM = token
-            if(check) model.statusSend = StatusSend.SEND
             save(model).getOrThrow()
-            check
         }
 
     override suspend fun getTokenFCM(): Result<String> =
@@ -121,5 +118,12 @@ class IConfigSharedPreferencesDatasource @Inject constructor(
 
         awaitClose { sharedPreferences.unregisterOnSharedPreferenceChangeListener(listener) }
     }
+
+    override suspend fun setDateHourPush(): EmptyResult =
+        result(getClassAndMethod()) {
+            val model = get().getOrThrow()
+            model.dateHourPush = Date()
+            save(model).getOrThrow()
+        }
 
 }

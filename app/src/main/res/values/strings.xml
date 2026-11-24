@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">CVF</string>
+    <string name="app_name">ViaCana</string>
     <string name="text_msg_recovery">RECUPERANDO DADOS DA TABELA \"%1$s\" DO WEB SERVICE.</string>
     <string name="text_msg_clean">LIMPANDO A TABELA \"%1$s\".</string>
     <string name="text_msg_save">SALVANDO DADOS NA TABELA \"%1$s\".</string>
@@ -10,10 +10,10 @@
     <string name="text_field_empty">CAMPO VAZIO! POR FAVOR, PREENCHA O CAMPO \"%1$s\" PARA DAR CONTINUIDADE AO APONTAMENTO.</string>
     <string name="text_not_selection">CAMPO VAZIO! POR FAVOR, SELECIONE ALGUM ITEM DO \"%1$s\" PARA DAR CONTINUIDADE AO APONTAMENTO.</string>
     <string name="text_input_data_invalid">Conteúdo inválido! Por favor, atualize os dados ou verifique o número digitado no campo \"%1$s\".</string>
-    <string name="text_field_empty_config">CAMPO VAZIO! POR FAVOR, PREENCHA TODOS OS CAMPOS PARA SALVAR AS CONFIGURAÇÕES E ATUALIZAR TODAS AS BASES DE DADOS.</string>
+    <string name="text_field_empty_config">CAMPO VAZIO! POR FAVOR, PREENCHA TODOS OS CAMPOS PARA DAR ANDAMENTO AO(S) APONTAMENTO(S).</string>
     <string name="text_update_failure">FALHA DE ATUALIZAÇÃO DE DADOS! POR FAVOR, ENTRE EM CONTATO COM TI. %1$s</string>
-    <string name="text_token_failure">FALHA DE RECUPERACAO DE TOKEN! POR FAVOR ENTRE EM CONTATO COM TI. %1$s</string>
-    <string name="text_failure">FALHA INESPERADA NO APLICATIVO! POR FAVOR ENTRE EM CONTATO COM TI. %1$s</string>
+    <string name="text_token_failure">FALHA DE RECUPERACAO DAS CONFIGURAÇÕES! POR FAVOR, ENTRE EM CONTATO COM TI. %1$s</string>
+    <string name="text_failure">FALHA INESPERADA NO APLICATIVO! POR FAVOR, ENTRE EM CONTATO COM TI. %1$s</string>
     <string name="text_msg_check_data">CHECANDO \"%1$s\" NO WEB SERVICE. POR FAVOR, AGUARDE A CHECAGEM PARA DAR ANDAMENTO AO APONTAMENTO.</string>
     <string name="text_number_1">1</string>
     <string name="text_number_2">2</string>
@@ -31,6 +31,7 @@
     <string name="text_pattern_update">ATUALIZAR DADOS</string>
     <string name="text_pattern_ok">OK</string>
     <string name="text_pattern_cancel">CANCELAR</string>
+    <string name="text_pattern_access">ACESSAR</string>
     <string name="text_pattern_return">RETORNAR</string>
     <string name="text_config">CONFIGURAÇÃO</string>
     <string name="text_number">NRO APARELHO</string>
@@ -44,7 +45,7 @@
     <string name="text_cancel_note">CANCELAR APONTAMENTO</string>
     <string name="text_title_menu">MENU</string>
     <string name="text_close">SAIR</string>
-    <string name="text_unknown_error">UNKNONW ERROR</string>
+    <string name="text_unknown_error">UNKNOWN ERROR</string>
     <string name="text_password_invalid">SENHA INVÁLIDA!</string>
     <string name="text_truck">NRO. CAMINHÃO</string>
     <string name="text_title_msg">ATENÇÃO</string>
@@ -57,7 +58,7 @@
     <string name="text_clean_travel">APAGAR VIAGEM</string>
     <string name="text_return_invalid_front">A FRENTE JÁ FOI ALTERADA NO APLICATIVO. POR FAVOR, PARA RETORNAR AO FLUXO PRINCIPAL DO APLICATIVO PRECISA SELECIONA ALGUMA LIBERAÇÃO.</string>
     <string name="text_data_menu">FRENTE: %1$s\nLIBERAÇÃO: %2$s\nO.S.: %3$s\nSEÇÃO: %4$s</string>
-    <string name="text_msg_delete">DESEJA REALMENTE EXCLUIR A VIAGEM QUE ESTÁ SENDO REALIZADA?</string>
+    <string name="text_msg_delete">DESEJA REALMENTE EXCLUIR A VIAGEM QUE ESTA SENDO REALIZADA?</string>
     <string name="text_msg_finish_note">A VIAGEM FOI FINALIZADA COM SUCESSO!!!</string>
     <string name="text_header_note">MOTORISTA: %1$s - %2$s\nCAMINHÃO: %3$s</string>
     <string name="text_cart_note">CARRETA %1$s: %2$s</string>
@@ -75,4 +76,10 @@
     <string name="text_msg_pre_cec_existent">O equipamento já possui um pré-certificado em aberto. Por favor, confira o número digitado ou entre em contato com a balança.</string>
     <string name="text_msg_milling_weighing">A carreta digitada consta no estoque através do CEC %3$s de %4$s. Por favor, confira o número ou entre em contato com o COA.</string>
     <string name="text_device_deactivated">Esse número de aparelho desativado! Por favor, entre em contato com o COA.</string>
+    <string name="text_description_logo">Logo ViaCana</string>
+    <string name="text_token_initial">Token</string>
+    <string name="text_password_initial">Senha</string>
+    <string name="text_visible_password">Mostrar senha</string>
+    <string name="text_invisible_password">Ocultar senha</string>
+    <string name="text_obs_password">Obs.: Esta senha será utilizada para realizar alterações nas configurações, frente e liberação no aplicativo.</string>
 </resources>

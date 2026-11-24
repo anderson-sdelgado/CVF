@@ -1,6 +1,5 @@
 package br.com.usinasantafe.cvf.domain.usecases.background
 
-import android.util.Log
 import br.com.usinasantafe.cvf.domain.usecases.config.SetTokenFCM
 import br.com.usinasantafe.cvf.domain.usecases.manager.UpdateManager
 import br.com.usinasantafe.cvf.utils.getClassAndMethod
@@ -62,6 +61,7 @@ class CVFFirebaseMessagingService : FirebaseMessagingService() {
                         handleFailure(e, getClassAndMethod())
                     }
                 }
+
             } else {
                 scope.launch {
                     startWorkManager()

@@ -19,12 +19,14 @@ import br.com.usinasantafe.cvf.presenter.navigation.Routes.CART_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.CONFIG_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.DRIVER_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.FRONT_ROUTE
+import br.com.usinasantafe.cvf.presenter.navigation.Routes.INITIAL_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.PASSWORD_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.RELEASE_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.REVIEW_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.SPLASH_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.TRUCK_ROUTE
 import br.com.usinasantafe.cvf.presenter.view.configuration.config.ConfigScreen
+import br.com.usinasantafe.cvf.presenter.view.configuration.initial.InitialScreen
 import br.com.usinasantafe.cvf.presenter.view.configuration.password.PasswordScreen
 import br.com.usinasantafe.cvf.presenter.view.manager.front.FrontScreen
 import br.com.usinasantafe.cvf.presenter.view.manager.release.ReleaseScreen
@@ -50,10 +52,16 @@ fun NavigationGraph(
 
         composable(SPLASH_ROUTE) {
             SplashScreen(
-                onNavConfig = navActions::navigateToConfig,
+                onNavInitial = navActions::navigateToConfig,
                 onNavFront = navActions::navigateToFront,
                 onNavRelease = navActions::navigateToRelease,
                 onNavNote = navActions::navigateToDriver
+            )
+        }
+
+        composable(INITIAL_ROUTE) {
+            InitialScreen(
+                onNavDriver = navActions::navigateToDriver
             )
         }
 
@@ -214,7 +222,7 @@ fun NavigationGraph(
 
         composable(REVIEW_ROUTE) {
             ReviewScreen(
-                onNavDriver = navActions::navigateToDriver
+                onNavSplash = navActions::navigateToSplash
             )
         }
 

@@ -33,25 +33,6 @@ class IManagerSharedPreferencesDatasource @Inject constructor(
             }
         }
 
-    override suspend fun update(idFront: Int, idRelease: Int, qtdLimitCart: Int): EmptyResult =
-        result(getClassAndMethod()) {
-            val model = get().getOrThrow()
-            model.idFront = idFront
-            model.idRelease = idRelease
-            model.qtdLimitCart = qtdLimitCart
-            model.dateHourUpdate = Date()
-            save(model).getOrThrow()
-        }
-
-    override suspend fun update(idFront: Int, idRelease: Int): EmptyResult =
-        result(getClassAndMethod()) {
-            val model = get().getOrThrow()
-            model.idFront = idFront
-            model.idRelease = idRelease
-            model.dateHourUpdate = Date()
-            save(model).getOrThrow()
-        }
-
     override suspend fun hasSend(): Result<Boolean> =
         result(getClassAndMethod()) {
             if(!has().getOrThrow()) return@result false

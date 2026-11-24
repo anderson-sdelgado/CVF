@@ -18,7 +18,5 @@ interface ManagerSharedPreferencesDatasource {
     suspend fun getStatusSend(): Result<StatusSend>
     suspend fun getQtdLimitCart(): Result<Int>
     suspend fun save(model: ManagerSharedPreferencesModel): EmptyResult
-    suspend fun update(idFront: Int, idRelease: Int, qtdLimitCart: Int): EmptyResult
-    suspend fun update(idFront: Int, idRelease: Int): EmptyResult
     fun observe(): Flow<ManagerSharedPreferencesModel>
 }

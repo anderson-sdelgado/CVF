@@ -336,7 +336,7 @@ class IManagerSharedPreferencesDatasourceTest {
                 30,
                 modelBefore.qtdLimitCart
             )
-            val result = datasource.update(101, 2, 2)
+            val result = datasource.save(ManagerSharedPreferencesModel(2, 101, 2))
             assertEquals(
                 true,
                 result.isSuccess

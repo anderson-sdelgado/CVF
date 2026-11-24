@@ -656,7 +656,7 @@ class ConfigViewModelTest {
                     cause = Exception()
                 )
             )
-            viewModel.recoverData()
+            viewModel.recover()
             assertEquals(
                 true,
                 viewModel.uiState.value.status.flagDialog
@@ -683,7 +683,7 @@ class ConfigViewModelTest {
             ).thenReturn(
                 Result.success(null)
             )
-            viewModel.recoverData()
+            viewModel.recover()
             assertEquals(
                 "",
                 viewModel.uiState.value.number
@@ -707,7 +707,7 @@ class ConfigViewModelTest {
                     )
                 )
             )
-            viewModel.recoverData()
+            viewModel.recover()
             assertEquals(
                 "16997417840",
                 viewModel.uiState.value.number

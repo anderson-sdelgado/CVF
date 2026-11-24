@@ -13,6 +13,7 @@ import br.com.usinasantafe.cvf.presenter.navigation.Screens.CART_SCREEN
 import br.com.usinasantafe.cvf.presenter.navigation.Screens.CONFIG_SCREEN
 import br.com.usinasantafe.cvf.presenter.navigation.Screens.DRIVER_SCREEN
 import br.com.usinasantafe.cvf.presenter.navigation.Screens.FRONT_SCREEN
+import br.com.usinasantafe.cvf.presenter.navigation.Screens.INITIAL_SCREEN
 import br.com.usinasantafe.cvf.presenter.navigation.Screens.PASSWORD_SCREEN
 import br.com.usinasantafe.cvf.presenter.navigation.Screens.RELEASE_SCREEN
 import br.com.usinasantafe.cvf.presenter.navigation.Screens.REVIEW_SCREEN
@@ -21,6 +22,7 @@ import br.com.usinasantafe.cvf.presenter.navigation.Screens.TRUCK_SCREEN
 
 object Screens {
     const val SPLASH_SCREEN = "splashScreen"
+    const val INITIAL_SCREEN = "initialScreen"
     const val PASSWORD_SCREEN = "passwordScreen"
     const val CONFIG_SCREEN = "configScreen"
     const val FRONT_SCREEN = "frontScreen"
@@ -28,7 +30,6 @@ object Screens {
     const val DRIVER_SCREEN = "driverScreen"
     const val TRUCK_SCREEN = "truckScreen"
     const val CART_SCREEN = "cartScreen"
-    const val MSG_CART_SCREEN = "msgCartScreen"
     const val REVIEW_SCREEN = "reviewScreen"
 }
 
@@ -41,6 +42,7 @@ object Args {
 
 object Routes {
     const val SPLASH_ROUTE = SPLASH_SCREEN
+    const val INITIAL_ROUTE = INITIAL_SCREEN
     const val PASSWORD_ROUTE = "$PASSWORD_SCREEN/{$OPTION_MENU_ARG}/{$OPTION_RETURN_ARG}/{$POS_CART_ARG}"
     const val CONFIG_ROUTE = "$CONFIG_SCREEN/{$OPTION_ARG}/{$OPTION_RETURN_ARG}/{$OPTION_MENU_ARG}/{$POS_CART_ARG}"
     const val FRONT_ROUTE = "$FRONT_SCREEN/{$OPTION_ARG}/{$OPTION_RETURN_ARG}/{$OPTION_MENU_ARG}/{$POS_CART_ARG}"

@@ -24,7 +24,7 @@ class IStartApp @Inject constructor(
     override suspend fun invoke(): Result<FlowApp> =
         call(getClassAndMethod()) {
             startWorkManager()
-            if(!configRepository.getFlagUpdate().getOrThrow()) return@call FlowApp.CONFIG
+            if(!configRepository.getFlagUpdate().getOrThrow()) return@call FlowApp.CONFIG_START
             if(!managerRepository.has().getOrThrow()) return@call FlowApp.FRONT
             if(managerRepository.getStatusSend().getOrThrow() == StatusSend.STARTED) return@call FlowApp.RELEASE
             noteRepository.clean().getOrThrow()

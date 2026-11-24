@@ -2,6 +2,7 @@ package br.com.usinasantafe.cvf.domain.usecases.config
 
 import br.com.usinasantafe.cvf.domain.entities.variable.Config
 import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.presenter.model.ConfigScreenModel
 import br.com.usinasantafe.cvf.utils.resultFailure
 import kotlinx.coroutines.test.runTest
@@ -109,7 +110,8 @@ class IGetConfigTest {
                 Result.success(
                     Config(
                         number = 16997417840,
-                        password = "12345"
+                        password = "12345",
+                        statusSend = StatusSend.SENT
                     )
                 )
             )

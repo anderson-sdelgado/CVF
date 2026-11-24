@@ -34,7 +34,7 @@ class ITokenTest {
                 result.isFailure
             )
             assertEquals(
-                "IGetToken -> IConfigRepository.get",
+                "IToken -> IConfigRepository.get",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(
@@ -57,7 +57,7 @@ class ITokenTest {
                 true
             )
             assertEquals(
-                "IGetToken -> token",
+                "IToken -> token",
                 result.exceptionOrNull()!!.message
             )
             assertEquals(

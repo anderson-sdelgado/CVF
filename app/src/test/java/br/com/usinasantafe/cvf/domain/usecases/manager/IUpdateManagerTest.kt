@@ -3,9 +3,12 @@ package br.com.usinasantafe.cvf.domain.usecases.manager
 import br.com.usinasantafe.cvf.MainDispatcherRule
 import br.com.usinasantafe.cvf.domain.entities.stable.Front
 import br.com.usinasantafe.cvf.domain.entities.stable.Release
+import br.com.usinasantafe.cvf.domain.entities.variable.Manager
 import br.com.usinasantafe.cvf.domain.repositories.stable.FrontRepository
 import br.com.usinasantafe.cvf.domain.repositories.stable.ReleaseRepository
+import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.ManagerRepository
+import br.com.usinasantafe.cvf.domain.usecases.background.StartWorkManager
 import br.com.usinasantafe.cvf.utils.resultFailure
 import com.google.gson.Gson
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,16 +29,20 @@ class IUpdateManagerTest {
     private val managerRepository = mock<ManagerRepository>()
     private val frontRepository = mock<FrontRepository>()
     private val releaseRepository = mock<ReleaseRepository>()
+    private val configRepository = mock<ConfigRepository>()
+    private val startWorkManager = mock<StartWorkManager>()
     private val usecase = IUpdateManager(
         managerRepository = managerRepository,
         frontRepository = frontRepository,
-        releaseRepository = releaseRepository
+        releaseRepository = releaseRepository,
+        configRepository = configRepository,
+        startWorkManager = startWorkManager
     )
 
     private val managerJson = """
         {
-            "idFront": 10,
             "idRelease": 7,
+            "idFront": 10,
             "qtdLimitCart": 3
         }
     """.trimIndent()
@@ -128,7 +135,7 @@ class IUpdateManagerTest {
                 Result.success(Unit)
             )
             whenever(
-                managerRepository.update(10, 7, 3)
+                managerRepository.save(Manager(7, 10, 3))
             ).thenReturn(
                 resultFailure(
                     "IManagerRepository.update",
@@ -190,16 +197,28 @@ class IUpdateManagerTest {
                 Result.success(Unit)
             )
             whenever(
-                managerRepository.update(10, 7, 3)
+                managerRepository.save(Manager(7, 10, 3))
             ).thenReturn(
                 Result.success(Unit)
+            )
+            whenever(
+                configRepository.setDateHourPush()
+            ).thenReturn(
+                Result.success(Unit)
+            )
+            whenever(
+                startWorkManager()
+            ).thenReturn(
+                Unit
             )
 
             val result = usecase(managerJson, frontJson, releaseJson)
 
             verify(frontRepository).add(frontEntity)
             verify(releaseRepository).add(releaseEntity)
-            verify(managerRepository).update(10, 7, 3)
+            verify(managerRepository).save(Manager(7, 10, 3))
+            verify(configRepository).setDateHourPush()
+            verify(startWorkManager).invoke()
 
             assertEquals(
                 true,

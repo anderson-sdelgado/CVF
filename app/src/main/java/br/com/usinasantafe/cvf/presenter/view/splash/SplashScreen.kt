@@ -26,7 +26,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.usinasantafe.cvf.R
 import br.com.usinasantafe.cvf.lib.FlowApp
-import br.com.usinasantafe.cvf.presenter.theme.AlertDialogSimpleDesign
 import br.com.usinasantafe.cvf.presenter.theme.CVFTheme
 import br.com.usinasantafe.cvf.presenter.theme.MsgErrors
 import br.com.usinasantafe.cvf.utils.UiStatusState
@@ -34,7 +33,7 @@ import br.com.usinasantafe.cvf.utils.UiStatusState
 @Composable
 fun SplashScreen(
     viewModel: SplashViewModel = hiltViewModel(),
-    onNavConfig: () -> Unit,
+    onNavInitial: () -> Unit,
     onNavFront: () -> Unit,
     onNavRelease: () -> Unit,
     onNavNote: () -> Unit
@@ -51,7 +50,7 @@ fun SplashScreen(
                 flowApp = uiState.flowApp,
                 onCloseDialog = viewModel::onCloseDialog,
                 status = uiState.status,
-                onNavConfig = onNavConfig,
+                onNavInitial = onNavInitial,
                 onNavFront = onNavFront,
                 onNavRelease = onNavRelease,
                 onNavNote = onNavNote,
@@ -68,7 +67,7 @@ fun SplashContent(
     flowApp: FlowApp,
     onCloseDialog: () -> Unit,
     status: UiStatusState,
-    onNavConfig: () -> Unit,
+    onNavInitial: () -> Unit,
     onNavFront: () -> Unit,
     onNavRelease: () -> Unit,
     onNavNote: () -> Unit,
@@ -112,7 +111,7 @@ fun SplashContent(
     LaunchedEffect(status.flagAccess) {
         if(status.flagAccess) {
             when(flowApp) {
-                FlowApp.CONFIG -> onNavConfig()
+                FlowApp.CONFIG_START -> onNavInitial()
                 FlowApp.FRONT -> onNavFront()
                 FlowApp.RELEASE -> onNavRelease()
                 FlowApp.NOTE -> onNavNote()
@@ -131,7 +130,7 @@ fun SplashPagePreview() {
                 flowApp = FlowApp.FRONT,
                 onCloseDialog = {},
                 status = UiStatusState(),
-                onNavConfig = {},
+                onNavInitial = {},
                 onNavFront = {},
                 onNavRelease = {},
                 onNavNote = {},

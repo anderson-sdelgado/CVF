@@ -13,7 +13,8 @@ interface ConfigSharedPreferencesDatasource {
     suspend fun setStatusSend(statusSend: StatusSend): EmptyResult
     suspend fun getPassword(): Result<String>
     suspend fun getFlagUpdate(): Result<Boolean>
-    suspend fun setTokenFCM(token: String): Result<Boolean>
+    suspend fun setTokenFCM(token: String): EmptyResult
     suspend fun getTokenFCM(): Result<String>
     fun observe(): Flow<ConfigSharedPreferencesModel>
+    suspend fun setDateHourPush(): EmptyResult
 }

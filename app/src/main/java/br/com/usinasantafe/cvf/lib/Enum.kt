@@ -14,6 +14,6 @@ enum class Option { INSERT, EDIT }
 enum class TypeTruck { TRUCK, HAULAGE_TRUCK }
 enum class TypeEquip { TRUCK, CART }
 enum class FlowCart { NORMAL, RETURN }
-enum class FlowApp { CONFIG, FRONT, RELEASE, NOTE }
+enum class FlowApp { CONFIG_START, FRONT, RELEASE, NOTE }
 enum class CheckTruck { OK, INVALID, RELEASE_AND_FRONT_INVALID, PRE_CEC_EXISTENT }
 enum class CheckCart { OK, INVALID, PRE_CEC_EXISTENT, PENDING_WEIGHING }

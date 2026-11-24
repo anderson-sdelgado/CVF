@@ -21,7 +21,7 @@ interface UpdateConfig {
         number: String,
         password: String,
         version: String,
-        sizeAll: Float,
+        sizeAll: Float = 3f,
         count: Float = 1f
     ): Flow<UiStatusStateUpdate>
 }
@@ -41,12 +41,9 @@ class IUpdateConfig @Inject constructor(
         flowCallUpdate(getClassAndMethod(), Errors.TOKEN) {
 
             emitProgress(count, sizeAll, LevelUpdate.GET_TOKEN)
-            val numberLong = tryCatch(::toLong.name) {
-                number.toLong()
-            }
-            val entity = Config(numberLong, password, version)
-            val config = configRepository.send(entity).getOrThrow()
-            entity.idServ = config.idServ
+            val numberLong = tryCatch(::toLong.name) { number.toLong() }
+
+            val entity = configRepository.send(Config(numberLong, password, version)).getOrThrow()
 
             emitProgress(count, sizeAll, LevelUpdate.SAVE_TOKEN)
             configRepository.save(entity).getOrThrow()

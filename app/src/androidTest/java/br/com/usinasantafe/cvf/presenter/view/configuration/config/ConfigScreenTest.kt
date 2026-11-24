@@ -109,6 +109,7 @@ class ConfigScreenTest {
     @Before
     fun setup() {
         TestConfig.skipPermissionRequest = true
+        hiltRule.inject()
         runBlocking {
             configSharedPreferencesDatasource.setTokenFCM("TOKEN_TEST")
         }
@@ -1348,8 +1349,8 @@ class ConfigScreenTest {
 
         val resultGet = configSharedPreferencesDatasource.get()
         assertEquals(
-            resultGet.isSuccess,
-            true
+            true,
+            resultGet.isSuccess
         )
         val model = resultGet.getOrNull()!!
         assertEquals(

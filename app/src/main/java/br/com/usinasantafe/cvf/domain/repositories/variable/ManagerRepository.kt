@@ -16,7 +16,6 @@ interface ManagerRepository {
     suspend fun send(token: String, idServ: Int): EmptyResult
     suspend fun getStatusSend(): Result<StatusSend>
     suspend fun getQtdLimitCart(): Result<Int>
-    suspend fun update(idFront: Int, idRelease: Int, qtdLimitCart: Int): EmptyResult
-    suspend fun update(idFront: Int, idRelease: Int): EmptyResult
+    suspend fun save(entity: Manager): EmptyResult
     fun observe(): Flow<Manager>
 }

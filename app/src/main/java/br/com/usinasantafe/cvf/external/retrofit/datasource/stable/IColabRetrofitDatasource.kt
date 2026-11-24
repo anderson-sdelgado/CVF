@@ -8,6 +8,7 @@ import br.com.usinasantafe.cvf.infra.models.retrofit.stable.ColabRetrofitModel
 import br.com.usinasantafe.cvf.lib.SUCCESS
 import br.com.usinasantafe.cvf.utils.UNKNOWN_ERROR
 import br.com.usinasantafe.cvf.utils.getClassAndMethod
+import br.com.usinasantafe.cvf.utils.required
 import br.com.usinasantafe.cvf.utils.result
 import javax.inject.Inject
 
@@ -20,14 +21,14 @@ class IColabRetrofitDatasource @Inject constructor(
         result(getClassAndMethod()) {
             val result = colabApi.all(token).body()!!
             if (result.status != SUCCESS) throw Exception(result.failure ?: UNKNOWN_ERROR)
-            result.data!!
+            result::data.required()
         }
 
     override suspend fun checkByReg(token: String, reg: Long): Result<ColabRetrofitModel> =
         result(getClassAndMethod()) {
             val result = colabApiShortTime.checkByReg(token, reg).body()!!
             if (result.status != SUCCESS) throw Exception(result.failure ?: UNKNOWN_ERROR)
-            result.data!!
+            result::data.required()
         }
 
 }

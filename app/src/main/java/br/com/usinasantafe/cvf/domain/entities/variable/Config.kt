@@ -1,6 +1,7 @@
 package br.com.usinasantafe.cvf.domain.entities.variable
 
 import br.com.usinasantafe.cvf.lib.StatusSend
+import java.util.Date
 
 data class Config(
     var number: Long? = null,
@@ -10,4 +11,9 @@ data class Config(
     var statusSend: StatusSend = StatusSend.STARTED,
     var flagUpdate: Boolean = false,
     var tokenFCM: String? = null,
+    var dateHourPush: Date = Date(),
+    var latitude: Double? = null,
+    var longitude: Double? = null,
+    var token: String? = null,
+    var manager: Manager? = null
 )

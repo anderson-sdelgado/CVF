@@ -19,4 +19,7 @@ interface CommonModule {
     @Singleton
     fun bindStartApp(usecase: IStartApp): StartApp
 
+    @Binds
+    @Singleton
+    fun bindUpdateInitial(usecase: IUpdateInitial): UpdateInitial
 }
