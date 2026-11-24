@@ -1,7 +1,11 @@
 package br.com.usinasantafe.cvf.presenter.view.configuration.initial
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -51,6 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.usinasantafe.cvf.BuildConfig
@@ -60,6 +65,7 @@ import br.com.usinasantafe.cvf.presenter.theme.CVFTheme
 import br.com.usinasantafe.cvf.presenter.theme.MsgUpdate
 import br.com.usinasantafe.cvf.presenter.theme.Progress
 import br.com.usinasantafe.cvf.presenter.theme.TextButtonDesign
+import br.com.usinasantafe.cvf.utils.TestConfig
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
 
 const val TAG_TOKEN_TEXT_FIELD_INITIAL_SCREEN = "tag_token_text_field_initial_screen"
@@ -70,6 +76,7 @@ fun InitialScreen(
     viewModel: InitialViewModel = hiltViewModel(),
     onNavDriver: () -> Unit = {}
 ) {
+    if (!TestConfig.skipPermissionRequest) RequestLocationPermission()
     CVFTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -88,6 +95,35 @@ fun InitialScreen(
                 status = uiState.status,
                 onNavDriver = onNavDriver,
                 modifier = Modifier.padding(innerPadding)
+            )
+        }
+    }
+}
+
+@Composable
+fun RequestLocationPermission() {
+    val context = LocalContext.current
+
+    val launcher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { _ ->
+    }
+
+    LaunchedEffect(Unit) {
+        val fineStatus = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        )
+        val coarseStatus = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        )
+        if (fineStatus != PackageManager.PERMISSION_GRANTED || coarseStatus != PackageManager.PERMISSION_GRANTED) {
+            launcher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
             )
         }
     }

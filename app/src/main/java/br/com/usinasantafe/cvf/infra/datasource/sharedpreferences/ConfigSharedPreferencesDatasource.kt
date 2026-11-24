@@ -2,6 +2,7 @@ package br.com.usinasantafe.cvf.infra.datasource.sharedpreferences
 
 import br.com.usinasantafe.cvf.infra.models.sharedpreferences.ConfigSharedPreferencesModel
 import br.com.usinasantafe.cvf.lib.StatusSend
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.utils.EmptyResult
 import kotlinx.coroutines.flow.Flow
 

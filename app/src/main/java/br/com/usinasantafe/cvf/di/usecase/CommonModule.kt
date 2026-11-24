@@ -22,4 +22,8 @@ interface CommonModule {
     @Binds
     @Singleton
     fun bindUpdateInitial(usecase: IUpdateInitial): UpdateInitial
+
+    @Binds
+    @Singleton
+    fun bindLocation(usecase: ILocation): Location
 }

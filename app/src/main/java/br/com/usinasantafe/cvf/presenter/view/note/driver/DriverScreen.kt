@@ -36,7 +36,6 @@ import br.com.usinasantafe.cvf.presenter.theme.TextFieldDesign
 import br.com.usinasantafe.cvf.presenter.theme.TitleDesign
 import br.com.usinasantafe.cvf.presenter.theme.topBar
 import br.com.usinasantafe.cvf.presenter.theme.ButtonsGenericNumeric
-import br.com.usinasantafe.cvf.utils.TestConfig
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
 
 @Composable
@@ -46,8 +45,6 @@ fun DriverScreen(
     onNavTruck: () -> Unit
 ) {
     CVFTheme {
-
-        if(!TestConfig.skipPermissionRequest) RequestNotificationPermission()
 
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 

@@ -82,4 +82,7 @@
     <string name="text_visible_password">Mostrar senha</string>
     <string name="text_invisible_password">Ocultar senha</string>
     <string name="text_obs_password">Obs.: Esta senha será utilizada para realizar alterações nas configurações, frente e liberação no aplicativo.</string>
+    <string name="text_type_input">TIPO DE ENTRADA</string>
+    <string name="text_typing">DIGITAÇÃO</string>
+    <string name="text_reader">LEITOR</string>
 </resources>

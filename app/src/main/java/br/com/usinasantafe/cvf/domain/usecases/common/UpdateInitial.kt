@@ -26,7 +26,8 @@ interface UpdateInitial {
 
 class IUpdateInitial @Inject constructor(
     private val configRepository: ConfigRepository,
-    private val managerRepository: ManagerRepository
+    private val managerRepository: ManagerRepository,
+    private val location: Location
 ): UpdateInitial {
 
     override suspend fun invoke(
@@ -39,11 +40,20 @@ class IUpdateInitial @Inject constructor(
         flowCallUpdate(getClassAndMethod(), Errors.TOKEN) {
 
             emitProgress(count, sizeAll, LevelUpdate.GET_TOKEN)
-            val entity = configRepository.initialSend(Config(token = token, password = password, version = version)).getOrThrow()
+
+            val location = location().getOrThrow()
+            val entity = Config()
+            entity.token = token
+            entity.password = password
+            entity.version = version
+            entity.latitude = location?.latitude
+            entity.longitude = location?.longitude
+            val entityServ = configRepository.initialSend(entity).getOrThrow()
 
             emitProgress(count, sizeAll, LevelUpdate.SAVE_TOKEN)
-            configRepository.save(entity).getOrThrow()
-            managerRepository.save(entity::manager.required()).getOrThrow()
+            entityServ.version = version
+            configRepository.save(entityServ).getOrThrow()
+            managerRepository.save(entityServ::manager.required()).getOrThrow()
 
             emitProgress(count, sizeAll, LevelUpdate.FINISH_UPDATE_INITIAL)
 

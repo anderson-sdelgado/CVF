@@ -7,6 +7,7 @@ import br.com.usinasantafe.cvf.infra.models.sharedpreferences.ConfigSharedPrefer
 import br.com.usinasantafe.cvf.infra.models.sharedpreferences.ManagerSharedPreferencesModel
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
 import br.com.usinasantafe.cvf.utils.updatePercentage
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -45,6 +46,7 @@ class IUpdateConfigTest {
                 number = "dfasdfsda",
                 password = "12345",
                 version = "1.00",
+                typeInput = TypeInput.TYPING,
                 sizeAll = 3f,
                 count = 1f
             )
@@ -85,6 +87,7 @@ class IUpdateConfigTest {
                 number = "16997417840",
                 password = "12345",
                 version = "1.00",
+                typeInput = TypeInput.TYPING,
                 sizeAll = 3f,
                 count = 1f
             )
@@ -132,6 +135,7 @@ class IUpdateConfigTest {
                 number = "16997417840",
                 password = "12345",
                 version = "1.00",
+                typeInput = TypeInput.TYPING,
                 sizeAll = 3f,
                 count = 1f
             )
@@ -179,6 +183,7 @@ class IUpdateConfigTest {
                 number = "16997417840",
                 password = "12345",
                 version = "1.00",
+                typeInput = TypeInput.TYPING,
                 sizeAll = 3f,
                 count = 1f
             )
@@ -234,6 +239,7 @@ class IUpdateConfigTest {
                 number = "16997417840",
                 password = "12345",
                 version = "1.00",
+                typeInput = TypeInput.TYPING,
                 sizeAll = 3f,
                 count = 1f
             )

@@ -1,6 +1,7 @@
 package br.com.usinasantafe.cvf.domain.entities.variable
 
 import br.com.usinasantafe.cvf.lib.StatusSend
+import br.com.usinasantafe.cvf.lib.TypeInput
 import java.util.Date
 
 data class Config(
@@ -15,5 +16,6 @@ data class Config(
     var latitude: Double? = null,
     var longitude: Double? = null,
     var token: String? = null,
-    var manager: Manager? = null
+    var manager: Manager? = null,
+    var typeInput: TypeInput? = null
 )

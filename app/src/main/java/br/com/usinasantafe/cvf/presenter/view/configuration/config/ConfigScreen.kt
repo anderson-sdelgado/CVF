@@ -1,18 +1,24 @@
 package br.com.usinasantafe.cvf.presenter.view.configuration.config
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -24,6 +30,7 @@ import br.com.usinasantafe.cvf.BuildConfig
 import br.com.usinasantafe.cvf.R
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.lib.msg
 import br.com.usinasantafe.cvf.presenter.theme.ButtonMaxWidth
 import br.com.usinasantafe.cvf.presenter.theme.CVFTheme
@@ -57,6 +64,8 @@ fun ConfigScreen(
                 onNumberChanged = viewModel::onNumberChanged,
                 password = uiState.password,
                 onPasswordChanged = viewModel::onPasswordChanged,
+                typeInput = uiState.typeInput,
+                onTypeInputChanged = viewModel::onTypeInputChanged,
                 onSaveAndUpdate = viewModel::onSaveAndUpdate,
                 onCloseDialog = viewModel::onCloseDialog,
                 status = uiState.status,
@@ -75,6 +84,8 @@ fun ConfigContent(
     onNumberChanged: (String) -> Unit,
     password: String,
     onPasswordChanged: (String) -> Unit,
+    typeInput: TypeInput,
+    onTypeInputChanged: (TypeInput) -> Unit,
     onSaveAndUpdate: () -> Unit,
     onCloseDialog: () -> Unit,
     status: UiStatusStateUpdate,
@@ -110,6 +121,11 @@ fun ConfigContent(
             value = password,
             onValueChange = onPasswordChanged,
             tag = TAG_PASSWORD_TEXT_FIELD_CONFIG_SCREEN
+        )
+        Spacer(modifier = Modifier.padding(vertical = 8.dp))
+        TypeInputRadioGroup(
+            selectedTypeInput = typeInput,
+            onTypeInputSelected = onTypeInputChanged
         )
         Spacer(modifier = Modifier.padding(vertical = 8.dp))
         ButtonMaxWidth(id = R.string.text_pattern_update, onClick = onSaveAndUpdate)
@@ -148,6 +164,48 @@ fun ConfigContent(
     }
 }
 
+@Composable
+fun TypeInputRadioGroup(
+    selectedTypeInput: TypeInput,
+    onTypeInputSelected: (TypeInput) -> Unit
+) {
+    Column(
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        TitleDesign(
+            text = stringResource(id = R.string.text_type_input)
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable { onTypeInputSelected(TypeInput.TYPING) }
+            ) {
+                RadioButton(
+                    selected = selectedTypeInput == TypeInput.TYPING,
+                    onClick = { onTypeInputSelected(TypeInput.TYPING) }
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(text = stringResource(id = R.string.text_typing))
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable { onTypeInputSelected(TypeInput.READER) }
+            ) {
+                RadioButton(
+                    selected = selectedTypeInput == TypeInput.READER,
+                    onClick = { onTypeInputSelected(TypeInput.READER) }
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(text = stringResource(id = R.string.text_reader))
+            }
+        }
+    }
+}
+
 @Preview(showBackground = true)
 @Composable
 fun ConfigPagePreview() {
@@ -159,6 +217,8 @@ fun ConfigPagePreview() {
                 onNumberChanged = {},
                 password = "",
                 onPasswordChanged = {},
+                typeInput = TypeInput.TYPING,
+                onTypeInputChanged = {},
                 onSaveAndUpdate = {},
                 onCloseDialog = {},
                 status = UiStatusStateUpdate(),
@@ -181,6 +241,8 @@ fun ConfigPagePreviewWithData() {
                 onNumberChanged = {},
                 password = "12345",
                 onPasswordChanged = {},
+                typeInput = TypeInput.READER,
+                onTypeInputChanged = {},
                 onSaveAndUpdate = {},
                 onCloseDialog = {},
                 status = UiStatusStateUpdate(
@@ -213,6 +275,8 @@ fun ConfigPagePreviewShowProgress() {
                 onNumberChanged = {},
                 password = "12345",
                 onPasswordChanged = {},
+                typeInput = TypeInput.TYPING,
+                onTypeInputChanged = {},
                 onSaveAndUpdate = {},
                 onCloseDialog = {},
                 status = UiStatusStateUpdate(
@@ -244,6 +308,8 @@ fun ConfigPagePreviewShowMsgFieldEmpty() {
                 onNumberChanged = {},
                 password = "",
                 onPasswordChanged = {},
+                typeInput = TypeInput.TYPING,
+                onTypeInputChanged = {},
                 onSaveAndUpdate = {},
                 onCloseDialog = {},
                 status = UiStatusStateUpdate(
@@ -275,6 +341,8 @@ fun ConfigPagePreviewShowMsgSuccess() {
                 onNumberChanged = {},
                 password = "12345",
                 onPasswordChanged = {},
+                typeInput = TypeInput.TYPING,
+                onTypeInputChanged = {},
                 onSaveAndUpdate = {},
                 onCloseDialog = {},
                 status = UiStatusStateUpdate(

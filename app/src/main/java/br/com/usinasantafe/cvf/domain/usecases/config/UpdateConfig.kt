@@ -5,6 +5,7 @@ import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.ManagerRepository
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
 import br.com.usinasantafe.cvf.utils.emitProgress
 import br.com.usinasantafe.cvf.utils.flowCallUpdate
@@ -21,6 +22,7 @@ interface UpdateConfig {
         number: String,
         password: String,
         version: String,
+        typeInput: TypeInput,
         sizeAll: Float = 3f,
         count: Float = 1f
     ): Flow<UiStatusStateUpdate>
@@ -35,6 +37,7 @@ class IUpdateConfig @Inject constructor(
         number: String,
         password: String,
         version: String,
+        typeInput: TypeInput,
         sizeAll: Float,
         count: Float
     ): Flow<UiStatusStateUpdate> = flow {
@@ -46,6 +49,7 @@ class IUpdateConfig @Inject constructor(
             val entity = configRepository.send(Config(numberLong, password, version)).getOrThrow()
 
             emitProgress(count, sizeAll, LevelUpdate.SAVE_TOKEN)
+            entity.typeInput = typeInput
             configRepository.save(entity).getOrThrow()
             managerRepository.clean().getOrThrow()
 

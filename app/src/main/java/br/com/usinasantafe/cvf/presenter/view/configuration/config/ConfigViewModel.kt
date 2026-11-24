@@ -2,6 +2,7 @@ package br.com.usinasantafe.cvf.presenter.view.configuration.config
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.cvf.domain.usecases.config.GetConfig
 import br.com.usinasantafe.cvf.domain.usecases.config.SetFinishUpdateAllTable
 import br.com.usinasantafe.cvf.domain.usecases.config.UpdateConfig
@@ -12,6 +13,7 @@ import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableFront
 import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableRelease
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.utils.UiStateWithStatusUpdate
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
 import br.com.usinasantafe.cvf.utils.collectUpdateStep
@@ -34,6 +36,7 @@ data class ConfigState(
     val number: String = "",
     val password: String = "",
     val version: String = "",
+    val typeInput: TypeInput = TypeInput.TYPING,
     override val status: UiStatusStateUpdate = UiStatusStateUpdate()
 ) : UiStateWithStatusUpdate<ConfigState> {
 
@@ -51,7 +54,7 @@ class ConfigViewModel @Inject constructor(
     private val updateTableEquip: UpdateTableEquip,
     private val updateTableFront: UpdateTableFront,
     private val updateTableRelease: UpdateTableRelease,
-    private val checkStatusManager: CheckStatusManager
+    private val checkStatusManager: CheckStatusManager,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ConfigState())
@@ -71,6 +74,7 @@ class ConfigViewModel @Inject constructor(
     fun onNumberChanged(v: String) = updateState { copy(number = v) }
     fun onPasswordChanged(v: String) = updateState { copy(password = v) }
     fun onVersionChanged(v: String) = updateState { copy(version = v) }
+    fun onTypeInputChanged(v: TypeInput) = updateState { copy(typeInput = v) }
 
     private fun ConfigState.isValid() = number.isNotBlank() && password.isNotBlank()
 
@@ -79,6 +83,7 @@ class ConfigViewModel @Inject constructor(
         data class RecoverConfig(
             val number: String,
             val password: String,
+            val typeInput: TypeInput,
             val flagReturn: Boolean
         )
 
@@ -88,11 +93,12 @@ class ConfigViewModel @Inject constructor(
             RecoverConfig(
                 number = config?.number ?: "",
                 password = config?.password ?: "",
+                typeInput = config?.typeInput ?: TypeInput.TYPING,
                 flagReturn = flagReturn
             )
         }
             .onSuccess {
-                updateState { copy(number = it.number, password = it.password, flagReturn = it.flagReturn) }
+                updateState { copy(number = it.number, password = it.password, typeInput = it.typeInput, flagReturn = it.flagReturn) }
             }
             .onFailureUpdate(::updateState)
     }
@@ -103,7 +109,7 @@ class ConfigViewModel @Inject constructor(
             return@launch
         }
 
-        val ok = updateConfig(state.number, state.password, state.version)
+        val ok = updateConfig(state.number, state.password, state.version, state.typeInput)
             .collectUpdateStep(getClassAndMethod(), state.status, true) { status ->
                 updateState { copyWithStatus(status) }
             }

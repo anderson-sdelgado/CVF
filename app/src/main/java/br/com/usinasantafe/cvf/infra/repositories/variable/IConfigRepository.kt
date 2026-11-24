@@ -10,6 +10,7 @@ import br.com.usinasantafe.cvf.infra.models.retrofit.variable.retrofitModelToEnt
 import br.com.usinasantafe.cvf.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import br.com.usinasantafe.cvf.infra.models.sharedpreferences.sharedPreferencesModelToEntity
 import br.com.usinasantafe.cvf.lib.StatusSend
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.utils.EmptyResult
 import br.com.usinasantafe.cvf.utils.call
 import br.com.usinasantafe.cvf.utils.getClassAndMethod
@@ -40,7 +41,7 @@ class IConfigRepository @Inject constructor(
         call(getClassAndMethod()) {
             entity.tokenFCM = configSharedPreferencesDatasource.getTokenFCM().getOrThrow()
             val model = configRetrofitDatasource.recoverInitial(entity.entityToRetrofitModelInitial()).getOrThrow()
-            model.retrofitModelToEntity(entity::password.required(), entity::version.required(), entity::tokenFCM.required())
+            model.retrofitModelToEntity(entity::password.required(), entity::tokenFCM.required())
         }
 
     override suspend fun save(entity: Config): EmptyResult =

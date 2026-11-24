@@ -118,6 +118,10 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(REVIEW_SCREEN)
     }
 
+    fun navigateToInitial() {
+        navController.navigate(INITIAL_SCREEN)
+    }
+
     //////////////////////////////////////////////////////////////////////
 
 }

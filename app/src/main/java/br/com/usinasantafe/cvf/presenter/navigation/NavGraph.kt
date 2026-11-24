@@ -52,7 +52,7 @@ fun NavigationGraph(
 
         composable(SPLASH_ROUTE) {
             SplashScreen(
-                onNavInitial = navActions::navigateToConfig,
+                onNavInitial = navActions::navigateToInitial,
                 onNavFront = navActions::navigateToFront,
                 onNavRelease = navActions::navigateToRelease,
                 onNavNote = navActions::navigateToDriver
