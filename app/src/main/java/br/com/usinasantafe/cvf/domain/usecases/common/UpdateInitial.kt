@@ -5,6 +5,7 @@ import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.ManagerRepository
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
+import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
 import br.com.usinasantafe.cvf.utils.emitProgress
 import br.com.usinasantafe.cvf.utils.flowCallUpdate
@@ -53,6 +54,8 @@ class IUpdateInitial @Inject constructor(
             emitProgress(count, sizeAll, LevelUpdate.SAVE_TOKEN)
             entityServ.version = version
             configRepository.save(entityServ).getOrThrow()
+            val entityManager = entityServ::manager.required()
+            entityManager.statusSend = StatusSend.SENT
             managerRepository.save(entityServ::manager.required()).getOrThrow()
 
             emitProgress(count, sizeAll, LevelUpdate.FINISH_UPDATE_INITIAL)

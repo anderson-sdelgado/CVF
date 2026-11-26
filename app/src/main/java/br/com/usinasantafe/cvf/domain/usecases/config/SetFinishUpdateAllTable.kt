@@ -8,7 +8,7 @@ import br.com.usinasantafe.cvf.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SetFinishUpdateAllTable {
-    suspend operator fun invoke(): EmptyResult
+    suspend operator fun invoke(flagClean: Boolean = false): EmptyResult
 }
 
 class ISetFinishUpdateAllTable @Inject constructor(
@@ -16,10 +16,10 @@ class ISetFinishUpdateAllTable @Inject constructor(
     private val managerRepository: ManagerRepository
 ): SetFinishUpdateAllTable {
 
-    override suspend fun invoke(): EmptyResult =
+    override suspend fun invoke(flagClean: Boolean): EmptyResult =
         call(getClassAndMethod()) {
             configRepository.setFlagUpdate().getOrThrow()
-            managerRepository.clean().getOrThrow()
+            if(flagClean) managerRepository.clean().getOrThrow()
         }
 
 }

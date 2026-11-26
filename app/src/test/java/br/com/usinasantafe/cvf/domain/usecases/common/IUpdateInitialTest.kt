@@ -21,9 +21,11 @@ class IUpdateInitialTest {
 
     private val configRepository = mock<ConfigRepository>()
     private val managerRepository = mock<ManagerRepository>()
+    private val location = mock<Location>()
     private val usecase = IUpdateInitial(
         configRepository = configRepository,
-        managerRepository = managerRepository
+        managerRepository = managerRepository,
+        location = location
     )
 
     @Test

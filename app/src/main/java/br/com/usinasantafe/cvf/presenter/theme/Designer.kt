@@ -182,10 +182,11 @@ fun AlertDialogSimpleDesign(
 fun TextFieldPasswordDesign(
     value: String,
     onValueChange: (String) -> Unit,
-    tag: String = ""
+    tag: String = "",
+    readOnly: Boolean = true
 ) {
     return OutlinedTextField(
-        readOnly = true,
+        readOnly = readOnly,
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Password
         ),
@@ -241,7 +242,7 @@ fun TextFieldConfigDesign(
             imeAction = ImeAction.Next
         ),
         textStyle = TextStyle(
-            textAlign = TextAlign.Right,
+            textAlign = TextAlign.Center,
             fontSize = 24.sp
         ),
         value = value,

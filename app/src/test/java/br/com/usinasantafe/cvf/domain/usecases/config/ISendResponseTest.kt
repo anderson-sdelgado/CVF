@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import br.com.usinasantafe.cvf.TestApp
 import br.com.usinasantafe.cvf.domain.entities.variable.Config
 import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.cvf.domain.usecases.common.Location
 import br.com.usinasantafe.cvf.domain.usecases.common.Token
 import br.com.usinasantafe.cvf.utils.resultFailure
 import kotlinx.coroutines.test.runTest
@@ -27,14 +28,15 @@ class ISendResponseTest {
     private val token = mock<Token>()
     private lateinit var context: Context
     private lateinit var usecase: ISendResponse
+    private lateinit var location: Location
 
     @Before
     fun setup() {
         context = ApplicationProvider.getApplicationContext()
         usecase = ISendResponse(
-            context = context,
             configRepository = configRepository,
-            token = token
+            token = token,
+            location = location
         )
     }
 

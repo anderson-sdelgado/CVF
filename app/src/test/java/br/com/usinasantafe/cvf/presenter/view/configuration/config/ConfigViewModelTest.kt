@@ -11,6 +11,7 @@ import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableFront
 import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableRelease
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.presenter.model.ConfigScreenModel
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
 import br.com.usinasantafe.cvf.utils.percentage
@@ -86,8 +87,7 @@ class ConfigViewModelTest {
                     "16997417840",
                     "12345",
                     "1.00",
-                    3f,
-                    1f
+                    TypeInput.TYPING,
                 )
             ).thenReturn(
                 flowOf(
@@ -104,7 +104,7 @@ class ConfigViewModelTest {
                     )
                 )
             )
-            val result = updateConfig("16997417840", "12345", "1.00", 3f, 1f).toList()
+            val result = updateConfig("16997417840", "12345", "1.00", TypeInput.TYPING).toList()
             assertEquals(
                 2,
                 result.count()
@@ -159,8 +159,7 @@ class ConfigViewModelTest {
                     "16997417840",
                     "12345",
                     "1.00",
-                    3f,
-                    1f
+                    TypeInput.TYPING
                 )
             ).thenReturn(
                 flowOf(
@@ -253,8 +252,7 @@ class ConfigViewModelTest {
                     "16997417840",
                     "12345",
                     "1.00",
-                    3f,
-                    1f
+                    TypeInput.TYPING
                 )
             ).thenReturn(
                 flowOf(
@@ -349,8 +347,7 @@ class ConfigViewModelTest {
                     "16997417840",
                     "12345",
                     "1.00",
-                    3f,
-                    1f
+                    TypeInput.TYPING
                 )
             ).thenReturn(
                 flowOf(
@@ -445,8 +442,7 @@ class ConfigViewModelTest {
                     "16997417840",
                     "12345",
                     "1.00",
-                    3f,
-                    1f
+                    TypeInput.TYPING
                 )
             ).thenReturn(
                 flowOf(
@@ -541,8 +537,7 @@ class ConfigViewModelTest {
                     "16997417840",
                     "12345",
                     "1.00",
-                    3f,
-                    1f
+                    TypeInput.TYPING
                 )
             ).thenReturn(
                 flowOf(
@@ -601,8 +596,7 @@ class ConfigViewModelTest {
                     "16997417840",
                     "12345",
                     "1.00",
-                    3f,
-                    1f
+                    TypeInput.TYPING
                 )
             ).thenReturn(
                 flowOf(

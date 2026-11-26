@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -76,7 +77,7 @@ fun InitialScreen(
     viewModel: InitialViewModel = hiltViewModel(),
     onNavDriver: () -> Unit = {}
 ) {
-    if (!TestConfig.skipPermissionRequest) RequestLocationPermission()
+    if (!TestConfig.skipPermissionRequest) RequestPermissions(onFetchToken = viewModel::fetchTokenFCM)
     CVFTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -101,30 +102,34 @@ fun InitialScreen(
 }
 
 @Composable
-fun RequestLocationPermission() {
+fun RequestPermissions(onFetchToken: () -> Unit = {}) {
     val context = LocalContext.current
 
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
-    ) { _ ->
+    ) { results ->
+        if (results[Manifest.permission.POST_NOTIFICATIONS] == true || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            onFetchToken()
+        }
     }
 
     LaunchedEffect(Unit) {
-        val fineStatus = ContextCompat.checkSelfPermission(
-            context,
-            Manifest.permission.ACCESS_FINE_LOCATION
-        )
-        val coarseStatus = ContextCompat.checkSelfPermission(
-            context,
+        val permissions = mutableListOf(
+            Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
-        if (fineStatus != PackageManager.PERMISSION_GRANTED || coarseStatus != PackageManager.PERMISSION_GRANTED) {
-            launcher.launch(
-                arrayOf(
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-                )
-            )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissions.add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+
+        val neededPermissions = permissions.filter {
+            ContextCompat.checkSelfPermission(context, it) != PackageManager.PERMISSION_GRANTED
+        }
+
+        if (neededPermissions.isNotEmpty()) {
+            launcher.launch(neededPermissions.toTypedArray())
+        } else {
+            onFetchToken()
         }
     }
 }

@@ -12,7 +12,7 @@ data class ConfigRetrofitModelInitialOutput(
     val version: String,
     val tokenFCM: String,
     val latitude: Double? = null,
-    val longitude: Double? = null
+    val longitude: Double? = null,
 )
 
 data class ConfigRetrofitModelInitialInput(
@@ -48,7 +48,8 @@ data class ConfigRetrofitModelOutput(
     val tokenFCM: String,
     val dateHourPush: String,
     val latitude: Double? = null,
-    val longitude: Double? = null
+    val longitude: Double? = null,
+    val typeInput: Int
 )
 
 data class ConfigRetrofitModelInput(
@@ -64,7 +65,8 @@ fun Config.entityToRetrofitModel(): ConfigRetrofitModelOutput {
         tokenFCM = ::tokenFCM.required(),
         dateHourPush = dateHourPush.dateToString(),
         latitude = latitude,
-        longitude = longitude
+        longitude = longitude,
+        typeInput = if(typeInput == TypeInput.TYPING) 1 else 2
     )
 }
 

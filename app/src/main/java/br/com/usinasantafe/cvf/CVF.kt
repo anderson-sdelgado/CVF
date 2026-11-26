@@ -38,7 +38,6 @@ class CVF: Application(), Configuration.Provider {
 
         Timber.plant(FileLoggingTree(this))
 
-
         val prefsVersion = getSharedPreferences("app_version_prefs", MODE_PRIVATE)
         val lastVersionCode = prefsVersion.getInt("last_version_code", -1)
         val currentVersionCode = BuildConfig.VERSION_CODE
@@ -60,6 +59,7 @@ class CVF: Application(), Configuration.Provider {
                 }
             }
         }
+
     }
 
     override val workManagerConfiguration: Configuration

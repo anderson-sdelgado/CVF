@@ -23,7 +23,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.usinasantafe.cvf.R
 import br.com.usinasantafe.cvf.lib.OptionMenu
-import br.com.usinasantafe.cvf.lib.OptionReturn
 import br.com.usinasantafe.cvf.presenter.theme.CVFTheme
 import br.com.usinasantafe.cvf.presenter.theme.MsgErrors
 import br.com.usinasantafe.cvf.presenter.theme.TextButtonDesign
@@ -89,7 +88,8 @@ fun PasswordContent(
         TextFieldPasswordDesign(
             value = password,
             onValueChange = onPasswordChanged,
-            tag = TAG_PASSWORD_TEXT_FIELD_SCREEN
+            tag = TAG_PASSWORD_TEXT_FIELD_SCREEN,
+            readOnly = false
         )
         Row(
             modifier = Modifier

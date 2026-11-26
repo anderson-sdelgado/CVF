@@ -4,9 +4,8 @@ import br.com.usinasantafe.cvf.domain.entities.variable.Manager
 import br.com.usinasantafe.cvf.domain.repositories.variable.ManagerRepository
 import br.com.usinasantafe.cvf.infra.datasource.retrofit.variable.ManagerRetrofitDatasource
 import br.com.usinasantafe.cvf.infra.datasource.sharedpreferences.ManagerSharedPreferencesDatasource
-import br.com.usinasantafe.cvf.infra.models.retrofit.variable.entityToRetrofitModel
-import br.com.usinasantafe.cvf.infra.models.retrofit.variable.entityToSharedPreferencesModel
 import br.com.usinasantafe.cvf.infra.models.retrofit.variable.sharedPreferencesModelToRetrofitModel
+import br.com.usinasantafe.cvf.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import br.com.usinasantafe.cvf.infra.models.sharedpreferences.sharedPreferencesModelToEntity
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.utils.EmptyResult

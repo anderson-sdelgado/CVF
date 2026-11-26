@@ -4,6 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.cvf.domain.usecases.common.UpdateInitial
 import br.com.usinasantafe.cvf.domain.usecases.config.SetFinishUpdateAllTable
+import br.com.usinasantafe.cvf.domain.usecases.config.SetTokenFCM
+import com.google.android.gms.tasks.Tasks
+import com.google.firebase.messaging.FirebaseMessaging
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableColab
 import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableEquip
 import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableFront
@@ -49,7 +54,18 @@ class InitialViewModel @Inject constructor(
     private val updateTableFront: UpdateTableFront,
     private val updateTableRelease: UpdateTableRelease,
     private val setFinishUpdateAllTable: SetFinishUpdateAllTable,
+    private val setTokenFCM: SetTokenFCM,
 ) : ViewModel() {
+
+    fun fetchTokenFCM() = viewModelScope.launch {
+        runCatching {
+            withContext(Dispatchers.IO) {
+                val token = Tasks.await(FirebaseMessaging.getInstance().getToken())
+                setTokenFCM(token).getOrThrow()
+            }
+        }
+            .onFailureUpdate(::updateState)
+    }
 
     private val _uiState = MutableStateFlow(InitialState())
     val uiState = _uiState.asStateFlow()
@@ -82,7 +98,7 @@ class InitialViewModel @Inject constructor(
         }
 
         val ok = updateInitial(state.token, state.password, state.version)
-            .collectUpdateStep(getClassAndMethod(), state.status, true) { status ->
+            .collectUpdateStep(getClassAndMethod(), state.status) { status ->
                 updateState { copyWithStatus(status) }
             }
 
@@ -103,8 +119,7 @@ class InitialViewModel @Inject constructor(
             getStatus = { it.status },
             copyStateWithStatus = { state, status -> state.copy(status = status) },
             classAndMethod = getClassAndMethod(),
-            flagUpdateFinish = false,
-            flagProgressOnFailure = true
+            flagUpdateFinish = false
         )
     }
 

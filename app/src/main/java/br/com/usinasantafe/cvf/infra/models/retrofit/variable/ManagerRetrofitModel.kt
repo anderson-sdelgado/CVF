@@ -23,13 +23,6 @@ data class ManagerRetrofitModel(
     val qtdLimitCart: Int
 )
 
-fun Manager.entityToSharedPreferencesModel(): ManagerSharedPreferencesModel {
-    return ManagerSharedPreferencesModel(
-        idRelease = ::idRelease.required(),
-        idFront = ::idFront.required(),
-        qtdLimitCart = ::qtdLimitCart.required(),
-    )
-}
 
 fun ManagerRetrofitModel.retrofitModelToEntity(): Manager {
     return Manager(

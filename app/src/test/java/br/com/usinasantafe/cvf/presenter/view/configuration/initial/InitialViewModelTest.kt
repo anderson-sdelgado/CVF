@@ -3,6 +3,7 @@ package br.com.usinasantafe.cvf.presenter.view.configuration.initial
 import br.com.usinasantafe.cvf.MainDispatcherRule
 import br.com.usinasantafe.cvf.domain.usecases.common.UpdateInitial
 import br.com.usinasantafe.cvf.domain.usecases.config.SetFinishUpdateAllTable
+import br.com.usinasantafe.cvf.domain.usecases.config.SetTokenFCM
 import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableColab
 import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableEquip
 import br.com.usinasantafe.cvf.domain.usecases.update.UpdateTableFront
@@ -39,6 +40,7 @@ class InitialViewModelTest {
     private val updateTableEquip = mock<UpdateTableEquip>()
     private val updateTableFront = mock<UpdateTableFront>()
     private val updateTableRelease = mock<UpdateTableRelease>()
+    private val setTokenFCM = mock<SetTokenFCM>()
     private var tableList = mutableListOf<String>()
 
     private val viewModel = InitialViewModel(
@@ -47,7 +49,8 @@ class InitialViewModelTest {
         updateTableEquip = updateTableEquip,
         updateTableFront = updateTableFront,
         updateTableRelease = updateTableRelease,
-        setFinishUpdateAllTable = setFinishUpdateAllTable
+        setFinishUpdateAllTable = setFinishUpdateAllTable,
+        setTokenFCM = setTokenFCM
     )
 
     private val qtdTable = 4f

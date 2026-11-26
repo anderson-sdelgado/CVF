@@ -21,11 +21,11 @@ class ISendResponse @Inject constructor(
     private val token: Token,
     private val location: Location
 ): SendResponse {
-
     override suspend fun invoke(): EmptyResult =
         call(getClassAndMethod()) {
-            val token = token().getOrThrow()
             val entity = configRepository.get().getOrThrow()
+            if (entity.idServ == null) return@call
+            val token = token().getOrThrow()
             val location = location().getOrThrow()
             entity.latitude = location?.latitude
             entity.longitude = location?.longitude

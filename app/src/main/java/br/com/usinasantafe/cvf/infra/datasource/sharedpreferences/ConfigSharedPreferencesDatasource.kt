@@ -18,4 +18,5 @@ interface ConfigSharedPreferencesDatasource {
     suspend fun getTokenFCM(): Result<String>
     fun observe(): Flow<ConfigSharedPreferencesModel>
     suspend fun setDateHourPush(): EmptyResult
+    suspend fun setTypeInput(typeInput: TypeInput): EmptyResult
 }

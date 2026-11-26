@@ -92,4 +92,9 @@ class IConfigRepository @Inject constructor(
             configSharedPreferencesDatasource.setDateHourPush().getOrThrow()
         }
 
+    override suspend fun setTypeInput(typeInput: TypeInput): EmptyResult =
+        call(getClassAndMethod()) {
+            configSharedPreferencesDatasource.setTypeInput(typeInput).getOrThrow()
+        }
+
 }

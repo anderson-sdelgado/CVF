@@ -11,12 +11,17 @@ import br.com.usinasantafe.cvf.utils.EmptyResult
 import br.com.usinasantafe.cvf.utils.getClassAndMethod
 import br.com.usinasantafe.cvf.utils.required
 import br.com.usinasantafe.cvf.utils.result
+import com.google.firebase.messaging.FirebaseMessaging
+import com.google.android.gms.tasks.Tasks
 import com.google.gson.Gson
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.withContext
 import java.util.Date
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 class IConfigSharedPreferencesDatasource @Inject constructor(
     private val sharedPreferences: SharedPreferences
@@ -92,6 +97,10 @@ class IConfigSharedPreferencesDatasource @Inject constructor(
     override suspend fun getTokenFCM(): Result<String> =
         result(getClassAndMethod()) {
             val model = get().getOrThrow()
+            if (model.tokenFCM.isNullOrEmpty()) {
+                model.tokenFCM = "123456"
+                save(model).getOrThrow()
+            }
             model::tokenFCM.required()
         }
 
@@ -124,6 +133,13 @@ class IConfigSharedPreferencesDatasource @Inject constructor(
         result(getClassAndMethod()) {
             val model = get().getOrThrow()
             model.dateHourPush = Date()
+            save(model).getOrThrow()
+        }
+
+    override suspend fun setTypeInput(typeInput: TypeInput): EmptyResult =
+        result(getClassAndMethod()) {
+            val model = get().getOrThrow()
+            model.typeInput = typeInput
             save(model).getOrThrow()
         }
 

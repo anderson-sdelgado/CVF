@@ -23,3 +23,12 @@ fun ManagerSharedPreferencesModel.sharedPreferencesModelToEntity(): Manager {
         )
     }
 }
+
+fun Manager.entityToSharedPreferencesModel(): ManagerSharedPreferencesModel {
+    return ManagerSharedPreferencesModel(
+        idRelease = ::idRelease.required(),
+        idFront = ::idFront.required(),
+        qtdLimitCart = ::qtdLimitCart.required(),
+        statusSend = statusSend
+    )
+}

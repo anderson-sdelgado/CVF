@@ -5,6 +5,7 @@ import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.ManagerRepository
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.LevelUpdate
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
 import br.com.usinasantafe.cvf.utils.resultFailure
 import br.com.usinasantafe.cvf.utils.updatePercentage
@@ -30,7 +31,7 @@ class IUpdateConfigTest {
     @Test
     fun `Check return failure if value number is incorrect`() =
         runTest {
-            val result = usecase("dfjslçahf", "123456", "1.00", 3f)
+            val result = usecase("dfjslçahf", "123456", "1.00", TypeInput.TYPING)
             val list = result.toList()
             assertEquals(
                 2,
@@ -78,7 +79,7 @@ class IUpdateConfigTest {
                 "16997417840",
                 "123456",
                 "1.00",
-                3f
+                TypeInput.TYPING
             )
             val list = result.toList()
             assertEquals(
@@ -146,7 +147,7 @@ class IUpdateConfigTest {
                 "16997417840",
                 "123456",
                 "1.00",
-                3f
+                TypeInput.TYPING
             )
             val list = result.toList()
             assertEquals(
@@ -214,7 +215,7 @@ class IUpdateConfigTest {
                 "16997417840",
                 "123456",
                 "1.00",
-                3f
+                TypeInput.TYPING
             )
             val list = result.toList()
             assertEquals(
@@ -273,7 +274,7 @@ class IUpdateConfigTest {
                 "16997417840",
                 "123456",
                 "1.00",
-                3f
+                TypeInput.TYPING
             )
             val list = result.toList()
             assertEquals(

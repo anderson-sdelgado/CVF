@@ -62,8 +62,6 @@ fun ConfigScreen(
                 flagReturn = uiState.flagReturn,
                 number = uiState.number,
                 onNumberChanged = viewModel::onNumberChanged,
-                password = uiState.password,
-                onPasswordChanged = viewModel::onPasswordChanged,
                 typeInput = uiState.typeInput,
                 onTypeInputChanged = viewModel::onTypeInputChanged,
                 onSaveAndUpdate = viewModel::onSaveAndUpdate,
@@ -82,8 +80,6 @@ fun ConfigContent(
     flagReturn: Boolean,
     number: String,
     onNumberChanged: (String) -> Unit,
-    password: String,
-    onPasswordChanged: (String) -> Unit,
     typeInput: TypeInput,
     onTypeInputChanged: (TypeInput) -> Unit,
     onSaveAndUpdate: () -> Unit,
@@ -112,15 +108,6 @@ fun ConfigContent(
             value = number,
             onValueChange = onNumberChanged,
             tag = TAG_NUMBER_TEXT_FIELD_CONFIG_SCREEN
-        )
-        Spacer(modifier = Modifier.padding(vertical = 8.dp))
-        TitleDesign(
-            text = stringResource(id = R.string.text_password)
-        )
-        TextFieldPasswordDesign(
-            value = password,
-            onValueChange = onPasswordChanged,
-            tag = TAG_PASSWORD_TEXT_FIELD_CONFIG_SCREEN
         )
         Spacer(modifier = Modifier.padding(vertical = 8.dp))
         TypeInputRadioGroup(
@@ -215,8 +202,6 @@ fun ConfigPagePreview() {
                 flagReturn = false,
                 number = "",
                 onNumberChanged = {},
-                password = "",
-                onPasswordChanged = {},
                 typeInput = TypeInput.TYPING,
                 onTypeInputChanged = {},
                 onSaveAndUpdate = {},
@@ -239,8 +224,6 @@ fun ConfigPagePreviewWithData() {
                 flagReturn = true,
                 number = "16997417840",
                 onNumberChanged = {},
-                password = "12345",
-                onPasswordChanged = {},
                 typeInput = TypeInput.READER,
                 onTypeInputChanged = {},
                 onSaveAndUpdate = {},
@@ -273,8 +256,6 @@ fun ConfigPagePreviewShowProgress() {
                 flagReturn = true,
                 number = "16997417840",
                 onNumberChanged = {},
-                password = "12345",
-                onPasswordChanged = {},
                 typeInput = TypeInput.TYPING,
                 onTypeInputChanged = {},
                 onSaveAndUpdate = {},
@@ -306,8 +287,6 @@ fun ConfigPagePreviewShowMsgFieldEmpty() {
                 flagReturn = false,
                 number = "",
                 onNumberChanged = {},
-                password = "",
-                onPasswordChanged = {},
                 typeInput = TypeInput.TYPING,
                 onTypeInputChanged = {},
                 onSaveAndUpdate = {},
@@ -339,8 +318,6 @@ fun ConfigPagePreviewShowMsgSuccess() {
                 flagReturn = false,
                 number = "16997417840",
                 onNumberChanged = {},
-                password = "12345",
-                onPasswordChanged = {},
                 typeInput = TypeInput.TYPING,
                 onTypeInputChanged = {},
                 onSaveAndUpdate = {},

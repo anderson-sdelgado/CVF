@@ -117,7 +117,7 @@ class ConfigViewModel @Inject constructor(
         if (ok) {
             updateAllDatabase().collect { _uiState.value = it }
             if (!state.status.flagFailure) {
-                setFinishUpdateAllTable()
+                setFinishUpdateAllTable(true)
                     .onSuccessUpdateFinish(::updateState)
                     .onFailureUpdate(::updateState, Errors.UPDATE, true)
             }

@@ -8,6 +8,8 @@ import br.com.usinasantafe.cvf.domain.repositories.stable.ReleaseRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.cvf.domain.repositories.variable.ManagerRepository
 import br.com.usinasantafe.cvf.domain.usecases.background.StartWorkManager
+import br.com.usinasantafe.cvf.lib.StatusSend
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.utils.call
 import br.com.usinasantafe.cvf.utils.getClassAndMethod
 import com.google.gson.Gson
@@ -40,9 +42,12 @@ class IUpdateManager @Inject constructor(
             val idFront = managerMap["idFront"]?.toString()?.toDoubleOrNull()?.toInt() ?: 0
             val idRelease = managerMap["idRelease"]?.toString()?.toDoubleOrNull()?.toInt() ?: 0
             val qtdLimitCart = managerMap["qtdLimitCart"]?.toString()?.toDoubleOrNull()?.toInt() ?: 0
-            val entity = Manager(idRelease, idFront, qtdLimitCart)
+            val typeInputInt = managerMap["typeInput"]?.toString()?.toDoubleOrNull()?.toInt() ?: 0
+            val entity = Manager(idRelease, idFront, qtdLimitCart, StatusSend.SENT)
             managerRepository.save(entity).getOrThrow()
 
+            val typeInput = if(typeInputInt == 1) TypeInput.TYPING else TypeInput.READER
+            configRepository.setTypeInput(typeInput).getOrThrow()
             configRepository.setDateHourPush().getOrThrow()
 
             startWorkManager()

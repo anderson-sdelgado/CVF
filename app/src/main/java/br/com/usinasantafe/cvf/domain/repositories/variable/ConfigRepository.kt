@@ -2,6 +2,7 @@ package br.com.usinasantafe.cvf.domain.repositories.variable
 
 import br.com.usinasantafe.cvf.domain.entities.variable.Config
 import br.com.usinasantafe.cvf.lib.StatusSend
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.utils.EmptyResult
 import kotlinx.coroutines.flow.Flow
 
@@ -19,4 +20,5 @@ interface ConfigRepository {
     fun observe(): Flow<Config>
     suspend fun sendResponse(token: String, entity: Config): EmptyResult
     suspend fun setDateHourPush(): EmptyResult
+    suspend fun setTypeInput(typeInput: TypeInput): EmptyResult
 }
