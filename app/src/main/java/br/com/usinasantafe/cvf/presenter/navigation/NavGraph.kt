@@ -25,6 +25,7 @@ import br.com.usinasantafe.cvf.presenter.navigation.Routes.RELEASE_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.REVIEW_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.SPLASH_ROUTE
 import br.com.usinasantafe.cvf.presenter.navigation.Routes.TRUCK_ROUTE
+import br.com.usinasantafe.cvf.presenter.view.UhfScreen
 import br.com.usinasantafe.cvf.presenter.view.configuration.config.ConfigScreen
 import br.com.usinasantafe.cvf.presenter.view.configuration.initial.InitialScreen
 import br.com.usinasantafe.cvf.presenter.view.configuration.password.PasswordScreen
@@ -34,12 +35,16 @@ import br.com.usinasantafe.cvf.presenter.view.note.cart.CartScreen
 import br.com.usinasantafe.cvf.presenter.view.note.driver.DriverScreen
 import br.com.usinasantafe.cvf.presenter.view.note.review.ReviewScreen
 import br.com.usinasantafe.cvf.presenter.view.note.truck.TruckScreen
-import br.com.usinasantafe.cvf.presenter.view.splash.SplashScreen
+
+import br.com.usinasantafe.cvf.lib.read.UhfManager
+import kotlinx.coroutines.flow.StateFlow
 
 @Composable
 fun NavigationGraph(
     navHostController: NavHostController = rememberNavController(),
     startDestination: String = SPLASH_ROUTE,
+    uhfManager: UhfManager? = null,
+    triggerEvent: StateFlow<Long>? = null,
     navActions: NavigationActions = remember(navHostController) {
         NavigationActions(navHostController)
     }
@@ -50,12 +55,20 @@ fun NavigationGraph(
         startDestination = startDestination
     ) {
 
+
+
         composable(SPLASH_ROUTE) {
-            SplashScreen(
-                onNavInitial = navActions::navigateToInitial,
-                onNavFront = navActions::navigateToFront,
-                onNavRelease = navActions::navigateToRelease,
-                onNavNote = navActions::navigateToDriver
+//            SplashScreen(
+//                onNavInitial = navActions::navigateToInitial,
+//                onNavFront = navActions::navigateToFront,
+//                onNavRelease = navActions::navigateToRelease,
+//                onNavNote = navActions::navigateToDriver
+//            )
+            val manager = uhfManager ?: remember { UhfManager() }
+            val trigger = triggerEvent ?: remember { kotlinx.coroutines.flow.MutableStateFlow(0L) }
+            UhfScreen(
+                uhfManager = manager,
+                triggerEvent = trigger
             )
         }
 
