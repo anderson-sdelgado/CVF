@@ -13,6 +13,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 
+import br.com.usinasantafe.cvf.utils.getClassAndMethod
+import br.com.usinasantafe.cvf.utils.handleFailure
+
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
@@ -77,7 +80,8 @@ class MainActivity : ComponentActivity() {
                 try {
                     uhfManager.stopInventory()
                     uhfManager.close()
-                } catch (_: Exception) {
+                } catch (e: Exception) {
+                    handleFailure(e, getClassAndMethod())
                 }
             }
         }
