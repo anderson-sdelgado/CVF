@@ -1,5 +1,6 @@
 package br.com.usinasantafe.cvf.lib.read
 
+import android.annotation.SuppressLint
 import android.os.IBinder
 import android.os.Parcel
 import br.com.usinasantafe.cvf.utils.getClassAndMethod
@@ -9,6 +10,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.milliseconds
 
 class UhfManager {
 
@@ -49,6 +51,7 @@ class UhfManager {
     /**
      * Obtém o Binder do serviço UHF do AUTOID9U.
      */
+    @SuppressLint("PrivateApi")
     private fun getService(): IBinder? {
 
         return try {
@@ -239,7 +242,7 @@ class UhfManager {
             }
 
             stopInventory()
-            delay(50)
+            delay(50.milliseconds)
 
             if (!startInventory()) {
                 return@withContext null
@@ -249,14 +252,14 @@ class UhfManager {
 
             try {
                 // O withTimeoutOrNull retornará a tag se encontrar, ou null se expirar
-                foundTag = withTimeoutOrNull(timeoutMillis) {
+                foundTag = withTimeoutOrNull(timeoutMillis.milliseconds) {
                     var tag: AidlEPC? = null
                     while (tag == null) {
                         val tags = getTags()
                         tag = tags.firstOrNull { it.getEpc().isNotEmpty() }
 
                         if (tag == null) {
-                            delay(POLL_DELAY)
+                            delay(POLL_DELAY.milliseconds)
                         }
                     }
                     tag // Retorna a tag encontrada para o withTimeoutOrNull
@@ -293,201 +296,26 @@ class UhfManager {
             Parcel.obtain()
 
         return try {
-
             data.writeInterfaceToken(
                 DESCRIPTOR
             )
-
             binder.transact(
                 command,
                 data,
                 reply,
                 0
             )
-
             reply.readException()
-
             val result =
                 reply.readInt() == 1
-
             result
-
         } catch (e: Exception) {
             handleFailure(e, getClassAndMethod())
             false
-
         } finally {
-
             data.recycle()
             reply.recycle()
         }
     }
 
-    fun getPower(): Int? {
-
-        val binder =
-            getService()
-                ?: return null
-
-        val data =
-            Parcel.obtain()
-
-        val reply =
-            Parcel.obtain()
-
-        return try {
-
-            data.writeInterfaceToken(
-                DESCRIPTOR
-            )
-
-            binder.transact(
-                GET_POWER,
-                data,
-                reply,
-                0
-            )
-
-            reply.readException()
-
-            reply.readInt()
-
-        } catch (e: Exception) {
-            handleFailure(e, getClassAndMethod())
-            null
-
-        } finally {
-
-            data.recycle()
-            reply.recycle()
-        }
-    }
-
-    fun setPower(
-        power: Int
-    ): Boolean {
-
-        val binder =
-            getService()
-                ?: return false
-
-        val data =
-            Parcel.obtain()
-
-        val reply =
-            Parcel.obtain()
-
-        return try {
-
-            data.writeInterfaceToken(
-                DESCRIPTOR
-            )
-
-            data.writeInt(power)
-
-            binder.transact(
-                SET_POWER,
-                data,
-                reply,
-                0
-            )
-
-            reply.readException()
-
-            reply.readInt() == 1
-
-        } catch (e: Exception) {
-            handleFailure(e, getClassAndMethod())
-            false
-
-        } finally {
-
-            data.recycle()
-            reply.recycle()
-        }
-    }
-
-    fun getRegion(): String? {
-
-        val binder =
-            getService()
-                ?: return null
-
-        val data =
-            Parcel.obtain()
-
-        val reply =
-            Parcel.obtain()
-
-        return try {
-
-            data.writeInterfaceToken(
-                DESCRIPTOR
-            )
-
-            binder.transact(
-                GET_REGION,
-                data,
-                reply,
-                0
-            )
-
-            reply.readException()
-
-            reply.readString()
-
-        } catch (e: Exception) {
-            handleFailure(e, getClassAndMethod())
-            null
-
-        } finally {
-
-            data.recycle()
-            reply.recycle()
-        }
-    }
-
-    fun setRegion(
-        region: String
-    ): Boolean {
-
-        val binder =
-            getService()
-                ?: return false
-
-        val data =
-            Parcel.obtain()
-
-        val reply =
-            Parcel.obtain()
-
-        return try {
-
-            data.writeInterfaceToken(
-                DESCRIPTOR
-            )
-
-            data.writeString(region)
-
-            binder.transact(
-                SET_REGION,
-                data,
-                reply,
-                0
-            )
-
-            reply.readException()
-
-            reply.readInt() == 1
-
-        } catch (e: Exception) {
-            handleFailure(e, getClassAndMethod())
-            false
-
-        } finally {
-
-            data.recycle()
-            reply.recycle()
-        }
-    }
 }

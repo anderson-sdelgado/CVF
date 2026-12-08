@@ -49,7 +49,7 @@ data class ConfigRetrofitModelOutput(
     val dateHourPush: String,
     val latitude: Double? = null,
     val longitude: Double? = null,
-    val typeInput: Int
+    val typeInput: Int = 1
 )
 
 data class ConfigRetrofitModelInput(

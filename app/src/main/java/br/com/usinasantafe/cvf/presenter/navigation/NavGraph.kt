@@ -37,6 +37,7 @@ import br.com.usinasantafe.cvf.presenter.view.note.review.ReviewScreen
 import br.com.usinasantafe.cvf.presenter.view.note.truck.TruckScreen
 
 import br.com.usinasantafe.cvf.lib.read.UhfManager
+import br.com.usinasantafe.cvf.presenter.view.splash.SplashScreen
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
@@ -58,18 +59,18 @@ fun NavigationGraph(
 
 
         composable(SPLASH_ROUTE) {
-//            SplashScreen(
-//                onNavInitial = navActions::navigateToInitial,
-//                onNavFront = navActions::navigateToFront,
-//                onNavRelease = navActions::navigateToRelease,
-//                onNavNote = navActions::navigateToDriver
-//            )
-            val manager = uhfManager ?: remember { UhfManager() }
-            val trigger = triggerEvent ?: remember { kotlinx.coroutines.flow.MutableStateFlow(0L) }
-            UhfScreen(
-                uhfManager = manager,
-                triggerEvent = trigger
+            SplashScreen(
+                onNavInitial = navActions::navigateToInitial,
+                onNavFront = navActions::navigateToFront,
+                onNavRelease = navActions::navigateToRelease,
+                onNavNote = navActions::navigateToDriver
             )
+//            val manager = uhfManager ?: remember { UhfManager() }
+//            val trigger = triggerEvent ?: remember { kotlinx.coroutines.flow.MutableStateFlow(0L) }
+//            UhfScreen(
+//                uhfManager = manager,
+//                triggerEvent = trigger
+//            )
         }
 
         composable(INITIAL_ROUTE) {

@@ -40,6 +40,7 @@ fun ButtonsGenericNumeric(
         typeButton: TypeButton,
     ) -> Unit,
     flagReturn: Boolean = true,
+    enabled: Boolean = true,
 ) {
     val number1 = stringResource(R.string.text_number_1)
     val number2 = stringResource(R.string.text_number_2)
@@ -73,7 +74,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number1, TypeButton.NUMERIC)
                 },
-                tag = number1
+                tag = number1,
+                enabled = enabled
             )
 
             NumericButton(
@@ -81,7 +83,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number2, TypeButton.NUMERIC)
                 },
-                tag = number2
+                tag = number2,
+                enabled = enabled
             )
 
             NumericButton(
@@ -89,7 +92,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number3, TypeButton.NUMERIC)
                 },
-                tag = number3
+                tag = number3,
+                enabled = enabled
             )
         }
 
@@ -103,7 +107,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number4, TypeButton.NUMERIC)
                 },
-                tag = number4
+                tag = number4,
+                enabled = enabled
             )
 
             NumericButton(
@@ -111,7 +116,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number5, TypeButton.NUMERIC)
                 },
-                tag = number5
+                tag = number5,
+                enabled = enabled
             )
 
             NumericButton(
@@ -119,7 +125,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number6, TypeButton.NUMERIC)
                 },
-                tag = number6
+                tag = number6,
+                enabled = enabled
             )
         }
 
@@ -133,7 +140,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number7, TypeButton.NUMERIC)
                 },
-                tag = number7
+                tag = number7,
+                enabled = enabled
             )
 
             NumericButton(
@@ -141,7 +149,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number8, TypeButton.NUMERIC)
                 },
-                tag = number8
+                tag = number8,
+                enabled = enabled
             )
 
             NumericButton(
@@ -149,7 +158,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number9, TypeButton.NUMERIC)
                 },
-                tag = number9
+                tag = number9,
+                enabled = enabled
             )
         }
 
@@ -173,6 +183,7 @@ fun ButtonsGenericNumeric(
                 },
                 modifier = Modifier.weight(1f),
                 tag = "CLEAN",
+                enabled = enabled,
                 containerColor = MaterialTheme.colorScheme.errorContainer,
                 contentColor = MaterialTheme.colorScheme.onErrorContainer
             )
@@ -182,7 +193,8 @@ fun ButtonsGenericNumeric(
                 onClick = {
                     onTextField(number0, TypeButton.NUMERIC)
                 },
-                tag = number0
+                tag = number0,
+                enabled = enabled
             )
         }
 
@@ -208,6 +220,7 @@ fun ButtonsGenericNumeric(
                     },
                     modifier = Modifier.weight(1f),
                     tag = "CANCEL",
+                    enabled = enabled,
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                 )
@@ -227,6 +240,7 @@ fun ButtonsGenericNumeric(
                 },
                 modifier = Modifier.weight(1f),
                 tag = "OK",
+                enabled = enabled,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             )
@@ -251,7 +265,8 @@ private fun ColumnScope.NumericRow(
 private fun RowScope.NumericButton(
     text: String,
     onClick: () -> Unit,
-    tag: String
+    tag: String,
+    enabled: Boolean = true
 ) {
     ButtonNumericDesign(
         text = {
@@ -261,6 +276,7 @@ private fun RowScope.NumericButton(
         },
         setActionButton = onClick,
         modifier = Modifier.weight(1f),
-        tag = tag
+        tag = tag,
+        enabled = enabled
     )
 }

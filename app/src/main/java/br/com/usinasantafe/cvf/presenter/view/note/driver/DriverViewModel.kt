@@ -3,6 +3,7 @@ package br.com.usinasantafe.cvf.presenter.view.note.driver
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.cvf.domain.usecases.config.GetStatusSend
+import br.com.usinasantafe.cvf.domain.usecases.config.GetTypeInput
 import br.com.usinasantafe.cvf.domain.usecases.manager.GetTitleMenu
 import br.com.usinasantafe.cvf.domain.usecases.note.HasRegColab
 import br.com.usinasantafe.cvf.domain.usecases.note.DeleteNote
@@ -12,6 +13,7 @@ import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.OptionMenu
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.lib.TypeButton
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.presenter.theme.addTextField
 import br.com.usinasantafe.cvf.presenter.theme.clearTextField
 import br.com.usinasantafe.cvf.utils.UiStateWithStatusUpdate
@@ -34,6 +36,7 @@ data class DriverState(
     val optionMenu: OptionMenu = OptionMenu.DELETE,
     val descRelease: String = "",
     val text: String = "",
+    val typeInput: TypeInput = TypeInput.TYPING,
     override val status: UiStatusStateUpdate = UiStatusStateUpdate()
 ) : UiStateWithStatusUpdate<DriverState> {
 
@@ -49,7 +52,8 @@ class DriverViewModel @Inject constructor(
     private val getRegDriver: GetRegDriver,
     private val deleteNote: DeleteNote,
     private val hasRegColab: HasRegColab,
-    private val setRegDriver: SetRegDriver
+    private val setRegDriver: SetRegDriver,
+    private val getTypeInput: GetTypeInput
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DriverState())
@@ -67,6 +71,8 @@ class DriverViewModel @Inject constructor(
 
     init {
         observeTitle()
+        observeStatusSend()
+        observeTypeInput()
     }
 
     private fun observeTitle() {
@@ -79,6 +85,9 @@ class DriverViewModel @Inject constructor(
                     updateState { copy(descRelease = it) }
                 }
         }
+    }
+
+    private fun observeStatusSend() {
         viewModelScope.launch {
             getStatusSend()
                 .catch {
@@ -88,6 +97,23 @@ class DriverViewModel @Inject constructor(
                     updateState { copy(statusSend = it) }
                 }
         }
+    }
+
+    private fun observeTypeInput() {
+        viewModelScope.launch {
+            getTypeInput()
+                .catch {
+                    updateState { withFailure(Errors.EXCEPTION) }
+                }
+                .collect {
+                    updateState { copy(typeInput = it) }
+                }
+        }
+    }
+
+    fun onBarCodeScanned(barcode: String) {
+        updateState { copy(text = barcode) }
+        set()
     }
 
     fun recover() = viewModelScope.launch {

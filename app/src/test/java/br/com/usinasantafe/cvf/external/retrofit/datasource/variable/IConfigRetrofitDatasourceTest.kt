@@ -4,6 +4,7 @@ import android.content.Context
 import br.com.usinasantafe.cvf.di.external.ApiModuleTest.provideRetrofitTest
 import br.com.usinasantafe.cvf.external.retrofit.api.variable.ConfigApi
 import br.com.usinasantafe.cvf.infra.models.retrofit.variable.ConfigRetrofitModelOutput
+import br.com.usinasantafe.cvf.lib.TypeInput
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -24,7 +25,8 @@ class IConfigRetrofitDatasourceTest {
                 number = 16997417840,
                 version = "1.00",
                 tokenFCM = "token",
-                dateHourPush = "01/01/2023 00:00:00"
+                dateHourPush = "01/01/2023 00:00:00",
+                typeInput = 1
             )
             val server = MockWebServer()
             server.start()
@@ -55,7 +57,8 @@ class IConfigRetrofitDatasourceTest {
                 number = 16997417840,
                 version = "1.00",
                 tokenFCM = "token",
-                dateHourPush = "01/01/2023 00:00:00"
+                dateHourPush = "01/01/2023 00:00:00",
+                typeInput = 1
             )
             val server = MockWebServer()
             server.start()
@@ -87,7 +90,8 @@ class IConfigRetrofitDatasourceTest {
                 number = 16997417840,
                 version = "1.00",
                 tokenFCM = "token",
-                dateHourPush = "01/01/2023 00:00:00"
+                dateHourPush = "01/01/2023 00:00:00",
+                typeInput = 1
             )
             val server = MockWebServer()
             server.start()
@@ -118,7 +122,8 @@ class IConfigRetrofitDatasourceTest {
                 number = 16997417840,
                 version = "1.00",
                 tokenFCM = "token",
-                dateHourPush = "01/01/2023 00:00:00"
+                dateHourPush = "01/01/2023 00:00:00",
+                typeInput = 1
             )
             val server = MockWebServer()
             server.start()

@@ -2,6 +2,7 @@ package br.com.usinasantafe.cvf.presenter.view.note.driver
 
 import br.com.usinasantafe.cvf.MainDispatcherRule
 import br.com.usinasantafe.cvf.domain.usecases.config.GetStatusSend
+import br.com.usinasantafe.cvf.domain.usecases.config.GetTypeInput
 import br.com.usinasantafe.cvf.domain.usecases.manager.GetTitleMenu
 import br.com.usinasantafe.cvf.domain.usecases.note.DeleteNote
 import br.com.usinasantafe.cvf.domain.usecases.note.GetRegDriver
@@ -11,6 +12,7 @@ import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.OptionMenu
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.lib.TypeButton
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.utils.resultFailure
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flow
@@ -36,6 +38,7 @@ class DriverViewModelTest {
     private val hasRegColab = mock<HasRegColab>()
     private val setRegDriver = mock<SetRegDriver>()
     private val getStatusSend = mock<GetStatusSend>()
+    private val getTypeInput = mock<GetTypeInput>()
 
     private fun createdViewModel(): DriverViewModel {
         whenever(
@@ -48,13 +51,19 @@ class DriverViewModelTest {
         ).thenReturn(
             flowOf(StatusSend.SEND)
         )
+        whenever(
+            getTypeInput()
+        ).thenReturn(
+            flowOf(TypeInput.TYPING)
+        )
         return DriverViewModel(
             getTitleMenu = getTitleMenu,
             getRegDriver = getRegDriver,
             deleteNote = deleteNote,
             hasRegColab = hasRegColab,
             setRegDriver = setRegDriver,
-            getStatusSend = getStatusSend
+            getStatusSend = getStatusSend,
+            getTypeInput = getTypeInput
         )
     }
 
@@ -77,7 +86,7 @@ class DriverViewModelTest {
                 viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                "DriverViewModel.recoverData -> DriverViewModel.updateState -> GetRegDriver -> java.lang.Exception",
+                "DriverViewModel.recover -> DriverViewModel.updateState -> GetRegDriver -> java.lang.Exception",
                 viewModel.uiState.value.status.failure
             )
             assertEquals(
@@ -103,13 +112,19 @@ class DriverViewModelTest {
             ).thenReturn(
                 flowOf(StatusSend.SEND)
             )
+            whenever(
+                getTypeInput()
+            ).thenReturn(
+                flowOf(TypeInput.TYPING)
+            )
             val viewModel = DriverViewModel(
                 getTitleMenu = getTitleMenu,
                 getRegDriver = getRegDriver,
                 deleteNote = deleteNote,
                 hasRegColab = hasRegColab,
                 setRegDriver = setRegDriver,
-                getStatusSend = getStatusSend
+                getStatusSend = getStatusSend,
+                getTypeInput = getTypeInput
             )
             assertEquals(
                 true,
@@ -148,7 +163,7 @@ class DriverViewModelTest {
                 viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                "DriverViewModel.recoverData -> DriverViewModel.updateState -> GetRegDriver -> java.lang.Exception",
+                "DriverViewModel.recover -> DriverViewModel.updateState -> GetRegDriver -> java.lang.Exception",
                 viewModel.uiState.value.status.failure
             )
             assertEquals(
@@ -489,6 +504,27 @@ class DriverViewModelTest {
             assertEquals(
                 false,
                 viewModel.uiState.value.status.flagProgress
+            )
+        }
+
+    @Test
+    fun `onBarCodeScanned - Check set and validation from barcode scanner`() =
+        runTest {
+            whenever(
+                hasRegColab("19759")
+            ).thenReturn(
+                Result.success(true)
+            )
+            val viewModel = createdViewModel()
+            viewModel.onBarCodeScanned("19759")
+            assertEquals(
+                "19759",
+                viewModel.uiState.value.text
+            )
+            verify(setRegDriver, atLeastOnce()).invoke("19759")
+            assertEquals(
+                true,
+                viewModel.uiState.value.status.flagAccess
             )
         }
 

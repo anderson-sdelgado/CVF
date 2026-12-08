@@ -1,16 +1,10 @@
 package br.com.usinasantafe.cvf.presenter.view.note.driver
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,6 +31,12 @@ import br.com.usinasantafe.cvf.presenter.theme.TitleDesign
 import br.com.usinasantafe.cvf.presenter.theme.topBar
 import br.com.usinasantafe.cvf.presenter.theme.ButtonsGenericNumeric
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
+import br.com.usinasantafe.cvf.lib.TypeInput
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import androidx.compose.runtime.DisposableEffect
 
 @Composable
 fun DriverScreen(
@@ -44,9 +44,42 @@ fun DriverScreen(
     onNavPassword: (OptionMenu) -> Unit,
     onNavTruck: () -> Unit
 ) {
-    CVFTheme {
+    val context = LocalContext.current
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    DisposableEffect(context, uiState.typeInput) {
+        if (uiState.typeInput == TypeInput.READER) {
+            val filter = IntentFilter("com.android.server.scannerservice.broadcast")
+            val receiver = object : BroadcastReceiver() {
+                override fun onReceive(c: Context?, intent: Intent?) {
+                    if (intent?.action == "com.android.server.scannerservice.broadcast") {
+                        val scanned = intent.getStringExtra("scannerdata")
+                            ?: intent.getStringExtra("barcode")
+                            ?: intent.getByteArrayExtra("barcode")?.let { String(it) }
+
+                        if (!scanned.isNullOrEmpty()) {
+                            viewModel.onBarCodeScanned(scanned)
+                        }
+                    }
+                }
+            }
+
+            ContextCompat.registerReceiver(
+                context,
+                receiver,
+                filter,
+                ContextCompat.RECEIVER_EXPORTED
+            )
+
+            onDispose {
+                context.unregisterReceiver(receiver)
+            }
+        } else {
+            onDispose {}
+        }
+    }
+
+    CVFTheme {
 
         LaunchedEffect(Unit) {
             viewModel.recover()
@@ -63,6 +96,7 @@ fun DriverScreen(
             onOptionMenu = viewModel::onOptionMenu,
             descRelease = uiState.descRelease,
             text = uiState.text,
+            typeInput = uiState.typeInput,
             onTextField = viewModel::onTextField,
             onCloseDialog = viewModel::onCloseDialog,
             status = uiState.status,
@@ -84,6 +118,7 @@ fun DriverContent(
     onOptionMenu: (OptionMenu) -> Unit,
     descRelease: String,
     text: String,
+    typeInput: TypeInput,
     onTextField: (String, TypeButton) -> Unit,
     onCloseDialog: () -> Unit,
     status: UiStatusStateUpdate,
@@ -116,7 +151,8 @@ fun DriverContent(
             Spacer(modifier = Modifier.padding(vertical = 8.dp))
             ButtonsGenericNumeric(
                 onTextField = onTextField,
-                flagReturn = false
+                flagReturn = false,
+                enabled = typeInput == TypeInput.TYPING
             )
             BackHandler {}
 
@@ -161,29 +197,6 @@ fun DriverContent(
 
 }
 
-@Composable
-fun RequestNotificationPermission() {
-    val context = LocalContext.current
-
-    val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { isGranted ->
-        // Opcional: trate o resultado (granted/denied) aqui
-    }
-
-    LaunchedEffect(Unit) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val permissionStatus = ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS
-            )
-            if (permissionStatus != PackageManager.PERMISSION_GRANTED) {
-                launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
 fun DriverPagePreview() {
@@ -197,6 +210,7 @@ fun DriverPagePreview() {
                 recover = {},
                 flagMenu = false,
                 optionMenu = OptionMenu.DELETE,
+                typeInput = TypeInput.TYPING,
                 onOptionMenu = {},
                 descRelease = "LIBERAÇÃO: 3\nO.S.: 3\nPROPRIEDADE: Test3",
                 text = "",
@@ -224,6 +238,7 @@ fun DriverPagePreviewProgress() {
                 recover = {},
                 flagMenu = false,
                 optionMenu = OptionMenu.DELETE,
+                typeInput = TypeInput.TYPING,
                 onOptionMenu = {},
                 descRelease = "LIBERAÇÃO: 3\nO.S.: 3\nPROPRIEDADE: Test3",
                 text = "",
@@ -253,6 +268,7 @@ fun DriverPagePreviewFailure() {
                 recover = {},
                 flagMenu = false,
                 optionMenu = OptionMenu.DELETE,
+                typeInput = TypeInput.TYPING,
                 onOptionMenu = {},
                 descRelease = "LIBERAÇÃO: 3\nO.S.: 3\nPROPRIEDADE: Test3",
                 text = "",
@@ -285,6 +301,7 @@ fun DriverPagePreviewCheck() {
                 recover = {},
                 flagMenu = false,
                 optionMenu = OptionMenu.DELETE,
+                typeInput = TypeInput.TYPING,
                 onOptionMenu = {},
                 descRelease = "LIBERAÇÃO: 3\nO.S.: 3\nPROPRIEDADE: Test3",
                 text = "",

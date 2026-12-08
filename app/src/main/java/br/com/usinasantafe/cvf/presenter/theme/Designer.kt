@@ -345,11 +345,13 @@ fun ButtonNumericDesign(
     setActionButton: () -> Unit,
     modifier: Modifier,
     tag: String = "",
+    enabled: Boolean = true,
     containerColor: Color = MaterialTheme.colorScheme.surfaceVariant,
     contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 ) {
     ElevatedButton(
         onClick = setActionButton,
+        enabled = enabled,
         modifier = modifier
             .fillMaxHeight()
             .testTag("button_$tag"),

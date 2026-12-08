@@ -43,4 +43,8 @@ interface ConfigModule {
     @Singleton
     fun bindSendResponse(usecase: ISendResponse): SendResponse
 
+    @Binds
+    @Singleton
+    fun bindGetTypeInput(usecase: IGetTypeInput): GetTypeInput
+
 }
