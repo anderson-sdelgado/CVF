@@ -87,4 +87,14 @@ class IEquipRepository @Inject constructor(
             equipRoomDatasource.getCdClassOperByNro(nro).getOrThrow()
         }
 
+    override suspend fun hasByTag(tag: String): Result<Boolean> =
+        call(getClassAndMethod()) {
+            equipRoomDatasource.hasByTag(tag).getOrThrow()
+        }
+
+    override suspend fun getNroByTag(tag: String): Result<Int?> =
+        call(getClassAndMethod()) {
+            equipRoomDatasource.getNroByTag(tag).getOrThrow()
+        }
+
 }

@@ -313,7 +313,8 @@ class IGetDescReviewTest {
                     id = 100,
                     nro = 200,
                     idOperClass = 25,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 ),
             )
         )
@@ -342,13 +343,15 @@ class IGetDescReviewTest {
                     id = 10,
                     nro = 300,
                     idOperClass = 35,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 ),
                 EquipRoomModel(
                     id = 20,
                     nro = 400,
                     idOperClass = 45,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
         )

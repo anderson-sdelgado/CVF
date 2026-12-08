@@ -136,7 +136,8 @@ class IGetNroCartTest {
                         id = 10,
                         nro = 250,
                         idOperClass = 200,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )

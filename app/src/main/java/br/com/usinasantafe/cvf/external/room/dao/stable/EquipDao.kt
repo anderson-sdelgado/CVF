@@ -43,4 +43,10 @@ interface EquipDao {
     @Query("SELECT idOperClass FROM $TB_EQUIP WHERE nro = :nro")
     suspend fun getIdClassOperByNro(nro: Int): Int
 
+    @Query("SELECT EXISTS(SELECT 1 FROM $TB_EQUIP WHERE tag = :tag)")
+    suspend fun hasByTag(tag: String): Boolean
+
+    @Query("SELECT nro FROM $TB_EQUIP WHERE tag = :tag")
+    suspend fun getNroByTag(tag: String): Int?
+
 }

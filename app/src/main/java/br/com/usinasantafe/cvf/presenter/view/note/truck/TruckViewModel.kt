@@ -3,16 +3,19 @@ package br.com.usinasantafe.cvf.presenter.view.note.truck
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.cvf.domain.usecases.config.GetStatusSend
+import br.com.usinasantafe.cvf.domain.usecases.config.GetTypeInput
 import br.com.usinasantafe.cvf.domain.usecases.manager.GetTitleMenu
 import br.com.usinasantafe.cvf.domain.usecases.note.DeleteNote
 import br.com.usinasantafe.cvf.domain.usecases.note.GetNroTruck
 import br.com.usinasantafe.cvf.domain.usecases.note.CheckNroTruck
 import br.com.usinasantafe.cvf.domain.usecases.note.SetNroTruck
+import br.com.usinasantafe.cvf.domain.usecases.note.GetNroEquipByTag
 import br.com.usinasantafe.cvf.lib.CheckTruck
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.OptionMenu
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.lib.TypeButton
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.presenter.theme.addTextField
 import br.com.usinasantafe.cvf.presenter.theme.clearTextField
 import br.com.usinasantafe.cvf.utils.UiStateWithStatusUpdate
@@ -36,6 +39,7 @@ data class TruckState(
     val descRelease: String = "",
     val text: String = "",
     val flagReturn: Boolean = false,
+    val typeInput: TypeInput = TypeInput.TYPING,
     override val status: UiStatusStateUpdate = UiStatusStateUpdate()
 ) : UiStateWithStatusUpdate<TruckState> {
 
@@ -51,7 +55,9 @@ class TruckViewModel @Inject constructor(
     private val deleteNote: DeleteNote,
     private val getNroTruck: GetNroTruck,
     private val checkNroTruck: CheckNroTruck,
-    private val setNroTruck: SetNroTruck
+    private val setNroTruck: SetNroTruck,
+    private val getTypeInput: GetTypeInput,
+    private val getNroEquipByTag: GetNroEquipByTag
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TruckState())
@@ -68,10 +74,10 @@ class TruckViewModel @Inject constructor(
     fun onCheckDialog(flag: Boolean) = updateState { copy(flagCheckDialog = flag) }
 
     init {
-        observeTitle()
+        observe()
     }
 
-    private fun observeTitle() {
+    private fun observe() {
         viewModelScope.launch {
             getTitleMenu()
                 .catch {
@@ -90,6 +96,28 @@ class TruckViewModel @Inject constructor(
                     updateState { copy(statusSend = it) }
                 }
         }
+        viewModelScope.launch {
+            getTypeInput()
+                .catch {
+                    updateState { withFailure(Errors.EXCEPTION) }
+                }
+                .collect {
+                    updateState { copy(typeInput = it) }
+                }
+        }
+    }
+
+    fun onTagScanned(tag: String) = viewModelScope.launch {
+        runCatching {
+            val trimmedTag = tag.trim().trimStart('0')
+            val nro = getNroEquipByTag(trimmedTag).getOrThrow()
+            if (nro == null || nro == 0) {
+                updateState { withFailure(Errors.TAG_INEXISTENT) }
+                return@launch
+            }
+            updateState { copy(text = nro.toString()) }
+        }
+            .onFailureUpdate(::updateState)
     }
 
     fun recoverData() = viewModelScope.launch {
@@ -127,7 +155,7 @@ class TruckViewModel @Inject constructor(
     fun onTextField(text: String, typeButton: TypeButton) {
         when (typeButton) {
             TypeButton.NUMERIC -> updateState { copy(text = addTextField(this.text, text)) }
-            TypeButton.CLEAN -> updateState { copy(text = clearTextField(this.text)) }
+            TypeButton.CLEAN -> updateState { copy(text = clearTextField(this.text, state.typeInput)) }
             TypeButton.OK -> set()
             TypeButton.CANCEL -> updateState { copy(flagReturn = true) }
         }

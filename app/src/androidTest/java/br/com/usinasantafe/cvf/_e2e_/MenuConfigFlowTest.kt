@@ -96,11 +96,11 @@ class MenuConfigFlowTest {
             {
                 "status": "success",
                 "data": [
-                    {"id":1,"nro":1,"cdOperClass":1,"descOperClass":"Equip1","type":1},
-                    {"id":2,"nro":2,"cdOperClass":2,"descOperClass":"Equip2","type":1},
-                    {"id":10,"nro":200,"cdOperClass":1,"descOperClass":"TRUCK","type":1},
-                    {"id":13,"nro":1500,"cdOperClass":5,"descOperClass":"CART1","type":2},
-                    {"id":104,"nro":250,"cdOperClass":5,"descOperClass":"CART2","type":2}
+                    {"id":1,"nro":1,"cdOperClass":1,"descOperClass":"Equip1","type":1,"tag":""},
+                    {"id":2,"nro":2,"cdOperClass":2,"descOperClass":"Equip2","type":1,"tag":""},
+                    {"id":10,"nro":200,"cdOperClass":1,"descOperClass":"TRUCK","type":1,"tag":""},
+                    {"id":13,"nro":1500,"cdOperClass":5,"descOperClass":"CART1","type":2,"tag":""},
+                    {"id":104,"nro":250,"cdOperClass":5,"descOperClass":"CART2","type":2,"tag":""}
                 ]
             }
         """.trimIndent()

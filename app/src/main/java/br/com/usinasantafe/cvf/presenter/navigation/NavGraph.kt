@@ -210,6 +210,8 @@ fun NavigationGraph(
 
         composable(TRUCK_ROUTE) {
             TruckScreen(
+                uhfManager = uhfManager,
+                triggerEvent = triggerEvent,
                 onNavPassword = { optionMenu ->
                     navActions.navigateToPassword(optionMenu.ordinal, OptionReturn.TRUCK.ordinal, 0)
                 },
@@ -225,6 +227,8 @@ fun NavigationGraph(
             )
         ) {
             CartScreen(
+                uhfManager = uhfManager,
+                triggerEvent = triggerEvent,
                 onNavReview = navActions::navigateToReview,
                 onNavDriver = navActions::navigateToDriver,
                 onNavTruck = navActions::navigateToTruck,

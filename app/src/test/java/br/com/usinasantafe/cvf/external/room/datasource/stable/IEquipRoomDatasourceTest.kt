@@ -56,13 +56,15 @@ class IEquipRoomDatasourceTest {
                         id = 1,
                         nro = 1,
                         idOperClass = 1,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     ),
                     EquipRoomModel(
                         id = 1,
                         nro = 1,
                         idOperClass = 1,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     ),
                 )
             )
@@ -99,13 +101,15 @@ class IEquipRoomDatasourceTest {
                         id = 1,
                         nro = 1,
                         idOperClass = 1,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     ),
                     EquipRoomModel(
                         id = 2,
                         nro = 2,
                         idOperClass = 2,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     ),
                 )
             )
@@ -129,7 +133,8 @@ class IEquipRoomDatasourceTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 ),
                 model1
             )
@@ -139,7 +144,8 @@ class IEquipRoomDatasourceTest {
                     id = 2,
                     nro = 2,
                     idOperClass = 2,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 ),
                 model2
             )
@@ -154,7 +160,8 @@ class IEquipRoomDatasourceTest {
                         id = 1,
                         nro = 1,
                         idOperClass = 1,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )
@@ -184,13 +191,15 @@ class IEquipRoomDatasourceTest {
                         id = 1,
                         nro = 100,
                         idOperClass = 20,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     ),
                     EquipRoomModel(
                         id = 2,
                         nro = 124,
                         idOperClass = 30,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     ),
                 )
             )
@@ -215,7 +224,8 @@ class IEquipRoomDatasourceTest {
                     id = 2,
                     nro = 124,
                     idOperClass = 30,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 ),
                 model
             )
@@ -230,7 +240,8 @@ class IEquipRoomDatasourceTest {
                         id = 1,
                         nro = 1,
                         idOperClass = 1,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )
@@ -244,7 +255,8 @@ class IEquipRoomDatasourceTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             assertEquals(
@@ -270,7 +282,8 @@ class IEquipRoomDatasourceTest {
                         id = 1,
                         nro = 1,
                         idOperClass = 1,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )
@@ -284,7 +297,8 @@ class IEquipRoomDatasourceTest {
                     id = 2,
                     nro = 2,
                     idOperClass = 2,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             assertEquals(
@@ -302,7 +316,8 @@ class IEquipRoomDatasourceTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 ),
                 model1
             )
@@ -312,7 +327,8 @@ class IEquipRoomDatasourceTest {
                     id = 2,
                     nro = 2,
                     idOperClass = 2,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 ),
                 model2
             )
@@ -341,7 +357,8 @@ class IEquipRoomDatasourceTest {
                         id = 10,
                         nro = 125,
                         idOperClass = 200,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )
@@ -383,7 +400,8 @@ class IEquipRoomDatasourceTest {
                         id = 10,
                         nro = 125,
                         idOperClass = 200,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )
@@ -425,7 +443,8 @@ class IEquipRoomDatasourceTest {
                         id = 10,
                         nro = 125,
                         idOperClass = 200,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )
@@ -439,7 +458,8 @@ class IEquipRoomDatasourceTest {
                         id = 10,
                         nro = 125,
                         idOperClass = 200,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     ),
                 result.getOrNull()!!
             )
@@ -472,7 +492,8 @@ class IEquipRoomDatasourceTest {
                         id = 5,
                         nro = 13,
                         idOperClass = 52,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )
@@ -514,7 +535,8 @@ class IEquipRoomDatasourceTest {
                         id = 5,
                         nro = 13,
                         idOperClass = 52,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )

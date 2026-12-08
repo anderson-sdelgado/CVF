@@ -125,7 +125,8 @@ class IUpdateTableEquipTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             whenever(
@@ -196,7 +197,8 @@ class IUpdateTableEquipTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             whenever(
@@ -278,7 +280,8 @@ class IUpdateTableEquipTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             whenever(

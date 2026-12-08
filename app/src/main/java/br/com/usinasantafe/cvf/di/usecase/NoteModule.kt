@@ -79,4 +79,8 @@ interface NoteModule {
     @Singleton
     fun bindCheckInvertedCart(usecase: ICheckInvertedCart): CheckInvertedCart
 
+    @Binds
+    @Singleton
+    fun bindGetNroEquipByTag(usecase: IGetNroEquipByTag): GetNroEquipByTag
+
 }

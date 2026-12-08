@@ -8,6 +8,7 @@ data class Equip (
     val nro: Int,
     val idOperClass: Int,
     val type: TypeEquip,
+    val tag: String,
     val idFront: Int? = null,
     val cdFront: Int? = null,
     val descriptionFront: String? = null,

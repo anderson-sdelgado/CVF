@@ -59,4 +59,14 @@ class IEquipRoomDatasource @Inject constructor(
             equipDao.getIdClassOperByNro(nro).notZero("cdClassOper")
         }
 
+    override suspend fun hasByTag(tag: String): Result<Boolean> =
+        result(getClassAndMethod()) {
+            equipDao.hasByTag(tag)
+        }
+
+    override suspend fun getNroByTag(tag: String): Result<Int?> =
+        result(getClassAndMethod()) {
+            equipDao.getNroByTag(tag)
+        }
+
 }

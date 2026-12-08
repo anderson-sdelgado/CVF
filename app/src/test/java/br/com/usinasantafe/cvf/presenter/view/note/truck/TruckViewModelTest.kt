@@ -27,6 +27,10 @@ import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
 
+import br.com.usinasantafe.cvf.domain.usecases.config.GetTypeInput
+import br.com.usinasantafe.cvf.domain.usecases.note.GetNroEquipByTag
+import br.com.usinasantafe.cvf.lib.TypeInput
+
 @ExperimentalCoroutinesApi
 class TruckViewModelTest {
 
@@ -39,6 +43,8 @@ class TruckViewModelTest {
     private val checkNroTruck = mock<CheckNroTruck>()
     private val setNroTruck = mock<SetNroTruck>()
     private val getStatusSend = mock<GetStatusSend>()
+    private val getTypeInput = mock<GetTypeInput>()
+    private val getNroEquipByTag = mock<GetNroEquipByTag>()
 
     private fun createdViewModel(): TruckViewModel {
         whenever(
@@ -51,13 +57,20 @@ class TruckViewModelTest {
         ).thenReturn(
             flowOf(StatusSend.SEND)
         )
+        whenever(
+            getTypeInput()
+        ).thenReturn(
+            flowOf(TypeInput.TYPING)
+        )
         return TruckViewModel(
             getTitleMenu = getTitleMenu,
             deleteNote = deleteNote,
             getNroTruck = getNroTruck,
             checkNroTruck = checkNroTruck,
             setNroTruck = setNroTruck,
-            getStatusSend = getStatusSend
+            getStatusSend = getStatusSend,
+            getTypeInput = getTypeInput,
+            getNroEquipByTag = getNroEquipByTag
         )
     }
 
@@ -106,13 +119,20 @@ class TruckViewModelTest {
             ).thenReturn(
                 flowOf(StatusSend.SEND)
             )
+            whenever(
+                getTypeInput()
+            ).thenReturn(
+                flowOf(TypeInput.TYPING)
+            )
             val viewModel = TruckViewModel(
                 getTitleMenu = getTitleMenu,
                 deleteNote = deleteNote,
                 getNroTruck = getNroTruck,
                 checkNroTruck = checkNroTruck,
                 setNroTruck = setNroTruck,
-                getStatusSend = getStatusSend
+                getStatusSend = getStatusSend,
+                getTypeInput = getTypeInput,
+                getNroEquipByTag = getNroEquipByTag
             )
             assertEquals(
                 true,

@@ -12,7 +12,8 @@ data class EquipRoomModel(
     val id: Int,
     val nro: Int,
     val idOperClass: Int,
-    val type: TypeEquip
+    val type: TypeEquip,
+    val tag: String
 )
 
 fun EquipRoomModel.roomModelToEntity(): Equip {
@@ -21,7 +22,8 @@ fun EquipRoomModel.roomModelToEntity(): Equip {
             id = id,
             nro = nro,
             idOperClass = idOperClass,
-            type = type
+            type = type,
+            tag = tag
         )
     }
 }
@@ -32,8 +34,8 @@ fun Equip.entityToRoomModel(): EquipRoomModel {
             id = id,
             nro = nro,
             idOperClass = idOperClass,
-            type = type
+            type = type,
+            tag = tag
         )
     }
 }
-

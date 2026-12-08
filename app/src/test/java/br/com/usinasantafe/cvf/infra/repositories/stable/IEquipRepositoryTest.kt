@@ -32,7 +32,8 @@ class IEquipRepositoryTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             val entityList = listOf(
@@ -40,7 +41,8 @@ class IEquipRepositoryTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             whenever(
@@ -75,7 +77,8 @@ class IEquipRepositoryTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             val entityList = listOf(
@@ -83,7 +86,8 @@ class IEquipRepositoryTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             val result = repository.addAll(entityList)
@@ -167,13 +171,15 @@ class IEquipRepositoryTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = 1
+                    type = 1,
+                    tag = ""
                 ),
                 EquipRetrofitModel(
                     id = 2,
                     nro = 2,
                     idOperClass = 2,
-                    type = 1
+                    type = 1,
+                    tag = ""
                 )
             )
             val entityList = listOf(
@@ -181,13 +187,15 @@ class IEquipRepositoryTest {
                     id = 1,
                     nro = 1,
                     idOperClass = 1,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 ),
                 Equip(
                     id = 2,
                     nro = 2,
                     idOperClass = 2,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 )
             )
             whenever(
@@ -246,7 +254,8 @@ class IEquipRepositoryTest {
                         id = 0,
                         nro = 0,
                         idOperClass = 0,
-                        type = 0
+                        type = 0,
+                        tag = ""
                     )
                 )
             )
@@ -285,7 +294,8 @@ class IEquipRepositoryTest {
                         id = 0,
                         nro = 0,
                         idOperClass = 0,
-                        type = 1
+                        type = 1,
+                        tag = ""
                     )
                 )
             )
@@ -300,7 +310,8 @@ class IEquipRepositoryTest {
                     id = 0,
                     nro = 0,
                     idOperClass = 0,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 ),
                 result.getOrNull()!!
             )
@@ -317,7 +328,8 @@ class IEquipRepositoryTest {
                         id = 12,
                         nro = 123,
                         idOperClass = 10,
-                        type = 1
+                        type = 1,
+                        tag = ""
                     )
                 )
             )
@@ -327,7 +339,8 @@ class IEquipRepositoryTest {
                         id = 12,
                         nro = 123,
                         idOperClass = 10,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             ).thenReturn(
@@ -363,7 +376,8 @@ class IEquipRepositoryTest {
                         id = 12,
                         nro = 123,
                         idOperClass = 10,
-                        type = 1
+                        type = 1,
+                        tag = ""
                     )
                 )
             )
@@ -376,7 +390,8 @@ class IEquipRepositoryTest {
                     id = 12,
                     nro = 123,
                     idOperClass = 10,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 )
             )
             assertEquals(
@@ -388,7 +403,8 @@ class IEquipRepositoryTest {
                     id = 12,
                     nro = 123,
                     idOperClass = 10,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 ),
                 result.getOrNull()!!
             )
@@ -432,7 +448,8 @@ class IEquipRepositoryTest {
                         id = 0,
                         nro = 0,
                         idOperClass = 0,
-                        type = 1
+                        type = 1,
+                        tag = ""
                     )
                 )
             )
@@ -471,7 +488,8 @@ class IEquipRepositoryTest {
                         id = 0,
                         nro = 0,
                         idOperClass = 0,
-                        type = 1
+                        type = 1,
+                        tag = ""
                     )
                 )
             )
@@ -486,7 +504,8 @@ class IEquipRepositoryTest {
                     id = 0,
                     nro = 0,
                     idOperClass = 0,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 ),
                 result.getOrNull()!!
             )
@@ -503,7 +522,8 @@ class IEquipRepositoryTest {
                         id = 1,
                         nro = 200,
                         idOperClass = 10,
-                        type = 1
+                        type = 1,
+                        tag = ""
                     )
                 )
             )
@@ -513,7 +533,8 @@ class IEquipRepositoryTest {
                         id = 1,
                         nro = 200,
                         idOperClass = 10,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             ).thenReturn(
@@ -549,7 +570,8 @@ class IEquipRepositoryTest {
                         id = 1,
                         nro = 200,
                         idOperClass = 10,
-                        type = 1
+                        type = 1,
+                        tag = ""
                     )
                 )
             )
@@ -559,7 +581,8 @@ class IEquipRepositoryTest {
                     id = 1,
                     nro = 200,
                     idOperClass = 10,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 )
             )
             assertEquals(
@@ -571,7 +594,8 @@ class IEquipRepositoryTest {
                     id = 1,
                     nro = 200,
                     idOperClass = 10,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 ),
                 result.getOrNull()!!
             )
@@ -867,7 +891,8 @@ class IEquipRepositoryTest {
                         id = 10,
                         nro = 10,
                         idOperClass = 10,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )
@@ -881,7 +906,8 @@ class IEquipRepositoryTest {
                     id = 10,
                     nro = 10,
                     idOperClass = 10,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 ),
                 result.getOrNull()!!
             )

@@ -276,7 +276,8 @@ class ICheckNroCartTest {
                         id = 0,
                         nro = 0,
                         idOperClass = 0,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )
@@ -312,7 +313,8 @@ class ICheckNroCartTest {
                         id = 1,
                         nro = 100,
                         idOperClass = 1,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     )
                 )
             )
@@ -353,6 +355,7 @@ class ICheckNroCartTest {
                         nro = 100,
                         idOperClass = 1,
                         type = TypeEquip.CART,
+                        tag = "",
                         flagPreCEC = true
                     )
                 )
@@ -390,6 +393,7 @@ class ICheckNroCartTest {
                         nro = 100,
                         idOperClass = 1,
                         type = TypeEquip.CART,
+                        tag = "",
                         flagPreCEC = false,
                         nroCEC = 123456
                     )
@@ -432,6 +436,7 @@ class ICheckNroCartTest {
                         nro = 100,
                         idOperClass = 1,
                         type = TypeEquip.CART,
+                        tag = "",
                         flagPreCEC = false,
                         nroCEC = 123456,
                         dateHourCEC = Date(1792410797000)
@@ -477,6 +482,7 @@ class ICheckNroCartTest {
                         nro = 100,
                         idOperClass = 1,
                         type = TypeEquip.CART,
+                        tag = "",
                         flagPreCEC = false,
                         nroCEC = null,
                         dateHourCEC = null

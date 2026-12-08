@@ -331,7 +331,8 @@ class IGetDescReviewTest {
                         id = 100,
                         nro = 100,
                         idOperClass = 230,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )
@@ -390,7 +391,8 @@ class IGetDescReviewTest {
                         id = 100,
                         nro = 100,
                         idOperClass = 230,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )
@@ -465,7 +467,8 @@ class IGetDescReviewTest {
                         id = 100,
                         nro = 100,
                         idOperClass = 230,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )
@@ -493,7 +496,8 @@ class IGetDescReviewTest {
                         id = 20,
                         nro = 200,
                         idOperClass = 230,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     ),
                 )
             )
@@ -506,7 +510,8 @@ class IGetDescReviewTest {
                         id = 30,
                         nro = 300,
                         idOperClass = 230,
-                        type = TypeEquip.CART
+                        type = TypeEquip.CART,
+                        tag = ""
                     ),
                 )
             )

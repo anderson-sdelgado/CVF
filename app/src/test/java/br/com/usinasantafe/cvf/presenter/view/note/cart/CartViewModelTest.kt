@@ -14,7 +14,6 @@ import br.com.usinasantafe.cvf.domain.usecases.note.CheckRepeatedCart
 import br.com.usinasantafe.cvf.domain.usecases.note.SetNroCart
 import br.com.usinasantafe.cvf.lib.CheckCart
 import br.com.usinasantafe.cvf.lib.Errors
-import br.com.usinasantafe.cvf.lib.FlowCart
 import br.com.usinasantafe.cvf.lib.OptionMenu
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.lib.TypeButton
@@ -23,17 +22,19 @@ import br.com.usinasantafe.cvf.presenter.model.CECModel
 import br.com.usinasantafe.cvf.presenter.navigation.Args
 import br.com.usinasantafe.cvf.utils.resultFailure
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.atLeastOnce
-import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
+
+import br.com.usinasantafe.cvf.domain.usecases.config.GetTypeInput
+import br.com.usinasantafe.cvf.domain.usecases.note.GetNroEquipByTag
+import br.com.usinasantafe.cvf.lib.TypeInput
 
 @ExperimentalCoroutinesApi
 class CartViewModelTest {
@@ -51,6 +52,8 @@ class CartViewModelTest {
     private val checkRepeatedCart = mock<CheckRepeatedCart>()
     private val checkInvertedCart = mock<CheckInvertedCart>()
     private val getStatusSend = mock<GetStatusSend>()
+    private val getTypeInput = mock<GetTypeInput>()
+    private val getNroEquipByTag = mock<GetNroEquipByTag>()
 
     private fun createdViewModel(
         posCard: Int = 1
@@ -64,6 +67,11 @@ class CartViewModelTest {
             getStatusSend()
         ).thenReturn(
             flowOf(StatusSend.SEND)
+        )
+        whenever(
+            getTypeInput()
+        ).thenReturn(
+            flowOf(TypeInput.TYPING)
         )
         return CartViewModel(
             savedStateHandle = SavedStateHandle(
@@ -80,7 +88,9 @@ class CartViewModelTest {
             qtdLimitCart = qtdLimitCart,
             checkRepeatedCart = checkRepeatedCart,
             checkInvertedCart = checkInvertedCart,
-            getStatusSend = getStatusSend
+            getStatusSend = getStatusSend,
+            getTypeInput = getTypeInput,
+            getNroEquipByTag = getNroEquipByTag
         )
     }
 

@@ -8,9 +8,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,6 +25,8 @@ import br.com.usinasantafe.cvf.R
 import br.com.usinasantafe.cvf.lib.OptionMenu
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.lib.TypeButton
+import br.com.usinasantafe.cvf.lib.TypeInput
+import br.com.usinasantafe.cvf.lib.read.UhfManager
 import br.com.usinasantafe.cvf.presenter.theme.AlertDialogCheckDesign
 import br.com.usinasantafe.cvf.presenter.theme.AlertDialogProgressIndeterminateDesign
 import br.com.usinasantafe.cvf.presenter.theme.CVFTheme
@@ -30,6 +36,8 @@ import br.com.usinasantafe.cvf.presenter.theme.TitleDesign
 import br.com.usinasantafe.cvf.presenter.theme.topBar
 import br.com.usinasantafe.cvf.presenter.theme.ButtonsGenericNumeric
 import br.com.usinasantafe.cvf.utils.UiStatusStateUpdate
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 @Composable
 fun CartScreen(
@@ -38,9 +46,37 @@ fun CartScreen(
     onNavDriver: () -> Unit,
     onNavTruck: () -> Unit,
     onNavPassword: (OptionMenu, Int) -> Unit,
+    uhfManager: UhfManager? = null,
+    triggerEvent: StateFlow<Long>? = null,
 ) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var uhfReading by remember { mutableStateOf(false) }
+
+    LaunchedEffect(uhfManager, triggerEvent, uiState.typeInput) {
+        if (uiState.typeInput != TypeInput.READER) return@LaunchedEffect
+        val trigger = triggerEvent ?: return@LaunchedEffect
+        val manager = uhfManager ?: return@LaunchedEffect
+        val readerScope = this
+        var lastEvent = trigger.value
+        trigger.collect { event ->
+            if (event == lastEvent) return@collect
+            lastEvent = event
+            if (uhfReading) return@collect
+
+            uhfReading = true
+            readerScope.launch {
+                try {
+                    manager.readSingleTag()?.getEpc()
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let(viewModel::onTagScanned)
+                } finally {
+                    uhfReading = false
+                }
+            }
+        }
+    }
+
     CVFTheme {
-        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
         LaunchedEffect(Unit) {
             viewModel.recoverData()
@@ -59,10 +95,12 @@ fun CartScreen(
             text = uiState.text,
             nroCEC = uiState.nroCEC,
             dateHourCEC = uiState.dateHourCEC,
+            typeInput = uiState.typeInput,
             flagReturn = uiState.flagReturn,
             onTextField = viewModel::onTextField,
             onCloseDialog = viewModel::onCloseDialog,
             status = uiState.status,
+            uhfStatus = if (uhfManager == null || uiState.typeInput != TypeInput.READER) null else if (uhfReading) stringResource(id = R.string.text_reading_UHF) else stringResource(id = R.string.text_read_UHF),
             onNavReview = onNavReview,
             onNavDriver = onNavDriver,
             onNavTruck = onNavTruck,
@@ -85,6 +123,7 @@ fun CartContent(
     text: String,
     nroCEC: String,
     dateHourCEC: String,
+    typeInput: TypeInput,
     flagReturn: Boolean,
     onTextField: (String, TypeButton) -> Unit,
     onCloseDialog: () -> Unit,
@@ -93,7 +132,8 @@ fun CartContent(
     onNavDriver: () -> Unit,
     onNavTruck: () -> Unit,
     onNavPassword: (OptionMenu, Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    uhfStatus: String? = null
 ) {
     Scaffold(
         topBar = topBar(
@@ -116,6 +156,7 @@ fun CartContent(
             TextFieldDesign(
                 value = text
             )
+            uhfStatus?.let { Text(text = it) }
             Spacer(modifier = Modifier.padding(vertical = 8.dp))
             Box(
                 modifier = Modifier
@@ -124,7 +165,8 @@ fun CartContent(
             ) {
                 ButtonsGenericNumeric(
                     onTextField = onTextField,
-                    flagReturn = true
+                    flagReturn = true,
+                    enabled = typeInput == TypeInput.TYPING
                 )
             }
             BackHandler {}
@@ -197,6 +239,7 @@ fun CartPagePreview() {
                 text = "",
                 nroCEC = "",
                 dateHourCEC = "",
+                typeInput = TypeInput.TYPING,
                 flagReturn = false,
                 onTextField = { _, _ -> },
                 onCloseDialog = {},

@@ -14,12 +14,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.com.usinasantafe.cvf.R
 import br.com.usinasantafe.cvf.lib.TypeButton
+import br.com.usinasantafe.cvf.lib.TypeInput
 
 fun addTextField(text: String, char: String): String {
     return text + char
 }
 
-fun clearTextField(text: String): String {
+fun clearTextField(text: String, typeInput: TypeInput = TypeInput.TYPING): String {
+
+    if(typeInput == TypeInput.READER) return ""
 
     val reduced = text.dropLast(1)
     val maskChars = listOf('(', '.', '-', ')', ' ')
@@ -183,7 +186,6 @@ fun ButtonsGenericNumeric(
                 },
                 modifier = Modifier.weight(1f),
                 tag = "CLEAN",
-                enabled = enabled,
                 containerColor = MaterialTheme.colorScheme.errorContainer,
                 contentColor = MaterialTheme.colorScheme.onErrorContainer
             )
@@ -220,7 +222,6 @@ fun ButtonsGenericNumeric(
                     },
                     modifier = Modifier.weight(1f),
                     tag = "CANCEL",
-                    enabled = enabled,
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                 )
@@ -240,7 +241,6 @@ fun ButtonsGenericNumeric(
                 },
                 modifier = Modifier.weight(1f),
                 tag = "OK",
-                enabled = enabled,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             )

@@ -343,7 +343,8 @@ class TruckScreenTest {
                         id = 1,
                         nro = 100,
                         idOperClass = 1,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )
@@ -400,7 +401,8 @@ class TruckScreenTest {
                         id = 1,
                         nro = 100,
                         idOperClass = 1,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )
@@ -438,7 +440,8 @@ class TruckScreenTest {
                         id = 1,
                         nro = 100,
                         idOperClass = 1,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )

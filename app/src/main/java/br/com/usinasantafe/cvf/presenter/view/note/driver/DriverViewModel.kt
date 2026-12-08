@@ -112,8 +112,10 @@ class DriverViewModel @Inject constructor(
     }
 
     fun onBarCodeScanned(barcode: String) {
-        updateState { copy(text = barcode) }
-        set()
+        val formatted = barcode.trim()
+            .dropLast(1)
+            .trimStart('0')
+        updateState { copy(text = formatted) }
     }
 
     fun recover() = viewModelScope.launch {
@@ -152,7 +154,7 @@ class DriverViewModel @Inject constructor(
     fun onTextField(text: String, typeButton: TypeButton) {
         when (typeButton) {
             TypeButton.NUMERIC -> updateState { copy(text = addTextField(this.text, text)) }
-            TypeButton.CLEAN -> updateState { copy(text = clearTextField(this.text)) }
+            TypeButton.CLEAN -> updateState { copy(text = clearTextField(this.text, state.typeInput)) }
             TypeButton.OK -> set()
             else -> {}
         }

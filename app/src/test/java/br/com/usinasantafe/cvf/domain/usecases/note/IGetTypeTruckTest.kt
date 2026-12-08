@@ -119,7 +119,8 @@ class IGetTypeTruckTest {
                         id = 10,
                         nro = 251,
                         idOperClass = 1,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )
@@ -150,7 +151,8 @@ class IGetTypeTruckTest {
                         id = 10,
                         nro = 251,
                         idOperClass = 8,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )

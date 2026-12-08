@@ -14,4 +14,6 @@ interface EquipRepository {
     suspend fun getById(id: Int): Result<Equip>
     suspend fun getIdByNro(nro: Int): Result<Int>
     suspend fun getCdClassOperByNro(nro: Int): Result<Int>
+    suspend fun hasByTag(tag: String): Result<Boolean>
+    suspend fun getNroByTag(tag: String): Result<Int?>
 }

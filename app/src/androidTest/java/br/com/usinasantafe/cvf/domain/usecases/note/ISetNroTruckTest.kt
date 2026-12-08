@@ -78,7 +78,8 @@ class ISetNroTruckTest {
                     id = 30,
                     nro = 230,
                     idOperClass = 25,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             headerSharedPreferencesDatasource.save(

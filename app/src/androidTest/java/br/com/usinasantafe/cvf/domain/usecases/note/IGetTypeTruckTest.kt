@@ -80,7 +80,8 @@ class IGetTypeTruckTest {
                     id = 100,
                     nro = 256,
                     idOperClass = 1,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 )
             )
             val result = usecase()
@@ -103,7 +104,8 @@ class IGetTypeTruckTest {
                     id = 100,
                     nro = 256,
                     idOperClass = 8,
-                    type = TypeEquip.TRUCK
+                    type = TypeEquip.TRUCK,
+                    tag = ""
                 )
             )
             val result = usecase()

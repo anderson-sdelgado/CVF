@@ -98,8 +98,8 @@ class ConfigFlowTest {
             {
                 "status": "success",
                 "data": [
-                    {"id":1,"nro":1,"cdOperClass":1,"descOperClass":"Equip1","type":1},
-                    {"id":2,"nro":2,"cdOperClass":2,"descOperClass":"Equip2","type":1}
+                    {"id":1,"nro":1,"cdOperClass":1,"descOperClass":"Equip1","type":1,"tag":""},
+                    {"id":2,"nro":2,"cdOperClass":2,"descOperClass":"Equip2","type":1,"tag":""}
                 ]
             }
         """.trimIndent()
@@ -384,7 +384,8 @@ class ConfigFlowTest {
                 id = 1,
                 nro = 1,
                 idOperClass = 1,
-                type = TypeEquip.TRUCK
+                type = TypeEquip.TRUCK,
+                tag = ""
             ),
             equipRoomModel1
         )
@@ -394,7 +395,8 @@ class ConfigFlowTest {
                 id = 2,
                 nro = 2,
                 idOperClass = 2,
-                type = TypeEquip.TRUCK
+                type = TypeEquip.TRUCK,
+                tag = ""
             ),
             equipRoomModel2
         )

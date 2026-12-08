@@ -114,7 +114,8 @@ class IGetNroTruckTest {
                         id = 10,
                         nro = 251,
                         idOperClass = 200,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )

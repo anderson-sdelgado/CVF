@@ -27,6 +27,7 @@ data class EquipRetrofitModel(
     val nro: Int,
     val idOperClass: Int,
     val type: Int,
+    val tag: String,
     val idFront: Int? = null,
     val cdFront: Int? = null,
     val descriptionFront: String? = null,
@@ -59,7 +60,8 @@ fun EquipRetrofitModel.retrofitModelToEntity(): Equip {
             dateHourArrivalField = dateHourArrivalField?.stringToDate(),
             flagPreCEC = flagPreCEC?.let { it == 1 },
             nroCEC = nroCEC,
-            dateHourCEC = dateHourCEC?.stringToDate()
+            dateHourCEC = dateHourCEC?.stringToDate(),
+            tag = tag
         )
     }
 }
@@ -70,7 +72,8 @@ fun EquipRetrofitModel.retrofitModelToRoomModel(): EquipRoomModel {
             id = id,
             nro = nro,
             idOperClass = idOperClass,
-            type = if(type == 1) TypeEquip.TRUCK else TypeEquip.CART
+            type = if(type == 1) TypeEquip.TRUCK else TypeEquip.CART,
+            tag = tag
         )
     }
 }

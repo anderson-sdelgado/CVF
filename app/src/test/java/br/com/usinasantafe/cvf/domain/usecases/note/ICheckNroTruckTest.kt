@@ -474,7 +474,8 @@ class ICheckNroTruckTest {
                         id = 0,
                         nro = 0,
                         idOperClass = 1,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )
@@ -520,7 +521,8 @@ class ICheckNroTruckTest {
                         id = 1,
                         nro = 200,
                         idOperClass = 1,
-                        type = TypeEquip.TRUCK
+                        type = TypeEquip.TRUCK,
+                        tag = ""
                     )
                 )
             )
@@ -571,6 +573,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = true
                     )
                 )
@@ -618,6 +621,7 @@ class ICheckNroTruckTest {
                             nro = 200,
                             idOperClass = 1,
                             type = TypeEquip.TRUCK,
+                            tag = "",
                             flagPreCEC = false
                         )
                     )
@@ -665,6 +669,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = false,
                         idFront = 1
                     )
@@ -713,6 +718,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = false,
                         idRelease = 1
                     )
@@ -761,6 +767,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = false,
                         idRelease = 2,
                         idFront = 2
@@ -810,6 +817,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = false,
                         idRelease = 2,
                         idFront = 1
@@ -859,6 +867,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = false,
                         idRelease = 1,
                         idFront = 2
@@ -908,6 +917,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = false,
                         idRelease = 1,
                         idFront = 1
@@ -961,6 +971,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = false,
                         idRelease = 1,
                         idFront = 1,
@@ -1015,6 +1026,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = false,
                         idRelease = 1,
                         idFront = 1,
@@ -1079,6 +1091,7 @@ class ICheckNroTruckTest {
                         nro = 200,
                         idOperClass = 1,
                         type = TypeEquip.TRUCK,
+                        tag = "",
                         flagPreCEC = false,
                         idRelease = 1,
                         idFront = 1,

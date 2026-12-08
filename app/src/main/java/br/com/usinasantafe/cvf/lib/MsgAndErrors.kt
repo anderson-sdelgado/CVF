@@ -90,6 +90,11 @@ fun errors(errors: Errors, failure: String, vararg values: String): String {
                 *values
             )
         }
+        Errors.TAG_INEXISTENT -> {
+            stringResource(
+                id = R.string.text_msg_tag_inexistent
+            )
+        }
         else -> stringResource(
             id = R.string.text_failure,
             failure

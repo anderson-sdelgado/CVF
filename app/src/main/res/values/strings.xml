@@ -85,4 +85,7 @@
     <string name="text_type_input">TIPO DE ENTRADA</string>
     <string name="text_typing">DIGITAÇÃO</string>
     <string name="text_reader">LEITOR</string>
+    <string name="text_msg_tag_inexistent">TAG INEXISTENTE!</string>
+    <string name="text_reading_UHF">Lendo tag UHF...</string>
+    <string name="text_read_UHF">Pressione o gatilho UHF para ler</string>
 </resources>

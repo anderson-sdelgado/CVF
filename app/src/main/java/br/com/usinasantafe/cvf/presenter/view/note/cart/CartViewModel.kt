@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.cvf.domain.usecases.config.GetStatusSend
+import br.com.usinasantafe.cvf.domain.usecases.config.GetTypeInput
 import br.com.usinasantafe.cvf.domain.usecases.manager.GetTitleMenu
 import br.com.usinasantafe.cvf.domain.usecases.note.CheckNroCart
 import br.com.usinasantafe.cvf.domain.usecases.note.DeleteNote
@@ -13,12 +14,14 @@ import br.com.usinasantafe.cvf.domain.usecases.manager.QtdLimitCart
 import br.com.usinasantafe.cvf.domain.usecases.note.CheckInvertedCart
 import br.com.usinasantafe.cvf.domain.usecases.note.CheckRepeatedCart
 import br.com.usinasantafe.cvf.domain.usecases.note.SetNroCart
+import br.com.usinasantafe.cvf.domain.usecases.note.GetNroEquipByTag
 import br.com.usinasantafe.cvf.lib.CheckCart
 import br.com.usinasantafe.cvf.lib.Errors
 import br.com.usinasantafe.cvf.lib.FlowCart
 import br.com.usinasantafe.cvf.lib.OptionMenu
 import br.com.usinasantafe.cvf.lib.StatusSend
 import br.com.usinasantafe.cvf.lib.TypeButton
+import br.com.usinasantafe.cvf.lib.TypeInput
 import br.com.usinasantafe.cvf.lib.TypeTruck
 import br.com.usinasantafe.cvf.presenter.navigation.Args.POS_CART_ARG
 import br.com.usinasantafe.cvf.presenter.theme.addTextField
@@ -48,6 +51,7 @@ data class CartState(
     val dateHourCEC: String = "",
     val flagReturn: Boolean = false,
     val flagFinish: Boolean = false,
+    val typeInput: TypeInput = TypeInput.TYPING,
     override val status: UiStatusStateUpdate = UiStatusStateUpdate()
 ) : UiStateWithStatusUpdate<CartState> {
 
@@ -68,7 +72,9 @@ class CartViewModel @Inject constructor(
     private val getTypeTruck: GetTypeTruck,
     private val qtdLimitCart: QtdLimitCart,
     private val checkRepeatedCart: CheckRepeatedCart,
-    private val checkInvertedCart: CheckInvertedCart
+    private val checkInvertedCart: CheckInvertedCart,
+    private val getTypeInput: GetTypeInput,
+    private val getNroEquipByTag: GetNroEquipByTag
 ) : ViewModel() {
 
     private val posCart: Int = savedStateHandle[POS_CART_ARG]!!
@@ -87,10 +93,10 @@ class CartViewModel @Inject constructor(
     fun onCheckDialog(flag: Boolean) = updateState { copy(flagCheckDialog = flag) }
 
     init {
-        observeTitle()
+        observe()
     }
 
-    private fun observeTitle() {
+    private fun observe() {
         viewModelScope.launch {
             getTitleMenu()
                 .catch {
@@ -109,6 +115,28 @@ class CartViewModel @Inject constructor(
                     updateState { copy(statusSend = it) }
                 }
         }
+        viewModelScope.launch {
+            getTypeInput()
+                .catch {
+                    updateState { withFailure(Errors.EXCEPTION) }
+                }
+                .collect {
+                    updateState { copy(typeInput = it) }
+                }
+        }
+    }
+
+    fun onTagScanned(tag: String) = viewModelScope.launch {
+        runCatching {
+            val trimmedTag = tag.trim().trimStart('0')
+            val nro = getNroEquipByTag(trimmedTag).getOrThrow()
+            if (nro == null || nro == 0) {
+                updateState { withFailure(Errors.TAG_INEXISTENT) }
+                return@launch
+            }
+            updateState { copy(text = nro.toString()) }
+        }
+            .onFailureUpdate(::updateState)
     }
 
     fun recoverData() = viewModelScope.launch {
@@ -173,7 +201,7 @@ class CartViewModel @Inject constructor(
     fun onTextField(text: String, typeButton: TypeButton) {
         when (typeButton) {
             TypeButton.NUMERIC -> updateState { copy(text = addTextField(this.text, text)) }
-            TypeButton.CLEAN -> updateState { copy(text = clearTextField(this.text)) }
+            TypeButton.CLEAN -> updateState { copy(text = clearTextField(this.text, state.typeInput)) }
             TypeButton.OK -> set()
             TypeButton.CANCEL -> ret()
         }

@@ -78,7 +78,8 @@ class ISetNroCartTest {
                     id = 12,
                     nro = 200,
                     idOperClass = 25,
-                    type = TypeEquip.CART
+                    type = TypeEquip.CART,
+                    tag = ""
                 )
             )
             cartSharedPreferencesDatasource.add(

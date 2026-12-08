@@ -96,13 +96,15 @@ class IEquipRetrofitDatasourceTest {
                             id = 1,
                             nro = 1,
                             idOperClass = 1,
-                            type = 1
+                            type = 1,
+                            tag = ""
                         ),
                         EquipRetrofitModel(
                             id = 2,
                             nro = 2,
                             idOperClass = 2,
-                            type = 1
+                            type = 1,
+                            tag = ""
                         )
                     )
                 ),
@@ -193,6 +195,7 @@ class IEquipRetrofitDatasourceTest {
                     nro = 1,
                     idOperClass = 1,
                     type = 1,
+                    tag = "",
                     idFront = 1,
                     cdFront = 1,
                     descriptionFront = "Front 1",
@@ -293,6 +296,7 @@ class IEquipRetrofitDatasourceTest {
                     nro = 1,
                     idOperClass = 1,
                     type = 1,
+                    tag = "",
                     idFront = 1,
                     cdFront = 1,
                     descriptionFront = "Front 1",
@@ -321,8 +325,8 @@ class IEquipRetrofitDatasourceTest {
             "status": "success",
             "data": 
                 [
-                  {"id":1,"nro":1,"idOperClass":1,"type":1},
-                  {"id":2,"nro":2,"idOperClass":2,"type":1}
+                  {"id":1,"nro":1,"idOperClass":1,"type":1,"tag":""},
+                  {"id":2,"nro":2,"idOperClass":2,"type":1,"tag":""}
                 ]
         }
     """.trimIndent()
@@ -330,14 +334,14 @@ class IEquipRetrofitDatasourceTest {
     private val resultSuccessCart = """
         {
             "status": "success",
-            "data": {"id":1,"nro":1,"idOperClass":1,"type":1,"idFront":1,"cdFront":1,"descriptionFront":"Front 1","idRelease":2,"nroOSRelease":123456,"idPropAgrRelease":10,"descPropAgrRelease":"Test","dateHourExitMill":"19/10/2026 00:00","dateHourArrivalField":"19/10/2026 01:00","flagPreCEC":1,"nroCEC":123456,"dateHourCEC":"19/10/2026 02:00"}
+            "data": {"id":1,"nro":1,"idOperClass":1,"type":1,"tag":"","idFront":1,"cdFront":1,"descriptionFront":"Front 1","idRelease":2,"nroOSRelease":123456,"idPropAgrRelease":10,"descPropAgrRelease":"Test","dateHourExitMill":"19/10/2026 00:00","dateHourArrivalField":"19/10/2026 01:00","flagPreCEC":1,"nroCEC":123456,"dateHourCEC":"19/10/2026 02:00"}
         }
     """.trimIndent()
 
     private val resultSuccessTruck = """
         {
             "status": "success",
-            "data": {"id":1,"nro":1,"idOperClass":1,"type":1,"idFront":1,"cdFront":1,"descriptionFront":"Front 1","idRelease":2,"nroOSRelease":123456,"idPropAgrRelease":10,"descPropAgrRelease":"Test","dateHourExitMill":"19/10/2026 00:00","dateHourArrivalField":"19/10/2026 01:00","flagPreCEC":1}
+            "data": {"id":1,"nro":1,"idOperClass":1,"type":1,"tag":"","idFront":1,"cdFront":1,"descriptionFront":"Front 1","idRelease":2,"nroOSRelease":123456,"idPropAgrRelease":10,"descPropAgrRelease":"Test","dateHourExitMill":"19/10/2026 00:00","dateHourArrivalField":"19/10/2026 01:00","flagPreCEC":1}
         }
     """.trimIndent()
 
